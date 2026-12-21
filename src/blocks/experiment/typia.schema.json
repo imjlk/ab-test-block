@@ -1,0 +1,259 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"additionalProperties": false,
+	"properties": {
+		"experimentId": {
+			"default": "experiment",
+			"type": "string",
+			"minLength": 1,
+			"maxLength": 191
+		},
+		"experimentLabel": {
+			"default": "Experiment",
+			"type": "string",
+			"minLength": 1,
+			"maxLength": 120
+		},
+		"variantCount": {
+			"enum": [
+				2,
+				3
+			],
+			"default": 2,
+			"type": "number"
+		},
+		"weights": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"a": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 100
+				},
+				"b": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 100
+				},
+				"c": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 100
+				}
+			},
+			"required": [
+				"a",
+				"b"
+			]
+		},
+		"previewQueryKey": {
+			"default": "abtest",
+			"type": "string",
+			"minLength": 1,
+			"maxLength": 50
+		},
+		"frontRenderMode": {
+			"enum": [
+				"dom-prune",
+				"css-hide",
+				"cache"
+			],
+			"default": "dom-prune",
+			"type": "string"
+		},
+		"deviceTarget": {
+			"enum": [
+				"all",
+				"mobile",
+				"desktop"
+			],
+			"default": "all",
+			"type": "string"
+		},
+		"loginTarget": {
+			"enum": [
+				"all",
+				"member",
+				"guest"
+			],
+			"default": "all",
+			"type": "string"
+		},
+		"utmSource": {
+			"type": "string",
+			"maxLength": 80
+		},
+		"referrerHost": {
+			"type": "string",
+			"maxLength": 253
+		},
+		"productId": {
+			"type": "number",
+			"x-typeTag": "uint32"
+		},
+		"minimumConversionsPerVariant": {
+			"default": 1,
+			"type": "number",
+			"x-typeTag": "uint32",
+			"minimum": 0
+		},
+		"runState": {
+			"enum": [
+				"running",
+				"paused",
+				"ended"
+			],
+			"default": "running",
+			"type": "string"
+		},
+		"startUTC": {
+			"type": "string",
+			"maxLength": 16
+		},
+		"endUTC": {
+			"type": "string",
+			"maxLength": 16
+		},
+		"goalKey": {
+			"type": "string",
+			"maxLength": 48
+		},
+		"showRuntimeLabel": {
+			"default": false,
+			"type": "boolean"
+		},
+		"stickyAssignment": {
+			"default": true,
+			"type": "boolean"
+		},
+		"stickyScope": {
+			"enum": [
+				"instance",
+				"experiment"
+			],
+			"default": "instance",
+			"type": "string"
+		},
+		"winnerMode": {
+			"enum": [
+				"off",
+				"manual",
+				"automatic"
+			],
+			"default": "off",
+			"type": "string"
+		},
+		"manualWinner": {
+			"enum": [
+				"a",
+				"b",
+				"c"
+			],
+			"type": "string"
+		},
+		"automaticMetric": {
+			"enum": [
+				"ctr",
+				"conversion"
+			],
+			"default": "ctr",
+			"type": "string"
+		},
+		"minimumImpressionsPerVariant": {
+			"default": 100,
+			"type": "number",
+			"x-typeTag": "uint32",
+			"minimum": 0
+		},
+		"minimumClicksPerVariant": {
+			"default": 1,
+			"type": "number",
+			"x-typeTag": "uint32",
+			"minimum": 0
+		},
+		"evaluationWindowDays": {
+			"default": 14,
+			"type": "number",
+			"x-typeTag": "uint32",
+			"minimum": 1,
+			"maximum": 365
+		},
+		"minimumActiveDays": {
+			"default": 3,
+			"type": "number",
+			"x-typeTag": "uint32",
+			"minimum": 1,
+			"maximum": 365
+		},
+		"lockWinnerAfterSelection": {
+			"default": true,
+			"type": "boolean"
+		},
+		"trackImpressions": {
+			"default": true,
+			"type": "boolean"
+		},
+		"trackClicks": {
+			"default": true,
+			"type": "boolean"
+		},
+		"shareStats": {
+			"default": false,
+			"type": "boolean"
+		},
+		"emitBrowserEvents": {
+			"default": true,
+			"type": "boolean"
+		},
+		"emitKexpLayer": {
+			"default": false,
+			"type": "boolean"
+		},
+		"emitDataLayer": {
+			"default": false,
+			"type": "boolean"
+		},
+		"emitClarityHook": {
+			"default": false,
+			"type": "boolean"
+		},
+		"blockInstanceId": {
+			"type": "string",
+			"minLength": 8,
+			"maxLength": 64
+		}
+	},
+	"required": [
+		"experimentId",
+		"experimentLabel",
+		"variantCount",
+		"weights",
+		"previewQueryKey",
+		"frontRenderMode",
+		"deviceTarget",
+		"loginTarget",
+		"minimumConversionsPerVariant",
+		"runState",
+		"showRuntimeLabel",
+		"stickyAssignment",
+		"stickyScope",
+		"winnerMode",
+		"automaticMetric",
+		"minimumImpressionsPerVariant",
+		"minimumClicksPerVariant",
+		"evaluationWindowDays",
+		"minimumActiveDays",
+		"lockWinnerAfterSelection",
+		"trackImpressions",
+		"trackClicks",
+		"shareStats",
+		"emitBrowserEvents",
+		"emitKexpLayer",
+		"emitDataLayer",
+		"emitClarityHook",
+		"blockInstanceId"
+	],
+	"title": "AbTestExperimentAttributes",
+	"type": "object"
+}

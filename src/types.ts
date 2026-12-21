@@ -3,15 +3,20 @@ import { tags } from 'typia';
 export type VariantKey = 'a' | 'b' | 'c';
 export type VariantCount = 2 | 3;
 export type WinnerMode = 'off' | 'manual' | 'automatic';
-export type AutomaticMetric = 'ctr';
-export type EventType = 'impression' | 'click';
+export type AutomaticMetric = 'ctr' | 'conversion';
+export type EventType = 'impression' | 'click' | 'conversion';
 export type StickyScope = 'instance' | 'experiment';
-export type FrontRenderMode = 'dom-prune' | 'css-hide';
+export type FrontRenderMode = 'dom-prune' | 'css-hide' | 'cache';
+export type RunState = 'running' | 'paused' | 'ended';
 export type WinnerReasonCode =
 	| 'off'
 	| 'manual'
 	| 'locked'
 	| 'candidate'
+	| 'minimum-days'
+	| 'allocation'
+	| 'overlap'
+	| 'invalid-data'
 	| 'thresholds-not-met'
 	| 'tie'
 	| 'insufficient-data';
@@ -27,6 +32,7 @@ export type BrowserLayerEventName =
 	| 'abtest:assigned'
 	| 'abtest:impression'
 	| 'abtest:click'
+	| 'abtest:conversion'
 	| 'abtest:winner_applied'
 	| 'abtest:winner_changed'
 	| 'abtest:stats';
@@ -53,6 +59,19 @@ export interface AbTestExperimentAttributes {
 		tags.MaxLength< 50 > &
 		tags.Default< 'abtest' >;
 	frontRenderMode: FrontRenderMode & tags.Default< 'dom-prune' >;
+	deviceTarget: ( 'all' | 'mobile' | 'desktop' ) & tags.Default< 'all' >;
+	loginTarget: ( 'all' | 'member' | 'guest' ) & tags.Default< 'all' >;
+	utmSource?: string & tags.MaxLength< 80 >;
+	referrerHost?: string & tags.MaxLength< 253 >;
+	productId?: number & tags.Type< 'uint32' >;
+	minimumConversionsPerVariant: number &
+		tags.Minimum< 0 > &
+		tags.Type< 'uint32' > &
+		tags.Default< 1 >;
+	runState: RunState & tags.Default< 'running' >;
+	startUTC?: string & tags.MaxLength< 16 >;
+	endUTC?: string & tags.MaxLength< 16 >;
+	goalKey?: string & tags.MaxLength< 48 >;
 	showRuntimeLabel: boolean & tags.Default< false >;
 	stickyAssignment: boolean & tags.Default< true >;
 	stickyScope: StickyScope & tags.Default< 'instance' >;
@@ -72,9 +91,15 @@ export interface AbTestExperimentAttributes {
 		tags.Maximum< 365 > &
 		tags.Type< 'uint32' > &
 		tags.Default< 14 >;
+	minimumActiveDays: number &
+		tags.Minimum< 1 > &
+		tags.Maximum< 365 > &
+		tags.Type< 'uint32' > &
+		tags.Default< 3 >;
 	lockWinnerAfterSelection: boolean & tags.Default< true >;
 	trackImpressions: boolean & tags.Default< true >;
 	trackClicks: boolean & tags.Default< true >;
+	shareStats: boolean & tags.Default< false >;
 	emitBrowserEvents: boolean & tags.Default< true >;
 	emitKexpLayer: boolean & tags.Default< false >;
 	emitDataLayer: boolean & tags.Default< false >;
@@ -94,7 +119,7 @@ export interface AbTestVariantStatsSnapshot {
 	variantKey: VariantKey;
 	impressions: number & tags.Minimum< 0 > & tags.Type< 'uint32' >;
 	clicks: number & tags.Minimum< 0 > & tags.Type< 'uint32' >;
-	ctr: number & tags.Minimum< 0 >;
+	ctr?: number & tags.Minimum< 0 > & tags.Maximum< 1 >;
 }
 
 export interface AbTestWinnerEvaluationSnapshot {
@@ -160,29 +185,22 @@ export interface AbTestRuntimeConfiguration {
 
 export interface AbTestViewContext extends AbTestRuntimeConfiguration {
 	initialError?: string;
+	goalKey?: string;
+	assignmentUrl?: string;
+	utmSource?: string;
+	referrerHost?: string;
+	revision?: string;
 	postId: number;
 	publicWriteToken?: string;
-	publicWriteExpiresAt?: number;
-	restNonce?: string;
+	eventUrl: string;
 	isPreview?: boolean;
 	resolvedSource?: AssignmentSource;
 	resolvedVariant?: VariantKey;
 	stickyCookieName?: string;
 	stickyCookieTtlDays?: number;
-	stickyStorageKey: string;
+	stickyStorageKey?: string;
 	variantKeys: VariantKey[];
 	winnerEvaluation: AbTestWinnerEvaluationSnapshot;
-}
-
-export interface AbTestViewState {
-	assignment?: VariantKey;
-	assignmentSource?: AssignmentSource;
-	debugLabel?: string;
-	error?: string;
-	isPreview: boolean;
-	isReady: boolean;
-	winner?: VariantKey;
-	winnerStatus: WinnerLifecycleState;
 }
 
 export interface AbTestBrowserEventPayload {

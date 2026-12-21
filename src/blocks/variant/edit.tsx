@@ -7,7 +7,10 @@ import {
 import { useSelect } from '@wordpress/data';
 
 import type { AbTestVariantAttributes } from '../../types';
-import { DEFAULT_EDITOR_UI, editorUiStore } from '../test/editor-ui-store';
+import {
+	DEFAULT_EDITOR_UI,
+	editorUiStore,
+} from '../experiment/editor-ui-store';
 
 export default function Edit( {
 	attributes,

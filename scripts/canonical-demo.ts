@@ -10,6 +10,15 @@ type CanonicalVariantDefinition = {
 
 type CanonicalExperimentAttributes = {
 	blockInstanceId: string;
+	goalKey?: string;
+	automaticMetric?: 'ctr' | 'conversion';
+	loginTarget?: 'guest' | 'member';
+	deviceTarget?: 'desktop' | 'mobile';
+	utmSource?: string;
+	referrerHost?: string;
+	manualWinner?: VariantKey;
+	productId?: number;
+	frontRenderMode?: 'dom-prune' | 'cache' | 'css-hide';
 	emitBrowserEvents?: boolean;
 	emitClarityHook?: boolean;
 	emitDataLayer?: boolean;
@@ -48,17 +57,17 @@ const DEFAULT_ATTRIBUTES = {
 
 const CANONICAL_VARIANTS: Record< VariantKey, CanonicalVariantDefinition > = {
 	a: {
-		body: 'Use this canonical fixture to validate editor and front-end parity around shell styling, spacing, and CTA rhythm.',
-		ctaHref: '#variant-a',
-		ctaLabel: 'Explore Variant A',
-		heading: 'Variant A: Free shipping framing',
+		body: 'Every Sunday, get one seasonal recipe and a short shopping list in your inbox.',
+		ctaHref: '#subscribe',
+		ctaLabel: 'Subscribe free',
+		heading: 'What’s for dinner this week?',
 		label: 'Variant A',
 	},
 	b: {
-		body: 'This alternate variant keeps the same structure while changing the copy so the two active states stay visually comparable.',
-		ctaHref: '#variant-b',
-		ctaLabel: 'Explore Variant B',
-		heading: 'Variant B: Limited-time framing',
+		body: 'Every Sunday, get one seasonal recipe and a short shopping list in your inbox.',
+		ctaHref: '#subscribe',
+		ctaLabel: 'Send me the recipes',
+		heading: 'What’s for dinner this week?',
 		label: 'Variant B',
 	},
 };
@@ -96,8 +105,8 @@ export function buildCanonicalExperimentMarkup(
 ) {
 	return `<!-- wp:abtest-block/test ${ JSON.stringify( {
 		...DEFAULT_ATTRIBUTES,
-		...attributes,
 		automaticMetric: 'ctr',
+		...attributes,
 		weights: {
 			a: 50,
 			b: 50,
@@ -111,18 +120,18 @@ export function getCanonicalExperimentExample() {
 	return {
 		attributes: {
 			automaticMetric: 'ctr',
-			blockInstanceId: 'visualfixture1',
+			blockInstanceId: 'letterdemo01',
 			emitBrowserEvents: true,
 			emitClarityHook: false,
 			emitDataLayer: false,
 			emitKexpLayer: false,
 			evaluationWindowDays: 14,
-			experimentId: 'visual_fixture',
-			experimentLabel: 'Visual parity fixture',
+			experimentId: 'newsletter_cta',
+			experimentLabel: 'Newsletter button copy',
 			lockWinnerAfterSelection: true,
 			minimumClicksPerVariant: 1,
 			minimumImpressionsPerVariant: 100,
-			previewQueryKey: 'ab_visual_fixture',
+			previewQueryKey: 'ab_newsletter_cta',
 			stickyAssignment: true,
 			stickyScope: 'instance',
 			trackClicks: true,

@@ -1,9 +1,15 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
-	"core": "WordPress/WordPress#6.9",
+	"core": "WordPress/WordPress#7.2",
 	"port": 8890,
 	"testsPort": 8891,
-	"plugins": [ "." ],
+	"plugins": [],
+	"mappings": {
+		"wp-content/plugins/wptypia-ab-test-block": "."
+	},
+	"lifecycleScripts": {
+		"afterStart": "node_modules/.bin/wp-env run cli wp plugin activate wptypia-ab-test-block"
+	},
 	"config": {
 		"WP_DEBUG": true,
 		"SCRIPT_DEBUG": true

@@ -15,7 +15,7 @@ concurrency:
 
 env:
     NODE_VERSION: '24'
-    BUN_VERSION: '1.3.10'
+    BUN_VERSION: '1.4.5'
     FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
     PLAYGROUND_BRANCH: playground-build
 
@@ -50,13 +50,13 @@ jobs:
               run: bun install --frozen-lockfile
 
             - name: Build plugin zip
-              run: bun run plugin-zip
+              run: bun run plugin-zip && bun run wordpress-org:preflight
 
             - name: Sync playground blueprints for generated branch
               run: |
                   bun run playground:sync -- \
                     --branch="${PLAYGROUND_BRANCH}" \
-                    --plugin-zip-url="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${PLAYGROUND_BRANCH}/ab-test-block.zip"
+                    --plugin-zip-url="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${PLAYGROUND_BRANCH}/wptypia-ab-test-block.zip"
 
             - name: Prepare generated branch contents
               shell: bash
@@ -66,7 +66,8 @@ jobs:
                   out_dir="$(mktemp -d)"
                   mkdir -p "${out_dir}/.wordpress-org/blueprints"
 
-                  cp ab-test-block.zip "${out_dir}/ab-test-block.zip"
+                  cp wptypia-ab-test-block.zip "${out_dir}/wptypia-ab-test-block.zip"
+                  cp .wordpress-org/blueprints/github-blueprint.json "${out_dir}/demo.json"
                   cp .wordpress-org/blueprints/github-blueprint.json "${out_dir}/.wordpress-org/blueprints/github-blueprint.json"
                   cp .wordpress-org/blueprints/blueprint.json "${out_dir}/.wordpress-org/blueprints/blueprint.json"
                   cp .wordpress-org/blueprints/demo-post-content.html "${out_dir}/.wordpress-org/blueprints/demo-post-content.html"
@@ -76,9 +77,14 @@ jobs:
                   git init -b "${PLAYGROUND_BRANCH}"
                   git config user.name "github-actions[bot]"
                   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-                  git add .
-                  git commit -m "Update playground build for ${GITHUB_SHA}"
                   git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-                  git push --force origin "${PLAYGROUND_BRANCH}"
+                  if git ls-remote --exit-code --heads origin "${PLAYGROUND_BRANCH}" > /dev/null; then
+                    git fetch --depth=1 origin "${PLAYGROUND_BRANCH}"
+                    git reset --mixed FETCH_HEAD
+                  fi
+                  git add -A
+                  git commit -m "Update playground build for ${GITHUB_SHA}"
+                  git push origin "HEAD:refs/heads/${PLAYGROUND_BRANCH}"
+                  echo "[Try the A/B experiment in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${PLAYGROUND_BRANCH}/demo.json)" >> "${GITHUB_STEP_SUMMARY}"
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

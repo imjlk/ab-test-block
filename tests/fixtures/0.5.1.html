@@ -1,0 +1,65 @@
+<!-- wp:abtest-block/test {"experimentId":"shared_newsletter","experimentLabel":"뉴스레터 신청 🎉","weights":{"a":60,"b":40},"previewQueryKey":"ab_first051","stickyScope":"experiment","winnerMode":"automatic","blockInstanceId":"first051"} -->
+<!-- wp:abtest-block/variant -->
+<div data-abtest-variant="a" data-variant-label="Variant A" class="wp-block-abtest-block-variant"><!-- wp:paragraph -->
+<p>Newsletter A</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"abtest-cta"} -->
+<div class="wp-block-button abtest-cta"><a class="wp-block-button__link wp-element-button" href="#signup">Subscribe A</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:abtest-block/variant -->
+
+<!-- wp:abtest-block/variant {"variantKey":"b","variantLabel":"Variant B"} -->
+<div data-abtest-variant="b" data-variant-label="Variant B" class="wp-block-abtest-block-variant"><!-- wp:paragraph -->
+<p>Newsletter B</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"abtest-cta"} -->
+<div class="wp-block-button abtest-cta"><a class="wp-block-button__link wp-element-button" href="#signup">Subscribe B</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:abtest-block/variant -->
+<!-- /wp:abtest-block/test -->
+
+<!-- wp:group -->
+<div class="wp-block-group"><!-- wp:abtest-block/test {"experimentId":"shared_newsletter","experimentLabel":"뉴스레터 신청 🎉","variantCount":3,"weights":{"a":50,"b":30,"c":20},"previewQueryKey":"ab_nested051","stickyScope":"experiment","winnerMode":"manual","manualWinner":"c","blockInstanceId":"nested051"} -->
+<!-- wp:abtest-block/variant -->
+<div data-abtest-variant="a" data-variant-label="Variant A" class="wp-block-abtest-block-variant"><!-- wp:paragraph -->
+<p>Newsletter A</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"abtest-cta"} -->
+<div class="wp-block-button abtest-cta"><a class="wp-block-button__link wp-element-button" href="#signup">Subscribe A</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:abtest-block/variant -->
+
+<!-- wp:abtest-block/variant {"variantKey":"b","variantLabel":"Variant B"} -->
+<div data-abtest-variant="b" data-variant-label="Variant B" class="wp-block-abtest-block-variant"><!-- wp:paragraph -->
+<p>Newsletter B</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"abtest-cta"} -->
+<div class="wp-block-button abtest-cta"><a class="wp-block-button__link wp-element-button" href="#signup">Subscribe B</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:abtest-block/variant -->
+
+<!-- wp:abtest-block/variant {"variantKey":"c","variantLabel":"Variant C"} -->
+<div data-abtest-variant="c" data-variant-label="Variant C" class="wp-block-abtest-block-variant"><!-- wp:paragraph -->
+<p>Newsletter C</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"abtest-cta"} -->
+<div class="wp-block-button abtest-cta"><a class="wp-block-button__link wp-element-button" href="#signup">Subscribe C</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:abtest-block/variant -->
+<!-- /wp:abtest-block/test --></div>
+<!-- /wp:group -->

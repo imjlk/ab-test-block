@@ -1,0 +1,309 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "abtest-block/test",
+	"version": "1.0.0",
+	"title": "A/B Test",
+	"category": "design",
+	"icon": "randomize",
+	"description": "Compare two or three versions of a headline, button or section and measure clicks.",
+	"keywords": [
+		"ab test",
+		"experiment",
+		"split test"
+	],
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"interactivity": true
+	},
+	"allowedBlocks": [
+		"abtest-block/variant"
+	],
+	"textdomain": "wptypia-ab-test-block",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"experimentId": {
+			"type": "string",
+			"default": "experiment"
+		},
+		"experimentLabel": {
+			"type": "string",
+			"default": "Experiment"
+		},
+		"variantCount": {
+			"type": "number",
+			"default": 2,
+			"enum": [
+				2,
+				3
+			]
+		},
+		"weights": {
+			"type": "object"
+		},
+		"previewQueryKey": {
+			"type": "string",
+			"default": "abtest"
+		},
+		"frontRenderMode": {
+			"type": "string",
+			"default": "dom-prune",
+			"enum": [
+				"dom-prune",
+				"css-hide",
+				"cache"
+			]
+		},
+		"deviceTarget": {
+			"type": "string",
+			"default": "all",
+			"enum": [
+				"all",
+				"mobile",
+				"desktop"
+			]
+		},
+		"loginTarget": {
+			"type": "string",
+			"default": "all",
+			"enum": [
+				"all",
+				"member",
+				"guest"
+			]
+		},
+		"utmSource": {
+			"type": "string"
+		},
+		"referrerHost": {
+			"type": "string"
+		},
+		"productId": {
+			"type": "number"
+		},
+		"minimumConversionsPerVariant": {
+			"type": "number",
+			"default": 1
+		},
+		"runState": {
+			"type": "string",
+			"default": "running",
+			"enum": [
+				"running",
+				"paused",
+				"ended"
+			]
+		},
+		"startUTC": {
+			"type": "string"
+		},
+		"endUTC": {
+			"type": "string"
+		},
+		"goalKey": {
+			"type": "string"
+		},
+		"showRuntimeLabel": {
+			"type": "boolean",
+			"default": false
+		},
+		"stickyAssignment": {
+			"type": "boolean",
+			"default": true
+		},
+		"stickyScope": {
+			"type": "string",
+			"default": "instance",
+			"enum": [
+				"instance",
+				"experiment"
+			]
+		},
+		"winnerMode": {
+			"type": "string",
+			"default": "off",
+			"enum": [
+				"off",
+				"manual",
+				"automatic"
+			]
+		},
+		"manualWinner": {
+			"type": "string",
+			"enum": [
+				"a",
+				"b",
+				"c"
+			]
+		},
+		"automaticMetric": {
+			"type": "string",
+			"default": "ctr",
+			"enum": [
+				"ctr",
+				"conversion"
+			]
+		},
+		"minimumImpressionsPerVariant": {
+			"type": "number",
+			"default": 100
+		},
+		"minimumClicksPerVariant": {
+			"type": "number",
+			"default": 1
+		},
+		"evaluationWindowDays": {
+			"type": "number",
+			"default": 14
+		},
+		"minimumActiveDays": {
+			"type": "number",
+			"default": 3
+		},
+		"lockWinnerAfterSelection": {
+			"type": "boolean",
+			"default": true
+		},
+		"trackImpressions": {
+			"type": "boolean",
+			"default": true
+		},
+		"trackClicks": {
+			"type": "boolean",
+			"default": true
+		},
+		"shareStats": {
+			"type": "boolean",
+			"default": false
+		},
+		"emitBrowserEvents": {
+			"type": "boolean",
+			"default": true
+		},
+		"emitKexpLayer": {
+			"type": "boolean",
+			"default": false
+		},
+		"emitDataLayer": {
+			"type": "boolean",
+			"default": false
+		},
+		"emitClarityHook": {
+			"type": "boolean",
+			"default": false
+		},
+		"blockInstanceId": {
+			"type": "string"
+		}
+	},
+	"example": {
+		"attributes": {
+			"automaticMetric": "ctr",
+			"blockInstanceId": "letterdemo01",
+			"emitBrowserEvents": true,
+			"emitClarityHook": false,
+			"emitDataLayer": false,
+			"emitKexpLayer": false,
+			"evaluationWindowDays": 14,
+			"experimentId": "newsletter_cta",
+			"experimentLabel": "Newsletter button copy",
+			"lockWinnerAfterSelection": true,
+			"minimumClicksPerVariant": 1,
+			"minimumImpressionsPerVariant": 100,
+			"previewQueryKey": "ab_newsletter_cta",
+			"stickyAssignment": true,
+			"stickyScope": "instance",
+			"trackClicks": true,
+			"trackImpressions": true,
+			"variantCount": 2,
+			"weights": {
+				"a": 50,
+				"b": 50,
+				"c": 0
+			},
+			"winnerMode": "off"
+		},
+		"innerBlocks": [
+			{
+				"attributes": {
+					"variantKey": "a",
+					"variantLabel": "Variant A"
+				},
+				"innerBlocks": [
+					{
+						"attributes": {
+							"content": "What’s for dinner this week?",
+							"level": 3
+						},
+						"name": "core/heading"
+					},
+					{
+						"attributes": {
+							"content": "Every Sunday, get one seasonal recipe and a short shopping list in your inbox."
+						},
+						"name": "core/paragraph"
+					},
+					{
+						"innerBlocks": [
+							{
+								"attributes": {
+									"className": "abtest-cta",
+									"text": "Subscribe free",
+									"url": "#subscribe"
+								},
+								"name": "core/button"
+							}
+						],
+						"name": "core/buttons"
+					}
+				],
+				"name": "abtest-block/variant"
+			},
+			{
+				"attributes": {
+					"variantKey": "b",
+					"variantLabel": "Variant B"
+				},
+				"innerBlocks": [
+					{
+						"attributes": {
+							"content": "What’s for dinner this week?",
+							"level": 3
+						},
+						"name": "core/heading"
+					},
+					{
+						"attributes": {
+							"content": "Every Sunday, get one seasonal recipe and a short shopping list in your inbox."
+						},
+						"name": "core/paragraph"
+					},
+					{
+						"innerBlocks": [
+							{
+								"attributes": {
+									"className": "abtest-cta",
+									"text": "Send me the recipes",
+									"url": "#subscribe"
+								},
+								"name": "core/button"
+							}
+						],
+						"name": "core/buttons"
+					}
+				],
+				"name": "abtest-block/variant"
+			}
+		],
+		"viewportWidth": 960
+	},
+	"usesContext": [
+		"postId"
+	]
+}

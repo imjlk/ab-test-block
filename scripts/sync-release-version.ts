@@ -1,98 +1,51 @@
-/* eslint-disable no-console */
 import fs from 'node:fs';
+import { RELEASE_VERSION } from './wordpress-org-utils';
 
-type JsonRecord = Record< string, unknown >;
+// Rebuilding the submission must never increment its public version.
+const check = process.argv.includes( '--check' );
+const changed: string[] = [];
 
-const ROOT_PACKAGE_JSON = 'package.json';
-const VERSION_TARGETS = [
-	{
-		path: 'src/blocks/test/block.json',
-		type: 'json',
-	},
-	{
-		path: 'src/blocks/variant/block.json',
-		type: 'json',
-	},
-	{
-		path: 'ab-test-block.php',
-		type: 'plugin-header',
-	},
-	{
-		path: 'readme.txt',
-		type: 'stable-tag',
-	},
-] as const;
-
-function readPackageVersion() {
-	const packageJson = JSON.parse(
-		fs.readFileSync( ROOT_PACKAGE_JSON, 'utf8' )
-	) as JsonRecord;
-	const version = packageJson.version;
-
-	if ( typeof version !== 'string' || version.length === 0 ) {
-		throw new Error( 'package.json is missing a valid version.' );
+function sync( file: string, pattern: RegExp ) {
+	const original = fs.readFileSync( file, 'utf8' );
+	if ( ! pattern.test( original ) ) {
+		throw new Error( 'Missing release version in ' + file );
 	}
-
-	return version;
-}
-
-function updateJsonVersion( path: string, version: string ) {
-	const current = fs.readFileSync( path, 'utf8' );
-	const json = JSON.parse( current ) as JsonRecord;
-	json.version = version;
-	const next = `${ JSON.stringify( json, null, '\t' ) }\n`;
-
-	if ( current === next ) {
-		return;
-	}
-
-	fs.writeFileSync( path, next );
-}
-
-function updatePluginHeaderVersion( path: string, version: string ) {
-	const current = fs.readFileSync( path, 'utf8' );
-	const next = current.replace( /^( \* Version:\s*).+$/m, `$1${ version }` );
-
-	if ( current === next ) {
-		return;
-	}
-
-	fs.writeFileSync( path, next );
-}
-
-function updateStableTag( path: string, version: string ) {
-	const current = fs.readFileSync( path, 'utf8' );
-	const next = current.replace( /^(Stable tag:\s*).+$/m, `$1${ version }` );
-
-	if ( current === next ) {
-		return;
-	}
-
-	fs.writeFileSync( path, next );
-}
-
-function main() {
-	const version = readPackageVersion();
-
-	for ( const target of VERSION_TARGETS ) {
-		switch ( target.type ) {
-			case 'json':
-				updateJsonVersion( target.path, version );
-				break;
-			case 'plugin-header':
-				updatePluginHeaderVersion( target.path, version );
-				break;
-			case 'stable-tag':
-				updateStableTag( target.path, version );
-				break;
-			default:
-				throw new Error( `Unsupported target type: ${ target }` );
+	const next = original.replace(
+		pattern,
+		( _, prefix: string ) => prefix + RELEASE_VERSION
+	);
+	if ( next !== original ) {
+		changed.push( file );
+		if ( ! check ) {
+			fs.writeFileSync( file, next );
 		}
 	}
-
-	console.log(
-		`✅ Synced release version ${ version } across plugin files.`
-	);
 }
 
-main();
+for ( const file of [
+	'package.json',
+	'src/blocks/experiment/block.json',
+	'src/blocks/variant/block.json',
+] ) {
+	sync( file, /^([ \t]*"version"\s*:\s*")[^"]+/m );
+}
+sync( 'wptypia-ab-test-block.php', /^( \* Version:[ \t]*).+$/m );
+sync( 'readme.txt', /^(Stable tag:[ \t]*).+$/m );
+for ( const file of [
+	'languages/wptypia-ab-test-block.pot',
+	...fs
+		.readdirSync( 'translations' )
+		.filter( ( name ) => name.endsWith( '.po' ) )
+		.map( ( name ) => 'translations/' + name ),
+] ) {
+	sync( file, /^("Project-Id-Version: WPTypia A\/B Test Block )[^\\"]+/m );
+}
+
+if ( check && changed.length ) {
+	throw new Error(
+		`Expected ${ RELEASE_VERSION } in ${ changed.join(
+			', '
+		) }. Run bun run release:prepare.`
+	);
+}
+process.stdout.write( `Release version ${ RELEASE_VERSION } verified.\n` );

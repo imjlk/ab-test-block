@@ -1,53 +1,121 @@
-/* eslint-disable no-console */
-import { syncTypeSchemas } from '@wp-typia/create/metadata-core';
+import {
+	defineEndpointManifest,
+	syncRestOpenApi,
+	syncTypeSchemas,
+} from '@wp-typia/block-runtime/metadata-core';
+import { readFileSync } from 'node:fs';
+import { routes } from '../src/api-routes';
 
-const CONTRACTS = [
-	{
-		baseName: 'record-event-request',
-		sourceTypeName: 'AbTestBlockRecordEventRequest',
+const { version } = JSON.parse( readFileSync( 'package.json', 'utf8' ) ) as {
+	version: string;
+};
+
+const editorAuth = {
+	auth: 'authenticated',
+	wordpressAuth: { mechanism: 'rest-nonce' },
+} as const;
+
+const manifest = defineEndpointManifest( {
+	info: { title: 'WPTypia A/B Test Block', version },
+	contracts: {
+		'runs-request': { sourceTypeName: 'AbTestRunsRequest' },
+		'runs-response': { sourceTypeName: 'AbTestRunsResponse' },
+		'assign-request': { sourceTypeName: 'AbTestAssignRequest' },
+		'assign-response': { sourceTypeName: 'AbTestAssignResponse' },
+		'record-event-request': {
+			sourceTypeName: 'AbTestBlockRecordEventRequest',
+		},
+		'record-event-response': {
+			sourceTypeName: 'AbTestBlockRecordEventResponse',
+		},
+		'stats-request': { sourceTypeName: 'AbTestBlockStatsRequest' },
+		'stats-response': { sourceTypeName: 'AbTestBlockStatsResponse' },
+		'reevaluate-request': {
+			sourceTypeName: 'AbTestBlockReevaluateRequest',
+		},
+		'reevaluate-response': {
+			sourceTypeName: 'AbTestBlockReevaluateResponse',
+		},
 	},
-	{
-		baseName: 'record-event-response',
-		sourceTypeName: 'AbTestBlockRecordEventResponse',
-	},
-	{
-		baseName: 'reevaluate-request',
-		sourceTypeName: 'AbTestBlockReevaluateRequest',
-	},
-	{
-		baseName: 'reevaluate-response',
-		sourceTypeName: 'AbTestBlockReevaluateResponse',
-	},
-	{
-		baseName: 'stats-request',
-		sourceTypeName: 'AbTestBlockStatsRequest',
-	},
-	{
-		baseName: 'stats-response',
-		sourceTypeName: 'AbTestBlockStatsResponse',
-	},
-] as const;
+	endpoints: [
+		{
+			...routes.runs,
+			...editorAuth,
+			operationId: 'listExperiments',
+			queryContract: 'runs-request',
+			responseContract: 'runs-response',
+			tags: [ 'Reports' ],
+		},
+		{
+			...routes.assign,
+			operationId: 'assignVariant',
+			bodyContract: 'assign-request',
+			responseContract: 'assign-response',
+			auth: 'public',
+			tags: [ 'Delivery' ],
+		},
+		{
+			...routes.event,
+			operationId: 'recordEvent',
+			bodyContract: 'record-event-request',
+			responseContract: 'record-event-response',
+			auth: 'public-write-protected',
+			wordpressAuth: {
+				mechanism: 'public-signed-token',
+				publicTokenField: 'publicWriteToken',
+			},
+			tags: [ 'Tracking' ],
+		},
+		{
+			...routes.stats,
+			...editorAuth,
+			operationId: 'fetchStats',
+			queryContract: 'stats-request',
+			responseContract: 'stats-response',
+			tags: [ 'Reports' ],
+		},
+		{
+			...routes.reevaluate,
+			...editorAuth,
+			operationId: 'reevaluateExperiment',
+			bodyContract: 'reevaluate-request',
+			responseContract: 'reevaluate-response',
+			tags: [ 'Reports' ],
+		},
+	],
+} );
 
 async function main() {
-	for ( const contract of CONTRACTS ) {
-		await syncTypeSchemas( {
-			jsonSchemaFile: `src/api-schemas/${ contract.baseName }.schema.json`,
-			openApiFile: `src/api-schemas/${ contract.baseName }.openapi.json`,
-			openApiInfo: {
-				title: `${ contract.sourceTypeName }`,
-				version: '1.0.0',
+	const options = { check: process.argv.includes( '--check' ) };
+	const typesFile = 'src/api-types.ts';
+	for ( const [ name, { sourceTypeName } ] of Object.entries(
+		manifest.contracts
+	) ) {
+		await syncTypeSchemas(
+			{
+				jsonSchemaFile: `src/api-schemas/${ name }.schema.json`,
+				openApiFile: `src/api-schemas/${ name }.openapi.json`,
+				openApiInfo: {
+					title: sourceTypeName,
+					version: manifest.info!.version,
+				},
+				sourceTypeName,
+				typesFile,
 			},
-			sourceTypeName: contract.sourceTypeName,
-			typesFile: 'src/api-types.ts',
-		} );
+			options
+		);
 	}
-
-	console.log(
-		'✅ REST schemas and OpenAPI documents were generated from TypeScript contracts!'
+	await syncRestOpenApi(
+		{
+			manifest,
+			typesFile,
+			openApiFile: 'src/api-schemas/routes.openapi.json',
+		},
+		options
 	);
 }
 
 main().catch( ( error ) => {
-	console.error( '❌ REST contract sync failed:', error );
-	process.exit( 1 );
+	process.stderr.write( String( error ) + '\n' );
+	process.exitCode = 1;
 } );

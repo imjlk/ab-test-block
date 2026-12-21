@@ -1,109 +1,117 @@
-/* eslint-disable no-console */
 import fs from 'node:fs';
-
-import { syncBlockMetadata } from '@wp-typia/create/metadata-core';
-
+import os from 'node:os';
+import path from 'node:path';
+import {
+	defineBlockNesting,
+	syncBlockMetadata,
+	validateInnerBlocksTemplates,
+	type BlockInnerBlocksTemplate,
+} from '@wp-typia/block-runtime/metadata-core';
 import {
 	getCanonicalExperimentExample,
 	getCanonicalVariantExample,
 } from './canonical-demo';
 
-function ensureValidatorDirectAccessGuard( blockJsonFile: string ) {
-	const validatorFile = blockJsonFile.replace(
-		/block\.json$/,
-		'typia-validator.php'
-	);
+const nesting = defineBlockNesting( {
+	'abtest-block/test': { allowedBlocks: [ 'abtest-block/variant' ] },
+	'abtest-block/variant': { parent: [ 'abtest-block/test' ] },
+} );
+const blocks = [
+	{
+		folder: 'experiment',
+		name: 'abtest-block/test',
+		sourceTypeName: 'AbTestExperimentAttributes',
+		example: getCanonicalExperimentExample(),
+	},
+	{
+		folder: 'variant',
+		name: 'abtest-block/variant',
+		sourceTypeName: 'AbTestVariantAttributes',
+		example: getCanonicalVariantExample(),
+	},
+];
 
-	if ( ! fs.existsSync( validatorFile ) ) {
-		return;
-	}
-
-	const current = fs.readFileSync( validatorFile, 'utf8' );
-
-	if ( current.includes( "defined( 'ABSPATH' )" ) ) {
-		return;
-	}
-
-	const next = current.replace(
-		'<?php\ndeclare(strict_types=1);\n',
-		"<?php\ndeclare(strict_types=1);\n\nif ( ! defined( 'ABSPATH' ) ) {\n\texit;\n}\n"
-	);
-
-	if ( current !== next ) {
-		fs.writeFileSync( validatorFile, next );
-	}
+type Example = {
+	name: string;
+	attributes?: Record< string, unknown >;
+	innerBlocks?: Example[];
+};
+function asTemplate( children: Example[] ): BlockInnerBlocksTemplate {
+	return children.map( ( child ) => [
+		child.name,
+		child.attributes ?? {},
+		asTemplate( child.innerBlocks ?? [] ),
+	] );
 }
 
 async function main() {
-	const blocks = [
-		{
-			blockJsonFile: 'src/blocks/test/block.json',
-			jsonSchemaFile: 'src/blocks/test/typia.schema.json',
-			manifestFile: 'src/blocks/test/typia.manifest.json',
-			openApiFile: 'src/blocks/test/typia.openapi.json',
-			sourceTypeName: 'AbTestExperimentAttributes',
-		},
-		{
-			blockJsonFile: 'src/blocks/variant/block.json',
-			jsonSchemaFile: 'src/blocks/variant/typia.schema.json',
-			manifestFile: 'src/blocks/variant/typia.manifest.json',
-			openApiFile: 'src/blocks/variant/typia.openapi.json',
-			sourceTypeName: 'AbTestVariantAttributes',
-		},
-	] as const;
-
-	for ( const block of blocks ) {
-		const previousMetadata = JSON.parse(
-			fs.readFileSync( block.blockJsonFile, 'utf8' )
-		) as Record< string, unknown >;
-		const result = await syncBlockMetadata( {
-			...block,
-			typesFile: 'src/types.ts',
-		} );
-		const nextMetadata = JSON.parse(
-			fs.readFileSync( block.blockJsonFile, 'utf8' )
-		) as Record< string, unknown >;
-
-		if ( block.sourceTypeName === 'AbTestExperimentAttributes' ) {
-			nextMetadata.example = getCanonicalExperimentExample();
-		} else if ( block.sourceTypeName === 'AbTestVariantAttributes' ) {
-			nextMetadata.example = getCanonicalVariantExample();
-		} else if ( 'example' in previousMetadata ) {
-			nextMetadata.example = previousMetadata.example;
-		}
-
-		fs.writeFileSync(
-			block.blockJsonFile,
-			`${ JSON.stringify( nextMetadata, null, '\t' ) }\n`
-		);
-		ensureValidatorDirectAccessGuard( block.blockJsonFile );
-
-		console.log(
-			`✅ Generated block metadata for ${ block.sourceTypeName }`
-		);
-		console.log( '📝 Generated attributes:', result.attributeNames );
-
-		if ( result.lossyProjectionWarnings.length > 0 ) {
-			console.warn(
-				'⚠️ Some Typia constraints were preserved only in typia.manifest.json:'
+	const check = process.argv.includes( '--check' );
+	const temp = fs.mkdtempSync(
+		path.join( os.tmpdir(), 'wptypia-ab-test-block-sync-' )
+	);
+	try {
+		for ( const { folder, name, sourceTypeName, example } of blocks ) {
+			const src = path.join( 'src/blocks', folder );
+			const output = path.join( temp, folder );
+			fs.mkdirSync( output );
+			const blockJsonFile = path.join( output, 'block.json' );
+			fs.copyFileSync( path.join( src, 'block.json' ), blockJsonFile );
+			const result = await syncBlockMetadata( {
+				blockJsonFile,
+				nesting,
+				sourceTypeName,
+				typesFile: 'src/types.ts',
+				manifestFile: path.join( output, 'typia.manifest.json' ),
+				jsonSchemaFile: path.join( output, 'typia.schema.json' ),
+				openApiFile: path.join( output, 'typia.openapi.json' ),
+			} );
+			if ( result.phpGenerationWarnings.length ) {
+				throw new Error( result.phpGenerationWarnings.join( '\n' ) );
+			}
+			const metadata = JSON.parse(
+				fs.readFileSync( blockJsonFile, 'utf8' )
 			);
-			for ( const warning of result.lossyProjectionWarnings ) {
-				console.warn( `   - ${ warning }` );
+			if ( metadata.name !== name ) {
+				throw new Error( 'Unexpected block name in ' + src );
+			}
+			// The inserter shows the same authored content as the Playground demo.
+			validateInnerBlocksTemplates(
+				{ [ name ]: asTemplate( example.innerBlocks ) },
+				{ nesting }
+			);
+			metadata.example = example;
+			fs.writeFileSync(
+				blockJsonFile,
+				JSON.stringify( metadata, null, '\t' ) + '\n'
+			);
+
+			// Compare the final example as well as the generated fields without
+			// rewriting the checkout or touching watchers on an unchanged build.
+			for ( const filename of fs.readdirSync( output ) ) {
+				const target = path.join( src, filename );
+				const content = fs.readFileSync(
+					path.join( output, filename )
+				);
+				if (
+					fs.existsSync( target ) &&
+					fs.readFileSync( target ).equals( content )
+				) {
+					continue;
+				}
+				if ( check ) {
+					throw new Error(
+						'Stale ' + target + '. Run bun run sync-types.'
+					);
+				}
+				fs.writeFileSync( target, content );
 			}
 		}
-
-		if ( result.phpGenerationWarnings.length > 0 ) {
-			console.warn(
-				'⚠️ Some Typia constraints are not yet enforced by typia-validator.php:'
-			);
-			for ( const warning of result.phpGenerationWarnings ) {
-				console.warn( `   - ${ warning }` );
-			}
-		}
+	} finally {
+		fs.rmSync( temp, { force: true, recursive: true } );
 	}
 }
 
 main().catch( ( error ) => {
-	console.error( '❌ Type sync failed:', error );
-	process.exit( 1 );
+	process.stderr.write( String( error ) + '\n' );
+	process.exitCode = 1;
 } );

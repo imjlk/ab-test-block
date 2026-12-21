@@ -1,5 +1,4 @@
-import { execFileSync } from 'node:child_process';
-import { join } from 'node:path';
+import { BASE_URL, runWp, loginToWpAdmin, openEditor } from './playwright-site';
 
 import { chromium, type Browser, type Locator, type Page } from 'playwright';
 
@@ -9,10 +8,6 @@ type StickyScope = 'experiment' | 'instance';
 type VariantKey = 'a' | 'b' | 'c';
 type VariantCount = 2 | 3;
 
-const BASE_URL = process.env.AB_TEST_BLOCK_SITE_URL ?? 'http://localhost:8890';
-const ADMIN_USER = process.env.AB_TEST_BLOCK_ADMIN_USER ?? 'admin';
-const ADMIN_PASSWORD = process.env.AB_TEST_BLOCK_ADMIN_PASSWORD ?? 'password';
-const WP_ENV_BIN = join( process.cwd(), 'node_modules', '.bin', 'wp-env' );
 const SMOKE_MODE = getSmokeMode(
 	process.env.AB_TEST_BLOCK_SMOKE_MODE ?? 'full'
 );
@@ -56,14 +51,6 @@ function getSmokeMode( value: string ): SmokeMode {
 	);
 
 	return 'full';
-}
-
-function runWp( args: string[] ) {
-	return execFileSync( WP_ENV_BIN, [ 'run', 'cli', 'wp', ...args ], {
-		cwd: process.cwd(),
-		encoding: 'utf8',
-		env: process.env,
-	} ).trim();
 }
 
 function createFixturePost( title: string, content: string ) {
@@ -173,6 +160,7 @@ function buildExperimentBlock( {
 		emitBrowserEvents: true,
 		emitClarityHook: false,
 		emitDataLayer,
+		shareStats: emitDataLayer,
 		emitKexpLayer: false,
 		evaluationWindowDays: 14,
 		experimentId,
@@ -481,32 +469,6 @@ async function waitForFrontStatsEvent( page: Page ) {
 			await page.waitForTimeout( 1500 * attempt );
 		}
 	}
-}
-
-async function loginToWpAdmin( page: Page ) {
-	await page.goto( `${ BASE_URL }/wp-login.php`, {
-		waitUntil: 'domcontentloaded',
-	} );
-
-	await page.locator( '#user_login' ).fill( ADMIN_USER );
-	await page.locator( '#user_pass' ).fill( ADMIN_PASSWORD );
-
-	await Promise.all( [
-		page
-			.waitForNavigation( { waitUntil: 'domcontentloaded' } )
-			.catch( () => null ),
-		page.locator( '#wp-submit' ).click(),
-	] );
-}
-
-async function openEditor( page: Page, postId: number ) {
-	await page.goto(
-		`${ BASE_URL }/wp-admin/post.php?post=${ postId }&action=edit`,
-		{
-			waitUntil: 'domcontentloaded',
-		}
-	);
-	await page.waitForTimeout( 3000 );
 }
 
 async function waitForParentBlock( page: Page, blockInstanceId: string ) {
@@ -1544,10 +1506,9 @@ async function runCoreSmoke( statsPostId: number ) {
 	const migrationPage = await migrationContext.newPage();
 	const migrationUrl = `${ BASE_URL }/?p=${ migrationPostId }`;
 
-	await migrationPage.goto( BASE_URL, {
-		waitUntil: 'domcontentloaded',
-	} );
-	await migrationPage.evaluate( ( key ) => {
+	// The homepage may render test posts in a query loop and set a cookie.
+	// Seed legacy storage before loading any site HTML in this fresh context.
+	await migrationPage.addInitScript( ( key ) => {
 		window.localStorage.setItem( key, 'b' );
 	}, `abtest:${ migrationPostId }:e2emigration1` );
 
@@ -1812,9 +1773,18 @@ async function runEditorSmoke(
 			normalizedDebugText.includes( 'This experiment' ),
 		'Expected Diagnostics to show both block and experiment stats cards'
 	);
+	const instanceResults = await sidebar
+		.locator( '.wp-block-abtest-block-test__stats-card' )
+		.first()
+		.innerText();
+	const impressions = Array.from(
+		instanceResults.matchAll( /(\d+) impressions?/g ),
+		( match ) => Number( match[ 1 ] )
+	);
 	assert(
-		normalizedDebugText.includes( '1 impressions' ),
-		'Expected Diagnostics to reflect the counted front-end impression'
+		impressions.reduce( ( sum, value ) => sum + value, 0 ) ===
+			( RUN_CORE_CHECKS ? 2 : 1 ),
+		`Expected one impression per visit across both variants. Received ${ instanceResults }`
 	);
 	assert(
 		( normalizedDebugText.includes( 'Current state' ) ||

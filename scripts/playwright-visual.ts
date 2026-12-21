@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { BASE_URL, runWp, loginToWpAdmin, openEditor } from './playwright-site';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -11,20 +11,16 @@ import { buildCanonicalExperimentMarkup } from './canonical-demo';
 type VariantKey = 'a' | 'b';
 type VisualSubset = 'all' | 'front-a';
 
-const BASE_URL = process.env.AB_TEST_BLOCK_SITE_URL ?? 'http://localhost:8890';
-const ADMIN_USER = process.env.AB_TEST_BLOCK_ADMIN_USER ?? 'admin';
-const ADMIN_PASSWORD = process.env.AB_TEST_BLOCK_ADMIN_PASSWORD ?? 'password';
-const WP_ENV_BIN = join( process.cwd(), 'node_modules', '.bin', 'wp-env' );
 const BASELINE_DIR = join(
 	process.cwd(),
 	'tests',
 	'visual-baselines',
-	'ab-test-block'
+	'wptypia-ab-test-block'
 );
 const TEMP_DIR = join(
 	process.cwd(),
 	'.tmp-visual-artifacts',
-	'ab-test-block'
+	'wptypia-ab-test-block'
 );
 const UPDATE_BASELINES = process.argv.includes( '--update' );
 const VISUAL_SUBSET = getVisualSubset(
@@ -50,14 +46,6 @@ function getVisualSubset( value: string ): VisualSubset {
 	}
 
 	return 'all';
-}
-
-function runWp( args: string[] ) {
-	return execFileSync( WP_ENV_BIN, [ 'run', 'cli', 'wp', ...args ], {
-		cwd: process.cwd(),
-		encoding: 'utf8',
-		env: process.env,
-	} ).trim();
 }
 
 function createFixturePost( title: string, content: string ) {
@@ -107,30 +95,6 @@ async function launchContext() {
 	browsers.push( browser );
 
 	return context;
-}
-
-async function loginToWpAdmin( page: Page ) {
-	await page.goto( `${ BASE_URL }/wp-login.php`, {
-		waitUntil: 'domcontentloaded',
-	} );
-	await page.locator( '#user_login' ).fill( ADMIN_USER );
-	await page.locator( '#user_pass' ).fill( ADMIN_PASSWORD );
-	await Promise.all( [
-		page
-			.waitForNavigation( { waitUntil: 'domcontentloaded' } )
-			.catch( () => null ),
-		page.locator( '#wp-submit' ).click(),
-	] );
-}
-
-async function openEditor( page: Page, postId: number ) {
-	await page.goto(
-		`${ BASE_URL }/wp-admin/post.php?post=${ postId }&action=edit`,
-		{
-			waitUntil: 'domcontentloaded',
-		}
-	);
-	await page.waitForTimeout( 3000 );
 }
 
 async function waitForParentBlock( page: Page, blockInstanceId: string ) {
@@ -383,6 +347,13 @@ async function captureVisualBaselines() {
 
 		await loginToWpAdmin( adminPage );
 		await openEditor( adminPage, fixturePostId );
+		// The directory screenshots use the top toolbar. Baselines include the
+		// floating block toolbar, independent of any saved editor preferences.
+		await adminPage.evaluate( () =>
+			window.wp.data
+				.dispatch( 'core/preferences' )
+				.set( 'core', 'fixedToolbar', false )
+		);
 		let frame = await selectParentBlock( adminPage, 'visualfixture1' );
 		await adminPage
 			.locator( '[role="toolbar"] button[aria-label="Edit Variant A"]' )

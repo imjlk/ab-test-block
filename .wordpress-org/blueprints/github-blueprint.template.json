@@ -5,21 +5,11 @@
 		"php": "__PHP_VERSION__",
 		"wp": "__WP_VERSION__"
 	},
-	"phpExtensionBundles": [
-		"kitchen-sink"
-	],
-	"features": {
-		"networking": true
-	},
+	"login": true,
 	"steps": [
 		{
-			"step": "login",
-			"username": "admin",
-			"password": "password"
-		},
-		{
 			"step": "installPlugin",
-			"pluginZipFile": {
+			"pluginData": {
 				"resource": "url",
 				"url": "__PLUGIN_ZIP_URL__"
 			},

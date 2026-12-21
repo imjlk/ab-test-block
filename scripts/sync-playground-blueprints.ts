@@ -14,7 +14,7 @@ const GITHUB_TEMPLATE = `${ BLUEPRINT_DIR }/github-blueprint.template.json`;
 const WORDPRESS_ORG_BLUEPRINT = `${ BLUEPRINT_DIR }/blueprint.json`;
 const GITHUB_BLUEPRINT = `${ BLUEPRINT_DIR }/github-blueprint.json`;
 const DEMO_POST_CONTENT = `${ BLUEPRINT_DIR }/demo-post-content.html`;
-const DEFAULT_PLUGIN_ZIP_NAME = 'ab-test-block.zip';
+const DEFAULT_PLUGIN_ZIP_NAME = 'wptypia-ab-test-block.zip';
 
 type JsonRecord = Record< string, unknown >;
 
@@ -88,12 +88,16 @@ function replaceQuotedPlaceholder(
 }
 
 function getPlaygroundDemoPostContent() {
-	return buildCanonicalExperimentMarkup( {
+	const experiment = buildCanonicalExperimentMarkup( {
 		blockInstanceId: 'playdemo01',
-		experimentId: 'playground_demo',
-		experimentLabel: 'Playground demo',
-		previewQueryKey: 'ab_playground_demo',
+		experimentId: 'newsletter_cta',
+		experimentLabel: 'Newsletter button copy',
+		previewQueryKey: 'ab_newsletter',
 	} );
+	return [
+		experiment,
+		'<!-- wp:paragraph {"anchor":"subscribe"} --><p id="subscribe"><strong>Try it.</strong> Switch between A and B in the editor. Open the published post and click the button, then return to the editor and open <strong>View results</strong>. This demo records clicks in your browser and never subscribes you.</p><!-- /wp:paragraph -->',
+	].join( '\n\n' );
 }
 
 function buildRunPhpCode( demoPostContent: string ) {
@@ -102,87 +106,34 @@ if ( ! function_exists( 'wp_insert_post' ) ) {
 \trequire_once '/wordpress/wp-load.php';
 }
 
-\tglobal $wpdb;
+// Open the sample without covering the experiment with the welcome tour.
+$preferences = get_user_option( 'persisted_preferences', 1 );
+$preferences = is_array( $preferences ) ? $preferences : array();
+$preferences['core/edit-post']['welcomeGuide'] = false;
+$preferences['core/editor']['welcomeGuide'] = false;
+$preferences['_modified'] = gmdate( 'c' );
+update_user_option( 1, 'persisted_preferences', $preferences );
 
 $post_id = 1001;
-$post_title = 'A/B Test Block Playground Demo';
-$post_excerpt = 'Seeded editor demo for the A/B Test block plugin.';
-$post_slug = 'ab-test-block-playground-demo';
-$post_date = current_time( 'mysql' );
-$post_date_gmt = current_time( 'mysql', true );
-$post_content = <<<'HTML'
+$demo_content = <<<'HTML'
 ${ demoPostContent }
 HTML;
 
-$postarr = array(
-\t'ID' => $post_id,
-\t'post_author' => 1,
-\t'post_content' => $post_content,
-\t'post_excerpt' => $post_excerpt,
-\t'post_name' => $post_slug,
-\t'post_status' => 'publish',
-\t'post_title' => $post_title,
-\t'post_type' => 'post',
-);
-
-if ( get_post( $post_id ) ) {
-\twp_update_post( $postarr );
-} else {
-\t$wpdb->insert(
-\t\t$wpdb->posts,
-\t\tarray(
-\t\t\t'ID' => $post_id,
-\t\t\t'post_author' => 1,
-\t\t\t'post_date' => $post_date,
-\t\t\t'post_date_gmt' => $post_date_gmt,
-\t\t\t'post_content' => $post_content,
-\t\t\t'post_title' => $post_title,
-\t\t\t'post_excerpt' => $post_excerpt,
-\t\t\t'post_status' => 'publish',
-\t\t\t'comment_status' => 'closed',
-\t\t\t'ping_status' => 'closed',
-\t\t\t'post_password' => '',
-\t\t\t'post_name' => $post_slug,
-\t\t\t'to_ping' => '',
-\t\t\t'pinged' => '',
-\t\t\t'post_modified' => $post_date,
-\t\t\t'post_modified_gmt' => $post_date_gmt,
-\t\t\t'post_content_filtered' => '',
-\t\t\t'post_parent' => 0,
-\t\t\t'guid' => home_url( '/?p=' . $post_id ),
-\t\t\t'menu_order' => 0,
-\t\t\t'post_type' => 'post',
-\t\t\t'post_mime_type' => '',
-\t\t\t'comment_count' => 0,
-\t\t),
-\t\tarray(
-\t\t\t'%d',
-\t\t\t'%d',
-\t\t\t'%s',
-\t\t\t'%s',
-\t\t\t'%s',
-\t\t\t'%s',
-\t\t\t'%s',
-\t\t\t'%s',
-\t\t\t'%s',
-\t\t\t'%s',
-\t\t\t'%s',
-\t\t\t'%s',
-\t\t\t'%s',
-\t\t\t'%s',
-\t\t\t'%s',
-\t\t\t'%s',
-\t\t\t'%d',
-\t\t\t'%s',
-\t\t\t'%d',
-\t\t\t'%s',
-\t\t\t'%s',
-\t\t\t'%d',
-\t\t)
-\t);
+if ( ! get_post( $post_id ) ) {
+	$result = wp_insert_post( wp_slash( array(
+		'import_id' => $post_id,
+		'post_author' => 1,
+		'post_title' => 'The Sunday Letter',
+		'post_content' => $demo_content,
+		'post_type' => 'post',
+		'post_status' => 'publish',
+		'comment_status' => 'closed',
+		'post_excerpt' => 'Which button would you click? Switch between A and B to compare two invitations to the same newsletter.',
+	) ), true );
+	if ( is_wp_error( $result ) ) {
+		throw new Exception( $result->get_error_message() );
+	}
 }
-
-clean_post_cache( $post_id );
 `;
 }
 
@@ -204,13 +155,11 @@ function getRawGithubZipUrl( repositorySlug: string, branch: string ) {
 }
 
 function getRawGithubBlueprintUrl( repositorySlug: string, branch: string ) {
-	return `https://raw.githubusercontent.com/${ repositorySlug }/${ branch }/.wordpress-org/blueprints/github-blueprint.json`;
+	return `https://raw.githubusercontent.com/${ repositorySlug }/${ branch }/demo.json`;
 }
 
 function buildPlaygroundUrl( blueprintUrl: string ) {
-	return `https://playground.wordpress.net/?blueprint-url=${ encodeURIComponent(
-		blueprintUrl
-	) }`;
+	return `https://playground.wordpress.net/?blueprint-url=${ blueprintUrl }`;
 }
 
 function writeJsonFile( targetPath: string, data: unknown ) {
@@ -264,7 +213,7 @@ function printInlineBlueprint() {
 		PLUGIN_ZIP_URL:
 			getArgValue( '--plugin-zip-url' ) ??
 			getRawGithubZipUrl( repositorySlug, branch ),
-		RUN_PHP_CODE: buildRunPhpCode(),
+		RUN_PHP_CODE: buildRunPhpCode( getPlaygroundDemoPostContent() ),
 		WP_VERSION: DEFAULT_WP_VERSION,
 	} );
 

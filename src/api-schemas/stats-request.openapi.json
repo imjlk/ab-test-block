@@ -2,12 +2,14 @@
 	"components": {
 		"schemas": {
 			"AbTestBlockStatsRequest": {
-				"$schema": "https://json-schema.org/draft/2020-12/schema",
 				"additionalProperties": false,
 				"properties": {
 					"postId": {
-						"type": "number",
-						"x-typeTag": "uint32"
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
 					},
 					"blockInstanceId": {
 						"type": "string",
@@ -27,10 +29,11 @@
 						"type": "number"
 					},
 					"evaluationWindowDays": {
-						"type": "number",
+						"type": "integer",
 						"x-typeTag": "uint32",
 						"minimum": 1,
-						"maximum": 365
+						"maximum": 365,
+						"multipleOf": 1
 					}
 				},
 				"required": [

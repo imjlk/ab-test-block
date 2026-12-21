@@ -13,9 +13,9 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
-    "baseUrl": ".",
-    "types": ["wordpress__block-editor", "wordpress__blocks"]
+    "rootDir": ".",
+    "types": ["node", "wordpress__block-editor", "wordpress__blocks"]
   },
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "scripts/sync-types-to-block-json.ts", "scripts/sync-rest-contracts.ts"],
   "exclude": ["node_modules", "build"]
 }

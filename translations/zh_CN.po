@@ -1,0 +1,1884 @@
+# Copyright (C) 2026 imjlk
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WPTypia A/B Test Block 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wptypia-ab-test-block\n"
+"Last-Translator: WPTypia A/B Test Block (AI-assisted draft)\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-21T14:38:01+00:00\n"
+"PO-Revision-Date: 2026-12-21 14:40+0000\n"
+"X-Generator: WPTypia A/B Test Block\n"
+"X-Domain: wptypia-ab-test-block\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: wptypia-ab-test-block.php
+#. Plugin Name of the plugin
+msgid "WPTypia A/B Test Block"
+msgstr "WPTypia A/B Test Block"
+
+#: wptypia-ab-test-block.php
+#. Description of the plugin
+msgid ""
+"Compare two or three versions of a headline, button or section. See clicks "
+"and choose a winner in the block editor."
+msgstr "比较两到三个版本的标题、按钮或区段。在区块编辑器中查看点击次数，选出优胜版本。"
+
+#: wptypia-ab-test-block.php
+#. Author of the plugin
+msgid "imjlk"
+msgstr "imjlk"
+
+#: wptypia-ab-test-block.php:83
+msgid "Newsletter button copy"
+msgstr "简报订阅按钮文案"
+
+#: wptypia-ab-test-block.php:85
+#: build/blocks/experiment/index.js:42
+msgid "What’s for dinner this week?"
+msgstr "这周晚餐吃什么？"
+
+#: wptypia-ab-test-block.php:86
+#: build/blocks/experiment/index.js:42
+msgid ""
+"Every Sunday, get one seasonal recipe and a short shopping list in your "
+"inbox."
+msgstr "每周日，我们都会发一份时令食谱和一张简短的购物清单到你的邮箱。"
+
+#: wptypia-ab-test-block.php:88
+#: build/blocks/experiment/index.js:42
+msgid "Subscribe free"
+msgstr "免费订阅"
+
+#: wptypia-ab-test-block.php:89
+#: build/blocks/experiment/index.js:42
+msgid "Send me the recipes"
+msgstr "每周获取食谱"
+
+#: includes/assignment.php:58
+#: includes/rest.php:131
+msgid "This experiment is no longer available."
+msgstr "此实验已不可用。"
+
+#: includes/delivery.php:243
+#: build/blocks/experiment/index.js:1
+msgid "traffic split"
+msgstr "流量分配"
+
+#: includes/delivery.php:247
+#: build/blocks/experiment/index.js:1
+msgid "preview override"
+msgstr "指定预览"
+
+#: includes/delivery.php:250
+#: build/blocks/experiment/index.js:1
+msgid "locked winner"
+msgstr "锁定优胜版本"
+
+#: includes/delivery.php:253
+#: build/blocks/experiment/index.js:1
+#: build/blocks/experiment/index.js:28
+msgid "manual winner"
+msgstr "手动选择"
+
+#: includes/delivery.php:256
+#: build/blocks/experiment/index.js:1
+msgid "automatic winner"
+msgstr "自动选择"
+
+#: includes/delivery.php:259
+#: build/blocks/experiment/index.js:1
+msgid "sticky assignment"
+msgstr "固定分配"
+
+#: includes/delivery.php:265
+#: build/blocks/experiment/index.js:47
+#. translators: 1: experiment ID, 2: variant letter, 3: how this version was selected.
+msgid "%1$s: Variant %2$s (%3$s)"
+msgstr "%1$s · 版本 %2$s（%3$s）"
+
+#: includes/delivery.php:289
+msgid "No renderable variants were found for this experiment block."
+msgstr "此实验区块没有可显示的版本。"
+
+#: includes/delivery.php:297
+#. translators: 1: requested variant letter, 2: available variant letter.
+msgid "Requested Variant %1$s could not be rendered. Showing Variant %2$s instead."
+msgstr "无法显示版本 %1$s，已改为显示版本 %2$s。"
+
+#: includes/rest.php:66
+msgid "Missing REST schema."
+msgstr "缺少 REST 架构。"
+
+#: includes/rest.php:205
+msgid "Save the experiment before evaluating it."
+msgstr "请先保存实验再评估。"
+
+#: includes/rest.php:212
+#: build/blocks/experiment/index.js:52
+msgid "Save your updated rules before evaluating them."
+msgstr "请先保存修改后的规则再评估。"
+
+#: includes/stats.php:103
+msgid "Failed to record the event."
+msgstr "无法记录事件。"
+
+#: build/blocks/experiment/index.js:1
+msgid "Restore experiment"
+msgstr "恢复实验"
+
+#: build/blocks/experiment/index.js:1
+msgid "Cannot restore here. Check block permissions and content."
+msgstr "无法在此恢复。请检查区块权限和内容。"
+
+#: build/blocks/experiment/index.js:1
+msgid "Replace the unchanged winner with the paused experiment? Save to confirm."
+msgstr "将未更改的获胜版本替换为已暂停的实验吗？保存以确认。"
+
+#: build/blocks/experiment/index.js:1
+msgid ""
+"The winner changed or is not unique. Append a paused copy without replacing "
+"content?"
+msgstr "获胜版本已更改或有多个匹配项。是否保留现有内容并在末尾添加已暂停的副本？"
+
+#: build/blocks/experiment/index.js:1
+#: build/blocks/experiment/index.js:11
+msgid "Cancel"
+msgstr "取消"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:8
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:21
+#: build/blocks/experiment/index.js:41
+#: build/blocks/experiment/index.js:42
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:59
+#: build/blocks/experiment/index.js:61
+#. translators: %s: variant key
+msgid "Variant %s"
+msgstr "版本 %s"
+
+#: build/blocks/experiment/index.js:2
+msgid "Paid orders"
+msgstr "已付款订单"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "WooCommerce product ID"
+msgstr "WooCommerce 商品 ID"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "Variant"
+msgstr "版本"
+
+#: build/blocks/experiment/index.js:2
+msgid "Purchase rate"
+msgstr "购买率"
+
+#: build/blocks/experiment/index.js:2
+msgid "Net product sales"
+msgstr "商品净销售额"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "CTR"
+msgstr "CTR"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:54
+msgid "Impressions"
+msgstr "展示次数"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "Clicks"
+msgstr "点击次数"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:54
+msgid "Conversions"
+msgstr "转化次数"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "Conversion rate"
+msgstr "转化率"
+
+#: build/blocks/experiment/index.js:2
+msgid "Daily results (UTC)"
+msgstr "每日结果 (UTC)"
+
+#: build/blocks/experiment/index.js:2
+msgid "Daily data"
+msgstr "每日数据"
+
+#: build/blocks/experiment/index.js:3
+#. translators: %s: variant key
+msgid "Manual winner is in use: Variant %s"
+msgstr "已手动选定版本 %s"
+
+#: build/blocks/experiment/index.js:4
+#. translators: %s: variant key
+msgid "Winner locked to Variant %s"
+msgstr "已锁定版本 %s"
+
+#: build/blocks/experiment/index.js:5
+#: build/blocks/experiment/index.js:10
+#. translators: %s: variant key
+msgid "Automatic winner candidate: Variant %s"
+msgstr "自动候选版本 %s"
+
+#: build/blocks/experiment/index.js:5
+msgid "Automatic winner is off"
+msgstr "自动选择已关闭"
+
+#: build/blocks/experiment/index.js:5
+#: build/blocks/experiment/index.js:11
+msgid "Traffic split mismatch. New automatic decisions are on hold."
+msgstr "流量分配比例异常，已暂停新的自动判定。"
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversion rate intervals overlap. Keep testing."
+msgstr "转化率区间重叠，请继续测试。"
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversions exceed impressions. Check tracking."
+msgstr "转化次数超过展示次数，请检查跟踪设置。"
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversion rates are tied."
+msgstr "转化率相同。"
+
+#: build/blocks/experiment/index.js:5
+msgid "Manual winner is in use"
+msgstr "正使用手动选择的版本"
+
+#: build/blocks/experiment/index.js:5
+msgid "A locked winner is already set"
+msgstr "已锁定优胜版本"
+
+#: build/blocks/experiment/index.js:5
+msgid "An automatic winner candidate is ready"
+msgstr "已有自动候选版本"
+
+#: build/blocks/experiment/index.js:5
+msgid "More active days needed"
+msgstr "还需更多展示天数"
+
+#: build/blocks/experiment/index.js:5
+msgid "CTR intervals overlap. Keep testing."
+msgstr "点击率区间重叠，请继续测试。"
+
+#: build/blocks/experiment/index.js:5
+msgid "Clicks exceed impressions. Check tracking before deciding."
+msgstr "点击次数超过展示次数。请先检查跟踪设置再做决定。"
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: minimum data not met"
+msgstr "未达到最低要求，暂无优胜版本"
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: tied CTR"
+msgstr "点击率相同，暂无优胜版本"
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: not enough data"
+msgstr "数据不足，暂无优胜版本"
+
+#: build/blocks/experiment/index.js:6
+#. translators: %s: date and time
+msgid "Updated %s"
+msgstr "更新于 %s"
+
+#: build/blocks/experiment/index.js:6
+msgid "No saved events yet"
+msgstr "暂无已保存的事件"
+
+#: build/blocks/experiment/index.js:7
+#. translators: 1: post count, 2: block instance count
+msgid "%1$d posts · %2$d block instances"
+msgstr "%1$d 篇文章 · %2$d 个区块实例"
+
+#: build/blocks/experiment/index.js:9
+#. translators: 1: impression count, 2: click count, 3: ctr percentage
+msgid "%1$d impressions · %2$d clicks · %3$s CTR"
+msgstr "展示 %1$d 次 · 点击 %2$d 次 · 点击率 %3$s"
+
+#: build/blocks/experiment/index.js:10
+#: build/blocks/experiment/index.js:12
+msgid "Check the block settings."
+msgstr "请检查区块设置。"
+
+#: build/blocks/experiment/index.js:11
+#. translators: %d is the number of days in the reporting window.
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] "最近 %d 天"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:55
+msgid "Refreshing…"
+msgstr "正在刷新…"
+
+#: build/blocks/experiment/index.js:11
+msgid "Refresh results"
+msgstr "刷新结果"
+
+#: build/blocks/experiment/index.js:11
+msgid "Click-through rate"
+msgstr "点击率"
+
+#: build/blocks/experiment/index.js:11
+msgid "Lift vs A"
+msgstr "相对 A 的变化"
+
+#: build/blocks/experiment/index.js:11
+msgid "Conversion goal"
+msgstr "转化目标"
+
+#: build/blocks/experiment/index.js:11
+msgid "Traffic check (SRM)"
+msgstr "流量分配检查（SRM）"
+
+#: build/blocks/experiment/index.js:11
+msgid "Collecting data"
+msgstr "正在收集数据"
+
+#: build/blocks/experiment/index.js:11
+msgid "No mismatch detected"
+msgstr "未检测到比例异常"
+
+#: build/blocks/experiment/index.js:11
+msgid "New random impressions only"
+msgstr "仅统计新随机分配的展示"
+
+#: build/blocks/experiment/index.js:11
+msgid "Expected"
+msgstr "预期值"
+
+#: build/blocks/experiment/index.js:11
+msgid "Observed"
+msgstr "实际值"
+
+#: build/blocks/experiment/index.js:11
+msgid "Active days"
+msgstr "展示天数"
+
+#: build/blocks/experiment/index.js:11
+msgid "Conversion rate intervals (95%)"
+msgstr "转化率区间（95%）"
+
+#: build/blocks/experiment/index.js:11
+msgid "95% CTR intervals"
+msgstr "点击率的 95% 置信区间"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Approximate Wilson ranges adjusted for all variants in this report. Repeat "
+"visits and repeated checks can affect reliability."
+msgstr "这是针对报告中所有版本调整后的威尔逊近似区间。重复访问和反复查看结果可能影响可靠性。"
+
+#: build/blocks/experiment/index.js:11
+msgid "Publish the page to collect results. Preview links are excluded."
+msgstr "发布页面后即可收集数据。通过预览链接访问不会计入统计。"
+
+#: build/blocks/experiment/index.js:11
+msgid "Mobile and tablet"
+msgstr "手机和平板电脑"
+
+#: build/blocks/experiment/index.js:11
+msgid "Desktop"
+msgstr "桌面设备"
+
+#: build/blocks/experiment/index.js:11
+msgid "Signed in"
+msgstr "已登录"
+
+#: build/blocks/experiment/index.js:11
+msgid "Signed out"
+msgstr "未登录"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+msgid "A/B experiments"
+msgstr "A/B 实验"
+
+#: build/blocks/experiment/index.js:11
+msgid "All"
+msgstr "全部"
+
+#: build/blocks/experiment/index.js:11
+msgid "Running"
+msgstr "进行中"
+
+#: build/blocks/experiment/index.js:11
+msgid "Scheduled"
+msgstr "已计划"
+
+#: build/blocks/experiment/index.js:11
+msgid "Paused"
+msgstr "已暂停"
+
+#: build/blocks/experiment/index.js:11
+msgid "Ended"
+msgstr "已结束"
+
+#: build/blocks/experiment/index.js:11
+msgid "Unpublished"
+msgstr "未发布"
+
+#: build/blocks/experiment/index.js:11
+msgid "History"
+msgstr "历史记录"
+
+#: build/blocks/experiment/index.js:11
+msgid "Search experiments"
+msgstr "搜索实验"
+
+#: build/blocks/experiment/index.js:11
+msgid "Status"
+msgstr "状态"
+
+#: build/blocks/experiment/index.js:11
+msgid "Export CSV"
+msgstr "导出 CSV"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:12
+msgid "WordPress returned an invalid report. Refresh the page and try again."
+msgstr "WordPress 返回的报告无效。请刷新页面后重试。"
+
+#: build/blocks/experiment/index.js:11
+msgid "No experiments found."
+msgstr "未找到实验。"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+msgid "Experiment"
+msgstr "实验"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:51
+msgid "Winner"
+msgstr "优胜版本"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "Winner metric"
+msgstr "获胜判定指标"
+
+#: build/blocks/experiment/index.js:11
+msgid "Audience"
+msgstr "目标受众"
+
+#: build/blocks/experiment/index.js:11
+msgid "All time"
+msgstr "所有时间"
+
+#: build/blocks/experiment/index.js:11
+msgid "Previous"
+msgstr "上一页"
+
+#: build/blocks/experiment/index.js:11
+msgid "Next"
+msgstr "下一页"
+
+#: build/blocks/experiment/index.js:11
+msgid "Block"
+msgstr "区块"
+
+#: build/blocks/experiment/index.js:11
+msgid "Button CTA"
+msgstr "行动按钮"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML CTA"
+msgstr "自定义 HTML 行动号召"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+msgid "Primary CTA"
+msgstr "主要行动号召"
+
+#: build/blocks/experiment/index.js:11
+msgid "Link CTA"
+msgstr "行动链接"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML link"
+msgstr "自定义 HTML 链接"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML button"
+msgstr "自定义 HTML 按钮"
+
+#: build/blocks/experiment/index.js:11
+msgid "Create A/B Test"
+msgstr "创建 A/B 测试"
+
+#: build/blocks/experiment/index.js:11
+msgid "Apply winner"
+msgstr "应用获胜版本"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Only the selected blocks will remain. Save the post to archive this "
+"experiment."
+msgstr "仅保留所选版本的区块。保存文章即可将实验归档。"
+
+#: build/blocks/experiment/index.js:11
+msgid "Sample size planner"
+msgstr "样本量计算器"
+
+#: build/blocks/experiment/index.js:11
+msgid "Baseline (%)"
+msgstr "基准比率（%）"
+
+#: build/blocks/experiment/index.js:11
+msgid "Target (%)"
+msgstr "目标比率（%）"
+
+#: build/blocks/experiment/index.js:11
+msgid "Impressions per day"
+msgstr "每日展示次数"
+
+#: build/blocks/experiment/index.js:11
+msgid "Estimated end (UTC)"
+msgstr "预计结束日期（UTC）"
+
+#: build/blocks/experiment/index.js:11
+msgid "Allow more time in the schedule or evaluation window."
+msgstr "请延长实验时间或评估周期。"
+
+#: build/blocks/experiment/index.js:11
+msgid "Use two different rates between 0 and 100 and give every variant traffic."
+msgstr "输入两个介于 0 和 100 之间的不同百分比，并为每个变体分配流量。"
+
+#: build/blocks/experiment/index.js:11
+msgid "Fresh run estimate. Power 80%, confidence 95%. A winner may take longer."
+msgstr "新实验估算值。统计功效为 80%，置信水平为 95%。选出获胜版本可能需要更长时间。"
+
+#: build/blocks/experiment/index.js:11
+msgid "Device"
+msgstr "设备"
+
+#: build/blocks/experiment/index.js:11
+msgid "Login status"
+msgstr "登录状态"
+
+#: build/blocks/experiment/index.js:11
+msgid "Referring domain"
+msgstr "来源域名"
+
+#: build/blocks/experiment/index.js:11
+msgid "Test audience"
+msgstr "测试目标受众"
+
+#: build/blocks/experiment/index.js:11
+msgid "Excluded. A without tracking."
+msgstr "不符合条件。显示 A 且不跟踪。"
+
+#: build/blocks/experiment/index.js:11
+msgid "Matches the audience."
+msgstr "符合目标受众条件。"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"All filters must match. Other visitors see A without tracking. Changing "
+"filters starts a new experiment."
+msgstr "访客必须满足所有筛选条件。其他访客将看到 A，且不会被跟踪。更改筛选条件将开始新实验。"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Changing the product starts a new experiment. A one-hour cookie links "
+"impressions to checkout."
+msgstr "更改商品将开始新实验。有效期为一小时的 Cookie 会将展示与订单关联。"
+
+#: build/blocks/experiment/index.js:11
+msgid "Schedule and goals"
+msgstr "时间安排与目标"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Outside the schedule, tracking stops. Paused tests show A. Ended tests show "
+"the saved winner or A."
+msgstr "计划时间之外停止跟踪。暂停时显示 A，结束后显示已保存的获胜版本或 A。"
+
+#: build/blocks/experiment/index.js:11
+msgid "Start (UTC)"
+msgstr "开始时间 (UTC)"
+
+#: build/blocks/experiment/index.js:11
+msgid "End (UTC)"
+msgstr "结束时间 (UTC)"
+
+#: build/blocks/experiment/index.js:11
+msgid "End must be after start. Tracking is paused."
+msgstr "结束时间必须晚于开始时间。跟踪已暂停。"
+
+#: build/blocks/experiment/index.js:11
+msgid "Use a–z, 0–9, - or _. Changing the goal starts a new experiment."
+msgstr "请使用 a–z、0–9、- 或 _。更改目标将开始新实验。"
+
+#: build/blocks/experiment/index.js:11
+msgid "Add this CSS class to a block on the confirmation page on this site."
+msgstr "请将此 CSS 类添加到本站确认页面的某个区块。"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:52
+msgid "Enable impression tracking to measure conversions."
+msgstr "请启用展示次数跟踪以衡量转化。"
+
+#: build/blocks/experiment/index.js:11
+msgid "Traffic Allocation"
+msgstr "流量分配"
+
+#: build/blocks/experiment/index.js:12
+#. translators: %s is a variant letter.
+msgid "Weight %s (%%)"
+msgstr "版本 %s 占比 (%%)"
+
+#: build/blocks/experiment/index.js:12
+msgid "Change one percentage and the other shares adjust to keep the total at 100%."
+msgstr "更改一个比例后，其他比例会自动调整，合计保持为 100%。"
+
+#: build/blocks/experiment/index.js:12
+msgid "Equalize weights"
+msgstr "平均分配"
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit a variant"
+msgstr "编辑版本"
+
+#: build/blocks/experiment/index.js:12
+msgid "Traffic allocation weights must sum to 100."
+msgstr "流量比例之和必须为 100。"
+
+#: build/blocks/experiment/index.js:12
+msgid "Manual winner must match one of the active variants."
+msgstr "手动选择的优胜版本必须是当前启用的版本。"
+
+#: build/blocks/experiment/index.js:12
+msgid "Preview query key is required."
+msgstr "请填写预览查询参数名。"
+
+#: build/blocks/experiment/index.js:12
+msgid "Block instance ID must be at least 8 characters."
+msgstr "区块实例 ID 至少需要 8 个字符。"
+
+#: build/blocks/experiment/index.js:12
+msgid "Check the reporting period and minimum counts."
+msgstr "请检查报告周期及最低展示次数和点击次数。"
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s: CTA label
+msgid "Primary CTA: %s"
+msgstr "主要行动号召 · %s"
+
+#: build/blocks/experiment/index.js:13
+msgid "Selected"
+msgstr "已选择"
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s: CTA label
+msgid "Fallback CTA: %s"
+msgstr "备用行动号召 · %s"
+
+#: build/blocks/experiment/index.js:14
+#: build/blocks/experiment/index.js:33
+msgid "No CTA detected yet"
+msgstr "未检测到行动号召"
+
+#: build/blocks/experiment/index.js:14
+msgid "Structure differs"
+msgstr "结构不同"
+
+#: build/blocks/experiment/index.js:14
+msgid "CTA differs"
+msgstr "行动号召不同"
+
+#: build/blocks/experiment/index.js:14
+msgid "Weight differs"
+msgstr "比例不同"
+
+#: build/blocks/experiment/index.js:15
+#. translators: %s: missing baseline block labels
+msgid "Added from baseline: %s"
+msgstr "从基准版本添加 · %s"
+
+#: build/blocks/experiment/index.js:16
+#. translators: 1: target variant key, 2: extra block labels
+msgid "Only in Variant %1$s: %2$s"
+msgstr "仅版本 %1$s 有 · %2$s"
+
+#: build/blocks/experiment/index.js:17
+#. translators: %s: desired order summary
+msgid "Order differs: %s"
+msgstr "顺序不同 · %s"
+
+#: build/blocks/experiment/index.js:18
+#. translators: 1: block label, 2: nested summary
+msgid "Nested structure differs in %1$s: %2$s"
+msgstr "%1$s 中的嵌套结构不同 · %2$s"
+
+#: build/blocks/experiment/index.js:18
+msgid "No nested baseline blocks"
+msgstr "基准版本中没有嵌套区块"
+
+#: build/blocks/experiment/index.js:18
+msgid "Structure differs from the active baseline."
+msgstr "结构与当前基准版本不同。"
+
+#: build/blocks/experiment/index.js:18
+msgid "No blocks yet"
+msgstr "暂无区块"
+
+#: build/blocks/experiment/index.js:18
+msgid "Shown in winner preview"
+msgstr "在优胜版本预览中显示"
+
+#: build/blocks/experiment/index.js:18
+#: build/blocks/experiment/index.js:52
+msgid "Manual winner"
+msgstr "手动优胜版本"
+
+#: build/blocks/experiment/index.js:18
+msgid "Automatic candidate"
+msgstr "自动候选版本"
+
+#: build/blocks/experiment/index.js:18
+msgid "Locked winner"
+msgstr "已锁定的优胜版本"
+
+#: build/blocks/experiment/index.js:19
+#. translators: 1: first variant label, 2: second variant label
+msgid "%1$s and %2$s"
+msgstr "%1$s 和 %2$s"
+
+#: build/blocks/experiment/index.js:20
+#. translators: 1: comma-separated variant labels, 2: final variant label
+msgid "%1$s, and %2$s"
+msgstr "%1$s 和 %2$s"
+
+#: build/blocks/experiment/index.js:22
+#. translators: 1: first variant key, 2: second variant key
+msgid "Variants %1$s and %2$s"
+msgstr "版本 %1$s 和 %2$s"
+
+#: build/blocks/experiment/index.js:23
+#. translators: 1: comma-separated variant keys, 2: final variant key
+msgid "Variants %1$s, and %2$s"
+msgstr "版本 %1$s 和 %2$s"
+
+#: build/blocks/experiment/index.js:24
+#. translators: 1: drifted variant key, 2: source variant key
+msgid "Variant %1$s differs from the active structure in Variant %2$s."
+msgstr "版本 %1$s 与基准版本 %2$s 的结构不同。"
+
+#: build/blocks/experiment/index.js:25
+#. translators: 1: drifted variants summary, 2: source variant key
+msgid "%1$s differ from the active structure in Variant %2$s."
+msgstr "%1$s 与基准版本 %2$s 的结构不同。"
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:52
+msgid "Remove primary CTA"
+msgstr "取消主要行动号召"
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:52
+msgid "Mark as primary CTA"
+msgstr "设为主要行动号召"
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:31
+msgid "Selected block"
+msgstr "所选区块"
+
+#: build/blocks/experiment/index.js:26
+#. translators: 1: active variant key, 2: weight summary
+msgid "Editing Variant %1$s in traffic mode. Delivery: %2$s."
+msgstr "正在流量模式下编辑版本 %1$s。分配比例为 %2$s。"
+
+#: build/blocks/experiment/index.js:27
+#. translators: %s: variant key
+msgid "Winner preview is showing Variant %s."
+msgstr "正在预览优胜版本 %s。"
+
+#: build/blocks/experiment/index.js:28
+#. translators: %s: winner reason summary
+msgid "Winner preview is enabled, but %s."
+msgstr "已启用优胜版本预览。%s。"
+
+#: build/blocks/experiment/index.js:28
+msgid "automatic winner candidate"
+msgstr "自动优胜候选版本"
+
+#: build/blocks/experiment/index.js:28
+msgid "locked automatic winner"
+msgstr "已锁定的自动优胜版本"
+
+#: build/blocks/experiment/index.js:29
+#. translators: 1: variant key, 2: preview source
+msgid "Previewing Variant %1$s from %2$s."
+msgstr "正在预览版本 %1$s，来源为 %2$s。"
+
+#: build/blocks/experiment/index.js:30
+#. translators: %s: winner reason summary
+msgid "Winner preview is active. %s."
+msgstr "已启用优胜版本预览。%s。"
+
+#: build/blocks/experiment/index.js:31
+#. translators: %s: variant key
+msgid "Previewing Variant %s in traffic mode."
+msgstr "正在流量模式下预览版本 %s。"
+
+#: build/blocks/experiment/index.js:31
+msgid "Manual winner preview"
+msgstr "预览手动选择的版本"
+
+#: build/blocks/experiment/index.js:31
+msgid "Locked automatic winner"
+msgstr "已锁定的自动优胜版本"
+
+#: build/blocks/experiment/index.js:31
+msgid "Automatic winner candidate"
+msgstr "自动优胜候选版本"
+
+#: build/blocks/experiment/index.js:31
+msgid "Sticky assignment for this experiment"
+msgstr "在此实验中固定分配"
+
+#: build/blocks/experiment/index.js:31
+msgid "Sticky assignment for this block"
+msgstr "在此区块中固定分配"
+
+#: build/blocks/experiment/index.js:32
+#. translators: 1: drifted variant key, 2: source variant key
+msgid "Variant %1$s differs from Variant %2$s."
+msgstr "版本 %1$s 与版本 %2$s 不同。"
+
+#: build/blocks/experiment/index.js:33
+#. translators: 1: drifted variants summary, 2: source variant key
+msgid "%1$s differ from Variant %2$s."
+msgstr "%1$s 与版本 %2$s 不同。"
+
+#: build/blocks/experiment/index.js:33
+msgid "All variants match the active structure."
+msgstr "所有版本与当前结构一致。"
+
+#: build/blocks/experiment/index.js:33
+msgid "Newsletter signup"
+msgstr "订阅简报"
+
+#: build/blocks/experiment/index.js:33
+msgid "Test different button labels on the same newsletter invitation."
+msgstr "在相同的订阅邀请中测试不同的按钮文案。"
+
+#: build/blocks/experiment/index.js:33
+msgid "Heading, body copy, and one primary CTA."
+msgstr "标题、正文和一个主要行动号召。"
+
+#: build/blocks/experiment/index.js:33
+msgid "Headline + body + button"
+msgstr "标题 + 正文 + 按钮"
+
+#: build/blocks/experiment/index.js:33
+msgid "Hero-style message with supporting copy and one CTA."
+msgstr "醒目的主标题、辅助文案和一个行动号召。"
+
+#: build/blocks/experiment/index.js:33
+msgid "Hero CTA"
+msgstr "首屏行动号召"
+
+#: build/blocks/experiment/index.js:33
+msgid "Offer framing with pricing bullets and one CTA."
+msgstr "用价格要点列表和一个行动号召展示优惠。"
+
+#: build/blocks/experiment/index.js:33
+msgid "Pricing / offer framing"
+msgstr "定价与优惠"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:42
+msgid "Book a demo"
+msgstr "预约演示"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:42
+msgid "Download the guide"
+msgstr "下载指南"
+
+#: build/blocks/experiment/index.js:33
+msgid "Structure"
+msgstr "结构"
+
+#: build/blocks/experiment/index.js:33
+msgid "CTA"
+msgstr "CTA"
+
+#: build/blocks/experiment/index.js:33
+msgid "Weight"
+msgstr "比例"
+
+#: build/blocks/experiment/index.js:33
+msgid "Relevance"
+msgstr "相关性"
+
+#: build/blocks/experiment/index.js:33
+msgid "No special state"
+msgstr "无特殊状态"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:52
+msgid "Turn on both clicks and impressions in Tracking to evaluate automatically."
+msgstr "请在跟踪设置中同时启用点击和展示跟踪以自动评估。"
+
+#: build/blocks/experiment/index.js:33
+msgid "No traffic allocated"
+msgstr "未分配流量"
+
+#: build/blocks/experiment/index.js:33
+msgid "Check empty or sample links."
+msgstr "请检查空链接或示例链接。"
+
+#: build/blocks/experiment/index.js:34
+#. translators: 1: variant key, 2: CTA label
+msgid "Primary CTA selected in Variant %1$s: %2$s."
+msgstr "版本 %1$s 的主要行动号召为 %2$s。"
+
+#: build/blocks/experiment/index.js:34
+msgid "Selected CTA"
+msgstr "已选行动号召"
+
+#: build/blocks/experiment/index.js:35
+#. translators: 1: variant key, 2: fallback CTA label
+msgid "No explicit CTA in Variant %1$s. Fallback tracking is active for %2$s."
+msgstr "版本 %1$s 未指定行动号召，正在跟踪 %2$s。"
+
+#: build/blocks/experiment/index.js:36
+#. translators: %s: variant key
+msgid "No explicit CTA in Variant %s, and no fallback link or button is ready yet."
+msgstr "版本 %s 未指定行动号召，也没有备用链接或按钮。"
+
+#: build/blocks/experiment/index.js:37
+#. translators: %s: variant key
+msgid "Click tracking is off for Variant %s."
+msgstr "版本 %s 的点击跟踪已关闭。"
+
+#: build/blocks/experiment/index.js:38
+#. translators: %s: variant key
+msgid "Variant %s CTA: Primary CTA selected"
+msgstr "版本 %s · 已选主要行动号召"
+
+#: build/blocks/experiment/index.js:39
+#. translators: %s: variant key
+msgid "Variant %s CTA: Fallback tracking is active"
+msgstr "版本 %s · 已启用备用跟踪"
+
+#: build/blocks/experiment/index.js:40
+#. translators: %s: variant key
+msgid "Variant %s CTA: No CTA detected yet"
+msgstr "版本 %s · 未检测到行动号召"
+
+#: build/blocks/experiment/index.js:40
+msgid "Click tracking is off"
+msgstr "点击跟踪已关闭"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Manual"
+msgstr "手动"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Automatic"
+msgstr "自动"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Off"
+msgstr "关闭"
+
+#: build/blocks/experiment/index.js:42
+msgid "None yet"
+msgstr "暂无"
+
+#: build/blocks/experiment/index.js:42
+msgid "Not reevaluated yet"
+msgstr "尚未重新评估"
+
+#: build/blocks/experiment/index.js:42
+msgid "Get the Sunday letter"
+msgstr "订阅周日来信"
+
+#: build/blocks/experiment/index.js:42
+msgid "Free shipping on your first order"
+msgstr "首单免运费"
+
+#: build/blocks/experiment/index.js:42
+msgid "Checkout in one fast step"
+msgstr "一步快速结账"
+
+#: build/blocks/experiment/index.js:42
+msgid "Limited-time bonus for new customers"
+msgstr "新客限时好礼"
+
+#: build/blocks/experiment/index.js:42
+msgid "Explore free shipping"
+msgstr "了解免运费优惠"
+
+#: build/blocks/experiment/index.js:42
+msgid "See one-click checkout"
+msgstr "查看一键结账"
+
+#: build/blocks/experiment/index.js:42
+msgid "Unlock this week’s bonus"
+msgstr "领取本周好礼"
+
+#: build/blocks/experiment/index.js:42
+msgid "Find your next weekend walk"
+msgstr "找条适合周末散步的小路"
+
+#: build/blocks/experiment/index.js:42
+msgid "A quiet trail is closer than you think"
+msgstr "静谧小径近在咫尺"
+
+#: build/blocks/experiment/index.js:42
+msgid "Where will you walk this Saturday?"
+msgstr "这个周六去哪里走走？"
+
+#: build/blocks/experiment/index.js:42
+msgid "A year of field guides for $60"
+msgstr "每年 60 美元，畅享全年徒步指南"
+
+#: build/blocks/experiment/index.js:42
+msgid "Get every field guide for $5 a month"
+msgstr "每月 5 美元，畅读全部指南"
+
+#: build/blocks/experiment/index.js:42
+msgid "Twelve new field guides, one annual pass"
+msgstr "一张年卡，十二本新指南"
+
+#: build/blocks/experiment/index.js:42
+msgid "See how it works"
+msgstr "了解使用方法"
+
+#: build/blocks/experiment/index.js:42
+msgid "Bring a question to a free 15-minute demo."
+msgstr "在 15 分钟的免费演示中提出您的问题。"
+
+#: build/blocks/experiment/index.js:42
+msgid "Choose a time"
+msgstr "选择时间"
+
+#: build/blocks/experiment/index.js:42
+msgid "Reserve my spot"
+msgstr "预留席位"
+
+#: build/blocks/experiment/index.js:42
+msgid "Every route includes a printable map."
+msgstr "每条路线都附有可打印的地图。"
+
+#: build/blocks/experiment/index.js:42
+msgid "Get the free guide"
+msgstr "获取免费指南"
+
+#: build/blocks/experiment/index.js:42
+msgid "Plan my walk"
+msgstr "规划步行路线"
+
+#: build/blocks/experiment/index.js:42
+msgid "Pick a trail by distance, elevation or travel time."
+msgstr "按距离、海拔或路程时间选择路线。"
+
+#: build/blocks/experiment/index.js:42
+msgid "Find a trail"
+msgstr "查找路线"
+
+#: build/blocks/experiment/index.js:42
+msgid "Billed annually at $60. Cancel before renewal."
+msgstr "每年收取 60 美元，可在续费前取消。"
+
+#: build/blocks/experiment/index.js:42
+msgid "One new guide each month"
+msgstr "每月一本新指南"
+
+#: build/blocks/experiment/index.js:42
+msgid "Printable trail maps"
+msgstr "可打印的路线图"
+
+#: build/blocks/experiment/index.js:42
+msgid "Access to the archive"
+msgstr "查阅往期指南"
+
+#: build/blocks/experiment/index.js:42
+msgid "Choose the annual pass"
+msgstr "选择年卡"
+
+#: build/blocks/experiment/index.js:42
+msgid "Browse the latest arrivals and choose your first pair."
+msgstr "浏览新品，挑选你的第一双鞋。"
+
+#: build/blocks/experiment/index.js:43
+#. translators: %s: variant label
+msgid "Add content for Variant %s"
+msgstr "为版本 %s 添加内容"
+
+#: build/blocks/experiment/index.js:44
+#. translators: 1: fallback variant key, 2: comma-separated missing variant keys
+msgid ""
+"Saved content was missing Variant %2$s. The editor rebuilt the expected "
+"slots, and front-end output would fall back to Variant %1$s until you save "
+"this repaired block."
+msgstr "已恢复缺失的版本 %2$s。保存前，网站将显示版本 %1$s。"
+
+#: build/blocks/experiment/index.js:45
+#. translators: %s: fallback variant key
+msgid ""
+"Saved content was out of sync with the expected variant structure. The "
+"editor rebuilt the slots, and front-end output would currently fall back to "
+"Variant %s until you save the repaired block."
+msgstr "已修复版本结构。保存区块前，网站将显示版本 %s。"
+
+#: build/blocks/experiment/index.js:45
+msgid ""
+"Saved content did not contain a renderable variant block. The editor "
+"rebuilt the expected slots; save the post to restore front-end output."
+msgstr "没有可显示的版本。编辑器已重建版本，请保存文章以恢复显示。"
+
+#: build/blocks/experiment/index.js:45
+msgid "Unable to load stats."
+msgstr "无法加载统计数据。"
+
+#: build/blocks/experiment/index.js:46
+#. translators: 1: query key, 2: experiment id
+msgid "Preview hints: ?%1$s=b or ?abtest=%2$s:b"
+msgstr "预览示例 · ?%1$s=b 或 ?abtest=%2$s:b"
+
+#: build/blocks/experiment/index.js:46
+msgid "No tracked events yet"
+msgstr "尚无跟踪事件"
+
+#: build/blocks/experiment/index.js:46
+#: build/blocks/experiment/index.js:55
+msgid "Winner preview"
+msgstr "优胜版本预览"
+
+#: build/blocks/experiment/index.js:46
+#: build/blocks/experiment/index.js:55
+msgid "Traffic mode"
+msgstr "流量模式"
+
+#: build/blocks/experiment/index.js:46
+msgid "Winner preview (no resolved winner yet)"
+msgstr "优胜版本预览（尚未选出）"
+
+#: build/blocks/experiment/index.js:47
+msgid "Remember across this experiment"
+msgstr "在整个实验中记住分配"
+
+#: build/blocks/experiment/index.js:47
+msgid "Remember for this block"
+msgstr "在此区块中记住分配"
+
+#: build/blocks/experiment/index.js:47
+msgid "Recalculate on each page load"
+msgstr "每次加载页面时重新分配"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Shared page cache"
+msgstr "共享页面缓存"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Keep all variants in HTML"
+msgstr "在 HTML 中保留所有版本"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Only render chosen variant"
+msgstr "仅输出所选版本"
+
+#: build/blocks/experiment/index.js:47
+msgid "Could not find the active variant to use as the structure source."
+msgstr "找不到用作结构基准的当前版本。"
+
+#: build/blocks/experiment/index.js:48
+#. translators: %s: missing variant labels
+msgid "Could not sync structure because %s is missing from the editor tree."
+msgstr "编辑器中缺少 %s，无法同步结构。"
+
+#: build/blocks/experiment/index.js:49
+#. translators: %s: target variants
+msgid "Synced structure to %s."
+msgstr "已将结构同步到 %s。"
+
+#: build/blocks/experiment/index.js:49
+msgid "No structural differences found."
+msgstr "未发现结构差异。"
+
+#: build/blocks/experiment/index.js:49
+msgid "Remove Variant C?"
+msgstr "移除版本 C？"
+
+#: build/blocks/experiment/index.js:49
+msgid ""
+"This removes the blocks inside C. Existing analytics will stay in the "
+"database."
+msgstr "版本 C 中的区块将被删除，已有统计数据会保留在数据库中。"
+
+#: build/blocks/experiment/index.js:49
+msgid "Keep C"
+msgstr "保留 C"
+
+#: build/blocks/experiment/index.js:49
+#: build/blocks/experiment/index.js:51
+msgid "Remove C"
+msgstr "移除 C"
+
+#: build/blocks/experiment/index.js:50
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:63
+#. translators: %s: variant key
+msgid "Edit Variant %s"
+msgstr "编辑版本 %s"
+
+#: build/blocks/experiment/index.js:51
+msgid "Preview traffic mode"
+msgstr "预览流量模式"
+
+#: build/blocks/experiment/index.js:51
+msgid "Traffic"
+msgstr "流量"
+
+#: build/blocks/experiment/index.js:51
+msgid "Preview winner mode"
+msgstr "预览优胜模式"
+
+#: build/blocks/experiment/index.js:51
+msgid "Toggle assignment label"
+msgstr "切换分配标签"
+
+#: build/blocks/experiment/index.js:51
+msgid "Assignment"
+msgstr "分配"
+
+#: build/blocks/experiment/index.js:51
+msgid "Toggle primary CTA"
+msgstr "切换主要行动号召"
+
+#: build/blocks/experiment/index.js:51
+msgid "Open quick summary and actions"
+msgstr "打开摘要和操作"
+
+#: build/blocks/experiment/index.js:51
+msgid "More"
+msgstr "更多"
+
+#: build/blocks/experiment/index.js:51
+msgid "Actions"
+msgstr "操作"
+
+#: build/blocks/experiment/index.js:51
+msgid "Add C"
+msgstr "添加 C"
+
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:55
+msgid "Refresh stats"
+msgstr "刷新统计数据"
+
+#: build/blocks/experiment/index.js:51
+msgid "Starter templates"
+msgstr "入门模板"
+
+#: build/blocks/experiment/index.js:51
+msgid "Variant tools"
+msgstr "版本工具"
+
+#: build/blocks/experiment/index.js:52
+#. translators: %s: variant key
+msgid "Copy active variant to %s"
+msgstr "将当前版本复制到 %s"
+
+#: build/blocks/experiment/index.js:52
+msgid "Swap A and B"
+msgstr "交换 A 和 B"
+
+#: build/blocks/experiment/index.js:52
+msgid "Quick summary"
+msgstr "快速摘要"
+
+#: build/blocks/experiment/index.js:52
+msgid "Experiment label"
+msgstr "实验名称"
+
+#: build/blocks/experiment/index.js:52
+#: build/blocks/experiment/index.js:56
+msgid "Experiment ID"
+msgstr "实验 ID"
+
+#: build/blocks/experiment/index.js:52
+msgid "Sticky behavior"
+msgstr "分配记忆方式"
+
+#: build/blocks/experiment/index.js:52
+#: build/blocks/experiment/index.js:63
+msgid "Front-end output"
+msgstr "前端输出"
+
+#: build/blocks/experiment/index.js:52
+msgid "Open diagnostics"
+msgstr "打开诊断"
+
+#: build/blocks/experiment/index.js:52
+msgid "General"
+msgstr "常规"
+
+#: build/blocks/experiment/index.js:52
+msgid "Readable name shown in the editor and Diagnostics."
+msgstr "在编辑器和诊断面板中显示的名称。"
+
+#: build/blocks/experiment/index.js:52
+msgid "Variant count"
+msgstr "版本数量"
+
+#: build/blocks/experiment/index.js:52
+msgid "A/B"
+msgstr "A/B"
+
+#: build/blocks/experiment/index.js:52
+msgid "A/B/C"
+msgstr "A/B/C"
+
+#: build/blocks/experiment/index.js:52
+msgid "Experiment checks"
+msgstr "实验检查"
+
+#: build/blocks/experiment/index.js:52
+msgid "No setup issues found."
+msgstr "未发现设置问题。"
+
+#: build/blocks/experiment/index.js:52
+msgid "Exclude this page from shared caches before testing."
+msgstr "测试前请将此页面排除在共享缓存之外。"
+
+#: build/blocks/experiment/index.js:52
+msgid "Winning Rules"
+msgstr "优胜规则"
+
+#: build/blocks/experiment/index.js:52
+msgid "Winner mode"
+msgstr "选择方式"
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"Each variant must meet all minimums. Overlapping intervals keep the test "
+"running. Unlock to keep splitting traffic."
+msgstr "每个版本均需达到最低要求。区间重叠时测试将继续。关闭胜出版本锁定即可维持流量分配。"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum impressions per variant"
+msgstr "每个版本的最低展示次数"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum conversions per variant"
+msgstr "每个变体的最低转化次数"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum clicks per variant"
+msgstr "每个版本的最低点击次数"
+
+#: build/blocks/experiment/index.js:52
+msgid "Evaluation window (days)"
+msgstr "评估周期（天）"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum active days per variant (UTC)"
+msgstr "每个版本的最少展示天数 (UTC)"
+
+#: build/blocks/experiment/index.js:52
+msgid "Lock winner after selection"
+msgstr "选出后锁定优胜版本"
+
+#: build/blocks/experiment/index.js:52
+msgid "Unable to reevaluate the automatic winner."
+msgstr "无法重新评估自动优胜版本。"
+
+#: build/blocks/experiment/index.js:52
+msgid "Reevaluating…"
+msgstr "正在重新评估…"
+
+#: build/blocks/experiment/index.js:52
+msgid "Reevaluate now"
+msgstr "立即重新评估"
+
+#: build/blocks/experiment/index.js:52
+msgid "Use candidate as manual winner"
+msgstr "手动选定候选版本"
+
+#: build/blocks/experiment/index.js:52
+msgid "Return to automatic winner"
+msgstr "恢复自动选择"
+
+#: build/blocks/experiment/index.js:52
+msgid "Tracking"
+msgstr "跟踪"
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"An impression needs half the visible area for one second. An earlier CTA "
+"click also counts as an impression."
+msgstr "屏幕可容纳区域的一半持续可见一秒即可计为展示。更早点击 CTA 也会计为展示。"
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"Clicks record the first primary CTA click per page. Mark a CTA from the "
+"editor when a button or link block is selected. Custom HTML can still use "
+"data-abtest-cta manually. Without an explicit marker, links and buttons "
+"fall back automatically."
+msgstr ""
+"每页只记录首次点击主要行动号召的事件。在编辑器中选择按钮或链接区块并标记。自定义 HTML 可使用 "
+"data-abtest-cta。没有标记时会跟踪链接和按钮。"
+
+#: build/blocks/experiment/index.js:53
+#. translators: 1: block label, 2: variant key
+msgid "Current selection: %1$s in Variant %2$s."
+msgstr "当前已选版本 %2$s 中的 %1$s。"
+
+#: build/blocks/experiment/index.js:53
+msgid ""
+"Select a button or link block inside a variant to mark it as the primary "
+"CTA."
+msgstr "在版本中选择按钮或链接区块，将其设为主要行动号召。"
+
+#: build/blocks/experiment/index.js:53
+msgid "Track impressions"
+msgstr "跟踪展示"
+
+#: build/blocks/experiment/index.js:53
+msgid "Track clicks"
+msgstr "跟踪点击"
+
+#: build/blocks/experiment/index.js:53
+msgid "Share aggregate stats with visitors"
+msgstr "向访客公开汇总统计数据"
+
+#: build/blocks/experiment/index.js:53
+msgid ""
+"Include block and experiment totals in public event responses and enabled "
+"analytics layers."
+msgstr "在公开事件响应及已启用的分析数据层中包含区块和实验的汇总数据。"
+
+#: build/blocks/experiment/index.js:53
+msgid "Dispatch browser events"
+msgstr "发送浏览器事件"
+
+#: build/blocks/experiment/index.js:53
+msgid "Push to window.kexpLayer"
+msgstr "推送至 window.kexpLayer"
+
+#: build/blocks/experiment/index.js:53
+msgid "Push to window.dataLayer"
+msgstr "推送至 window.dataLayer"
+
+#: build/blocks/experiment/index.js:53
+msgid "Emit Clarity hook"
+msgstr "触发 Clarity 钩子"
+
+#: build/blocks/experiment/index.js:53
+msgid "Diagnostics"
+msgstr "诊断"
+
+#: build/blocks/experiment/index.js:53
+msgid "This block"
+msgstr "此区块"
+
+#: build/blocks/experiment/index.js:53
+msgid "This experiment"
+msgstr "此实验"
+
+#: build/blocks/experiment/index.js:53
+msgid "Automatic winner"
+msgstr "自动优胜版本"
+
+#: build/blocks/experiment/index.js:53
+msgid "Mode"
+msgstr "模式"
+
+#: build/blocks/experiment/index.js:53
+msgid "Reason"
+msgstr "原因"
+
+#: build/blocks/experiment/index.js:53
+msgid "Current winner"
+msgstr "当前优胜版本"
+
+#: build/blocks/experiment/index.js:53
+msgid "Last reevaluated"
+msgstr "上次重新评估"
+
+#: build/blocks/experiment/index.js:54
+msgid "Eligible"
+msgstr "符合条件"
+
+#: build/blocks/experiment/index.js:54
+msgid "Waiting"
+msgstr "等待中"
+
+#: build/blocks/experiment/index.js:55
+#. translators: 1: impressions current, 2: impressions required, 3: clicks current, 4: clicks required, 5: ctr percentage
+msgid "Impressions %1$d / %2$d, clicks %3$d / %4$d, CTR %5$s"
+msgstr "展示 %1$d / %2$d，点击 %3$d / %4$d，点击率 %5$s"
+
+#: build/blocks/experiment/index.js:55
+msgid "Current state"
+msgstr "当前状态"
+
+#: build/blocks/experiment/index.js:55
+msgid "Preview mode"
+msgstr "预览模式"
+
+#: build/blocks/experiment/index.js:55
+msgid "Assignment source"
+msgstr "分配来源"
+
+#: build/blocks/experiment/index.js:55
+msgid "Winner state"
+msgstr "优胜状态"
+
+#: build/blocks/experiment/index.js:55
+msgid "Last stats update"
+msgstr "统计数据最后更新"
+
+#: build/blocks/experiment/index.js:55
+msgid "Winner preview is active, but no resolved winner is available yet."
+msgstr "已启用优胜版本预览，但尚未选出优胜版本。"
+
+#: build/blocks/experiment/index.js:55
+msgid ""
+"No tracked events yet. Once front-end impressions or clicks are counted, "
+"stats will appear here."
+msgstr "暂无事件。网站记录展示或点击后，统计数据将在此处显示。"
+
+#: build/blocks/experiment/index.js:55
+msgid "Notes"
+msgstr "备注"
+
+#: build/blocks/experiment/index.js:55
+msgid "Preview"
+msgstr "预览"
+
+#: build/blocks/experiment/index.js:55
+msgid ""
+"Traffic mode edits one variant at a time. Winner preview lets you inspect "
+"the resolved winner without changing saved settings."
+msgstr "流量模式下每次编辑一个版本。优胜版本预览可在不更改已保存设置的情况下查看优胜版本。"
+
+#: build/blocks/experiment/index.js:55
+msgid "Open the published version in a new tab without recording this experiment."
+msgstr "在新标签页中打开已发布的页面，此次访问不计入该实验。"
+
+#: build/blocks/experiment/index.js:56
+#. translators: %s is the variant letter.
+msgid "Preview %s"
+msgstr "预览 %s"
+
+#: build/blocks/experiment/index.js:56
+msgid "Winner preview has no resolved variant to show yet."
+msgstr "暂无可预览的优胜版本。"
+
+#: build/blocks/experiment/index.js:56
+msgid "Experiment Identity"
+msgstr "实验标识"
+
+#: build/blocks/experiment/index.js:56
+msgid "Done editing ID"
+msgstr "完成 ID 编辑"
+
+#: build/blocks/experiment/index.js:56
+msgid "Edit Experiment ID"
+msgstr "编辑实验 ID"
+
+#: build/blocks/experiment/index.js:56
+msgid "Copied"
+msgstr "已复制"
+
+#: build/blocks/experiment/index.js:56
+msgid "Copy ID"
+msgstr "复制 ID"
+
+#: build/blocks/experiment/index.js:56
+msgid "Could not copy the Experiment ID. Try selecting the value manually."
+msgstr "无法复制实验 ID，请手动选择。"
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Use lowercase letters, numbers, underscores or hyphens. A new ID starts "
+"fresh block counters."
+msgstr "请使用小写英文字母、数字、下划线或连字符。新 ID 会重新开始区块计数。"
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Changing the Experiment ID after stats exist will split future tracking "
+"into a new experiment history. Only change it when you intentionally want a "
+"different grouping key."
+msgstr "有统计数据后再更改实验 ID，后续记录将归入新实验。仅在需要重新分组时更改。"
+
+#: build/blocks/experiment/index.js:56
+msgid "Preview query key"
+msgstr "预览查询参数名"
+
+#: build/blocks/experiment/index.js:56
+msgid "Supports both ?your_key=b and ?abtest=experimentId:b."
+msgstr "支持 ?your_key=b 和 ?abtest=experimentId:b。"
+
+#: build/blocks/experiment/index.js:56
+msgid "Sticky assignment"
+msgstr "固定分配"
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Keeps the assigned variant stable for the current browser using a "
+"first-party cookie."
+msgstr "通过第一方 Cookie 在当前浏览器中保持同一版本。"
+
+#: build/blocks/experiment/index.js:56
+msgid "Weighted random is recalculated on every page load."
+msgstr "每次加载页面时按比例重新随机分配。"
+
+#: build/blocks/experiment/index.js:56
+msgid "Sticky scope"
+msgstr "固定分配范围"
+
+#: build/blocks/experiment/index.js:56
+msgid "Page block"
+msgstr "页面区块"
+
+#: build/blocks/experiment/index.js:56
+msgid "Shared experiment"
+msgstr "共享实验"
+
+#: build/blocks/experiment/index.js:56
+msgid "Shares one sticky assignment across every page using the same Experiment ID."
+msgstr "使用相同实验 ID 的所有页面共享同一分配。"
+
+#: build/blocks/experiment/index.js:56
+msgid "Keeps sticky assignment scoped to this page and block instance only."
+msgstr "仅在此页面的此区块中固定分配。"
+
+#: build/blocks/experiment/index.js:56
+msgid "Experiment lifecycle"
+msgstr "实验管理"
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Start a fresh experiment without deleting prior stats. The current content "
+"stays in place while new IDs begin a new history."
+msgstr "保留现有内容和统计数据，使用新 ID 开始新的记录。"
+
+#: build/blocks/experiment/index.js:56
+msgid "Start new experiment"
+msgstr "开始新实验"
+
+#: build/blocks/experiment/index.js:56
+msgid "Use current winner as new baseline"
+msgstr "将当前优胜版本用作新基准"
+
+#: build/blocks/experiment/index.js:57
+#. translators: %s: variant key
+msgid "Current resolved winner: Variant %s."
+msgstr "当前胜出的是版本 %s。"
+
+#: build/blocks/experiment/index.js:57
+msgid ""
+"Use current winner as new baseline becomes available after a manual or "
+"automatic winner resolves."
+msgstr "手动或自动选出优胜版本后，可将其作为新基准。"
+
+#: build/blocks/experiment/index.js:57
+msgid "Variant structure"
+msgstr "版本结构"
+
+#: build/blocks/experiment/index.js:58
+#. translators: %s: variant key
+msgid ""
+"Variant %s is the current structure source. Matching blocks keep their "
+"target content when the block type and order line up."
+msgstr "以版本 %s 为基准。区块类型和顺序匹配时会保留目标内容。"
+
+#: build/blocks/experiment/index.js:59
+msgid "matches"
+msgstr "一致"
+
+#: build/blocks/experiment/index.js:59
+msgid "differs"
+msgstr "不同"
+
+#: build/blocks/experiment/index.js:59
+msgid ""
+"Missing blocks are filled from the active variant structure, and extra "
+"blocks are removed from the target variants."
+msgstr "从当前版本补齐缺少的区块，并删除目标版本中多余的区块。"
+
+#: build/blocks/experiment/index.js:59
+msgid "Sync structure from active variant"
+msgstr "从当前版本同步结构"
+
+#: build/blocks/experiment/index.js:59
+msgid "Compare variants"
+msgstr "比较版本"
+
+#: build/blocks/experiment/index.js:60
+#. translators: %s: active variant key
+msgid "Comparing every variant against the active structure in Variant %s."
+msgstr "将所有版本与当前版本 %s 的结构进行比较。"
+
+#: build/blocks/experiment/index.js:60
+msgid "All compared variants match the active baseline."
+msgstr "所有版本与当前基准一致。"
+
+#: build/blocks/experiment/index.js:60
+msgid "Open Variant structure"
+msgstr "打开版本结构"
+
+#: build/blocks/experiment/index.js:61
+msgid "Active baseline"
+msgstr "当前基准"
+
+#: build/blocks/experiment/index.js:61
+msgid "Matches active baseline"
+msgstr "与当前基准一致"
+
+#: build/blocks/experiment/index.js:62
+#. translators: %s: baseline field summary
+msgid "Baseline: %s"
+msgstr "基准 · %s"
+
+#: build/blocks/experiment/index.js:63
+msgid "Sync structure now"
+msgstr "立即同步结构"
+
+#: build/blocks/experiment/index.js:63
+msgid "Front-end Output"
+msgstr "前端输出"
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"All versions are public. JavaScript requests a fresh assignment. Without "
+"it, visitors see A."
+msgstr "所有版本均公开。JavaScript 会请求新的分配。若不可用，访客将看到 A。"
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"Compatibility mode. Keep every variant in the HTML with inactive versions "
+"hidden."
+msgstr "兼容模式。所有版本均保留在 HTML 中，未选中的版本会隐藏。"
+
+#: build/blocks/experiment/index.js:63
+msgid "Recommended. Only the chosen variant is rendered into the front-end HTML."
+msgstr "推荐。前端 HTML 仅包含所选版本。"
+
+#: build/blocks/experiment/index.js:63
+msgid "Labels & Hints"
+msgstr "标签和提示"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show assignment label"
+msgstr "显示分配标签"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show the same assignment label in the editor preview and on the front end."
+msgstr "在编辑器预览和网站上显示相同的分配标签。"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show assignment note in diagnostics"
+msgstr "在诊断中显示分配说明"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show winner note in diagnostics"
+msgstr "在诊断中显示优胜说明"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show query preview hints"
+msgstr "显示预览查询提示"
+
+#: build/blocks/experiment/index.js:63
+msgid "Hide results"
+msgstr "隐藏结果"
+
+#: build/blocks/experiment/index.js:63
+msgid "View results"
+msgstr "查看结果"
+
+#: build/blocks/experiment/index.js:63
+msgid "Sync now"
+msgstr "立即同步"
+
+#: build/blocks/experiment/index.js:63
+msgid "Winner preview has no resolved variant yet."
+msgstr "暂无可预览的优胜版本。"
+
+#: build/blocks/experiment/index.js:63
+msgid "Quick-start templates"
+msgstr "快速入门模板"
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"Choose a layout for all variants or add blocks below. Change one thing at a "
+"time, then replace the sample button links."
+msgstr "为所有版本选择布局，或在下方添加区块。每次只改一个元素，并替换示例按钮链接。"
+
+#: build/blocks/experiment/block.json
+msgctxt "block title"
+msgid "A/B Test"
+msgstr "A/B 测试"
+
+#: build/blocks/variant/block.json
+msgctxt "block title"
+msgid "Variant"
+msgstr "版本"
+
+#: build/blocks/experiment/block.json
+msgctxt "block description"
+msgid ""
+"Compare two or three versions of a headline, button or section and measure "
+"clicks."
+msgstr "比较标题、按钮或区段的两到三个版本，统计点击次数。"
+
+#: build/blocks/variant/block.json
+msgctxt "block description"
+msgid "Internal variant block for the A/B Test block."
+msgstr "A/B 测试区块内用于存放各版本的子区块。"
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "ab test"
+msgstr "A/B 测试"
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "experiment"
+msgstr "实验"
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "split test"
+msgstr "拆分测试"

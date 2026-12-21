@@ -1,0 +1,41 @@
+.wp-block-abtest-block-test {
+	position: relative;
+
+	&__runtime-label {
+		margin: 0 0 12px;
+		font-size: 12px;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: #7c5f26;
+	}
+
+	&__runtime-error {
+		margin: 0 0 12px;
+		font-size: 13px;
+		line-height: 1.45;
+		color: #8c2a2a;
+	}
+}
+
+.wp-block-abtest-block-test__runtime-variants > [data-abtest-active="false"] {
+	display: none;
+}
+
+/* Keep the server fallback accessible if scripts are blocked or delayed. */
+@media (scripting: enabled) {
+
+	.wp-block-abtest-block-test[data-abtest-front-render-mode="cache"]:not([data-abtest-ready]) {
+		animation: abtb-wait 1.5s step-end;
+	}
+}
+
+@keyframes abtb-wait {
+
+	from {
+		visibility: hidden;
+	}
+
+	to {
+		visibility: visible;
+	}
+}

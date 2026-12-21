@@ -1,0 +1,2117 @@
+{
+	"components": {
+		"schemas": {
+			"AbTestRunsRequest": {
+				"additionalProperties": false,
+				"properties": {
+					"before": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					}
+				},
+				"required": [
+					"before"
+				],
+				"title": "AbTestRunsRequest",
+				"type": "object"
+			},
+			"AbTestRunsResponse": {
+				"additionalProperties": false,
+				"properties": {
+					"before": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					},
+					"runs": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"deviceTarget": {
+									"enum": [
+										"mobile",
+										"desktop",
+										"all"
+									],
+									"type": "string"
+								},
+								"loginTarget": {
+									"enum": [
+										"guest",
+										"member",
+										"all"
+									],
+									"type": "string"
+								},
+								"utmSource": {
+									"type": "string"
+								},
+								"referrerHost": {
+									"type": "string"
+								},
+								"productId": {
+									"type": "integer",
+									"x-typeTag": "uint32",
+									"minimum": 0,
+									"maximum": 4294967295,
+									"multipleOf": 1
+								},
+								"sales": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"additionalProperties": false,
+										"properties": {
+											"variant": {
+												"enum": [
+													"a",
+													"b",
+													"c"
+												],
+												"type": "string"
+											},
+											"currency": {
+												"type": "string"
+											},
+											"orders": {
+												"type": "integer",
+												"x-typeTag": "uint32",
+												"minimum": 0,
+												"maximum": 4294967295,
+												"multipleOf": 1
+											},
+											"revenue": {
+												"type": "number",
+												"minimum": 0
+											}
+										},
+										"required": [
+											"variant",
+											"currency",
+											"orders",
+											"revenue"
+										]
+									}
+								},
+								"metric": {
+									"enum": [
+										"ctr",
+										"conversion"
+									],
+									"type": "string"
+								},
+								"postId": {
+									"type": "integer",
+									"x-typeTag": "uint32",
+									"minimum": 0,
+									"maximum": 4294967295,
+									"multipleOf": 1
+								},
+								"title": {
+									"type": "string"
+								},
+								"editUrl": {
+									"type": "string"
+								},
+								"experimentId": {
+									"type": "string"
+								},
+								"experimentLabel": {
+									"type": "string"
+								},
+								"blockInstanceId": {
+									"type": "string"
+								},
+								"status": {
+									"enum": [
+										"running",
+										"paused",
+										"scheduled",
+										"ended",
+										"draft",
+										"archived"
+									],
+									"type": "string"
+								},
+								"startUTC": {
+									"type": "string"
+								},
+								"endUTC": {
+									"type": "string"
+								},
+								"archivedAt": {
+									"type": "integer",
+									"x-typeTag": "uint32",
+									"minimum": 0,
+									"maximum": 4294967295,
+									"multipleOf": 1
+								},
+								"goalKey": {
+									"type": "string"
+								},
+								"winner": {
+									"type": "string"
+								},
+								"variants": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"additionalProperties": false,
+										"properties": {
+											"variant": {
+												"enum": [
+													"a",
+													"b",
+													"c"
+												],
+												"type": "string"
+											},
+											"impressions": {
+												"type": "integer",
+												"x-typeTag": "uint32",
+												"minimum": 0,
+												"maximum": 4294967295,
+												"multipleOf": 1
+											},
+											"clicks": {
+												"type": "integer",
+												"x-typeTag": "uint32",
+												"minimum": 0,
+												"maximum": 4294967295,
+												"multipleOf": 1
+											},
+											"conversions": {
+												"type": "integer",
+												"x-typeTag": "uint32",
+												"minimum": 0,
+												"maximum": 4294967295,
+												"multipleOf": 1
+											}
+										},
+										"required": [
+											"variant",
+											"impressions",
+											"clicks",
+											"conversions"
+										]
+									}
+								}
+							},
+							"required": [
+								"postId",
+								"title",
+								"editUrl",
+								"experimentId",
+								"experimentLabel",
+								"blockInstanceId",
+								"status",
+								"startUTC",
+								"endUTC",
+								"archivedAt",
+								"goalKey",
+								"winner",
+								"variants"
+							]
+						}
+					}
+				},
+				"required": [
+					"before",
+					"runs"
+				],
+				"title": "AbTestRunsResponse",
+				"type": "object"
+			},
+			"AbTestAssignRequest": {
+				"additionalProperties": false,
+				"properties": {
+					"postId": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 1,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					},
+					"blockInstanceId": {
+						"type": "string",
+						"minLength": 8,
+						"maxLength": 64
+					},
+					"experimentId": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 191
+					},
+					"revision": {
+						"type": "string",
+						"minLength": 16,
+						"maxLength": 16
+					},
+					"preview": {
+						"enum": [
+							"a",
+							"b",
+							"c"
+						],
+						"type": "string"
+					},
+					"utmSource": {
+						"type": "string",
+						"maxLength": 80
+					},
+					"referrerHost": {
+						"type": "string",
+						"maxLength": 253
+					}
+				},
+				"required": [
+					"postId",
+					"blockInstanceId",
+					"experimentId",
+					"revision"
+				],
+				"title": "AbTestAssignRequest",
+				"type": "object"
+			},
+			"AbTestAssignResponse": {
+				"additionalProperties": false,
+				"properties": {
+					"variant": {
+						"enum": [
+							"a",
+							"b",
+							"c"
+						],
+						"type": "string"
+					},
+					"source": {
+						"enum": [
+							"query-preview",
+							"locked-winner",
+							"manual-winner",
+							"automatic-winner",
+							"sticky",
+							"weighted-random"
+						],
+						"type": "string"
+					},
+					"tracking": {
+						"type": "boolean"
+					},
+					"publicWriteToken": {
+						"type": "string"
+					},
+					"stickyCookieTtlDays": {
+						"type": "number"
+					},
+					"label": {
+						"type": "string"
+					},
+					"winner": {
+						"enum": [
+							"a",
+							"b",
+							"c"
+						],
+						"type": "string"
+					},
+					"winnerStatus": {
+						"enum": [
+							"no-winner",
+							"candidate",
+							"winner-locked"
+						],
+						"type": "string"
+					}
+				},
+				"required": [
+					"variant",
+					"source",
+					"tracking",
+					"winnerStatus"
+				],
+				"title": "AbTestAssignResponse",
+				"type": "object"
+			},
+			"AbTestBlockRecordEventRequest": {
+				"additionalProperties": false,
+				"properties": {
+					"postId": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					},
+					"blockInstanceId": {
+						"type": "string",
+						"minLength": 8,
+						"maxLength": 64
+					},
+					"experimentId": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 191
+					},
+					"publicWriteToken": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 512
+					},
+					"variantCount": {
+						"enum": [
+							2,
+							3
+						],
+						"type": "number"
+					},
+					"variant": {
+						"enum": [
+							"a",
+							"b",
+							"c"
+						],
+						"type": "string"
+					},
+					"eventType": {
+						"enum": [
+							"impression",
+							"click",
+							"conversion"
+						],
+						"type": "string"
+					},
+					"evaluationWindowDays": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 1,
+						"maximum": 365,
+						"multipleOf": 1
+					},
+					"includeImpression": {
+						"type": "boolean"
+					},
+					"conversionId": {
+						"type": "string",
+						"pattern": "^[a-f0-9]{32}$"
+					},
+					"goalKey": {
+						"type": "string",
+						"maxLength": 48
+					},
+					"preview": {
+						"default": false,
+						"type": "boolean"
+					},
+					"source": {
+						"enum": [
+							"query-preview",
+							"locked-winner",
+							"manual-winner",
+							"automatic-winner",
+							"sticky",
+							"weighted-random"
+						],
+						"type": "string"
+					},
+					"timestamp": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					}
+				},
+				"required": [
+					"postId",
+					"blockInstanceId",
+					"experimentId",
+					"publicWriteToken",
+					"variantCount",
+					"variant",
+					"eventType",
+					"evaluationWindowDays",
+					"timestamp"
+				],
+				"title": "AbTestBlockRecordEventRequest",
+				"type": "object"
+			},
+			"AbTestBlockRecordEventResponse": {
+				"additionalProperties": false,
+				"properties": {
+					"accepted": {
+						"type": "boolean"
+					},
+					"counted": {
+						"type": "boolean"
+					},
+					"impressionIncluded": {
+						"type": "boolean"
+					},
+					"postId": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					},
+					"blockInstanceId": {
+						"type": "string",
+						"minLength": 8,
+						"maxLength": 64
+					},
+					"experimentId": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 191
+					},
+					"variant": {
+						"enum": [
+							"a",
+							"b",
+							"c"
+						],
+						"type": "string"
+					},
+					"eventType": {
+						"enum": [
+							"impression",
+							"click",
+							"conversion"
+						],
+						"type": "string"
+					},
+					"stats": {
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"instance": {
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"experimentId": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 191
+									},
+									"variantCount": {
+										"enum": [
+											2,
+											3
+										],
+										"type": "number"
+									},
+									"variants": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"variantKey": {
+													"enum": [
+														"a",
+														"b",
+														"c"
+													],
+													"type": "string"
+												},
+												"impressions": {
+													"type": "integer",
+													"x-typeTag": "uint32",
+													"minimum": 0,
+													"maximum": 4294967295,
+													"multipleOf": 1
+												},
+												"clicks": {
+													"type": "integer",
+													"x-typeTag": "uint32",
+													"minimum": 0,
+													"maximum": 4294967295,
+													"multipleOf": 1
+												},
+												"ctr": {
+													"type": "number",
+													"minimum": 0,
+													"maximum": 1
+												}
+											},
+											"required": [
+												"variantKey",
+												"impressions",
+												"clicks"
+											]
+										}
+									},
+									"postId": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									},
+									"blockInstanceId": {
+										"type": "string",
+										"minLength": 8,
+										"maxLength": 64
+									},
+									"postCount": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									},
+									"blockInstanceCount": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									},
+									"updatedAt": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									}
+								},
+								"required": [
+									"experimentId",
+									"variantCount",
+									"variants"
+								]
+							},
+							"experiment": {
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"experimentId": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 191
+									},
+									"variantCount": {
+										"enum": [
+											2,
+											3
+										],
+										"type": "number"
+									},
+									"variants": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"variantKey": {
+													"enum": [
+														"a",
+														"b",
+														"c"
+													],
+													"type": "string"
+												},
+												"impressions": {
+													"type": "integer",
+													"x-typeTag": "uint32",
+													"minimum": 0,
+													"maximum": 4294967295,
+													"multipleOf": 1
+												},
+												"clicks": {
+													"type": "integer",
+													"x-typeTag": "uint32",
+													"minimum": 0,
+													"maximum": 4294967295,
+													"multipleOf": 1
+												},
+												"ctr": {
+													"type": "number",
+													"minimum": 0,
+													"maximum": 1
+												}
+											},
+											"required": [
+												"variantKey",
+												"impressions",
+												"clicks"
+											]
+										}
+									},
+									"postId": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									},
+									"blockInstanceId": {
+										"type": "string",
+										"minLength": 8,
+										"maxLength": 64
+									},
+									"postCount": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									},
+									"blockInstanceCount": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									},
+									"updatedAt": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									}
+								},
+								"required": [
+									"experimentId",
+									"variantCount",
+									"variants"
+								]
+							}
+						},
+						"required": [
+							"instance",
+							"experiment"
+						]
+					},
+					"winnerStatus": {
+						"enum": [
+							"no-winner",
+							"candidate",
+							"winner-locked"
+						],
+						"type": "string"
+					},
+					"winner": {
+						"enum": [
+							"a",
+							"b",
+							"c"
+						],
+						"type": "string"
+					}
+				},
+				"required": [
+					"accepted",
+					"counted",
+					"postId",
+					"blockInstanceId",
+					"experimentId",
+					"variant",
+					"eventType"
+				],
+				"title": "AbTestBlockRecordEventResponse",
+				"type": "object"
+			},
+			"AbTestBlockStatsRequest": {
+				"additionalProperties": false,
+				"properties": {
+					"postId": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					},
+					"blockInstanceId": {
+						"type": "string",
+						"minLength": 8,
+						"maxLength": 64
+					},
+					"experimentId": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 191
+					},
+					"variantCount": {
+						"enum": [
+							2,
+							3
+						],
+						"type": "number"
+					},
+					"evaluationWindowDays": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 1,
+						"maximum": 365,
+						"multipleOf": 1
+					}
+				},
+				"required": [
+					"postId",
+					"blockInstanceId",
+					"experimentId",
+					"variantCount",
+					"evaluationWindowDays"
+				],
+				"title": "AbTestBlockStatsRequest",
+				"type": "object"
+			},
+			"AbTestBlockStatsResponse": {
+				"additionalProperties": false,
+				"properties": {
+					"instance": {
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"experimentId": {
+								"type": "string",
+								"minLength": 1,
+								"maxLength": 191
+							},
+							"variantCount": {
+								"enum": [
+									2,
+									3
+								],
+								"type": "number"
+							},
+							"variants": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"additionalProperties": false,
+									"properties": {
+										"variantKey": {
+											"enum": [
+												"a",
+												"b",
+												"c"
+											],
+											"type": "string"
+										},
+										"impressions": {
+											"type": "integer",
+											"x-typeTag": "uint32",
+											"minimum": 0,
+											"maximum": 4294967295,
+											"multipleOf": 1
+										},
+										"clicks": {
+											"type": "integer",
+											"x-typeTag": "uint32",
+											"minimum": 0,
+											"maximum": 4294967295,
+											"multipleOf": 1
+										},
+										"ctr": {
+											"type": "number",
+											"minimum": 0,
+											"maximum": 1
+										}
+									},
+									"required": [
+										"variantKey",
+										"impressions",
+										"clicks"
+									]
+								}
+							},
+							"postId": {
+								"type": "integer",
+								"x-typeTag": "uint32",
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
+							},
+							"blockInstanceId": {
+								"type": "string",
+								"minLength": 8,
+								"maxLength": 64
+							},
+							"postCount": {
+								"type": "integer",
+								"x-typeTag": "uint32",
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
+							},
+							"blockInstanceCount": {
+								"type": "integer",
+								"x-typeTag": "uint32",
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
+							},
+							"updatedAt": {
+								"type": "integer",
+								"x-typeTag": "uint32",
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
+							}
+						},
+						"required": [
+							"experimentId",
+							"variantCount",
+							"variants"
+						]
+					},
+					"experiment": {
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"experimentId": {
+								"type": "string",
+								"minLength": 1,
+								"maxLength": 191
+							},
+							"variantCount": {
+								"enum": [
+									2,
+									3
+								],
+								"type": "number"
+							},
+							"variants": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"additionalProperties": false,
+									"properties": {
+										"variantKey": {
+											"enum": [
+												"a",
+												"b",
+												"c"
+											],
+											"type": "string"
+										},
+										"impressions": {
+											"type": "integer",
+											"x-typeTag": "uint32",
+											"minimum": 0,
+											"maximum": 4294967295,
+											"multipleOf": 1
+										},
+										"clicks": {
+											"type": "integer",
+											"x-typeTag": "uint32",
+											"minimum": 0,
+											"maximum": 4294967295,
+											"multipleOf": 1
+										},
+										"ctr": {
+											"type": "number",
+											"minimum": 0,
+											"maximum": 1
+										}
+									},
+									"required": [
+										"variantKey",
+										"impressions",
+										"clicks"
+									]
+								}
+							},
+							"postId": {
+								"type": "integer",
+								"x-typeTag": "uint32",
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
+							},
+							"blockInstanceId": {
+								"type": "string",
+								"minLength": 8,
+								"maxLength": 64
+							},
+							"postCount": {
+								"type": "integer",
+								"x-typeTag": "uint32",
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
+							},
+							"blockInstanceCount": {
+								"type": "integer",
+								"x-typeTag": "uint32",
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
+							},
+							"updatedAt": {
+								"type": "integer",
+								"x-typeTag": "uint32",
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
+							}
+						},
+						"required": [
+							"experimentId",
+							"variantCount",
+							"variants"
+						]
+					},
+					"report": {
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"allocation": {
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"status": {
+										"enum": [
+											"balanced",
+											"pending",
+											"mismatch"
+										],
+										"type": "string"
+									},
+									"samples": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"variant": {
+													"enum": [
+														"a",
+														"b",
+														"c"
+													],
+													"type": "string"
+												},
+												"expected": {
+													"type": "number"
+												},
+												"observed": {
+													"type": "number"
+												}
+											},
+											"required": [
+												"variant",
+												"expected",
+												"observed"
+											]
+										}
+									}
+								},
+								"required": [
+									"status",
+									"samples"
+								]
+							},
+							"metric": {
+								"enum": [
+									"ctr",
+									"conversion"
+								],
+								"type": "string"
+							},
+							"productId": {
+								"type": "integer",
+								"x-typeTag": "uint32",
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
+							},
+							"sales": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"additionalProperties": false,
+									"properties": {
+										"variant": {
+											"enum": [
+												"a",
+												"b",
+												"c"
+											],
+											"type": "string"
+										},
+										"currency": {
+											"type": "string"
+										},
+										"orders": {
+											"type": "integer",
+											"x-typeTag": "uint32",
+											"minimum": 0,
+											"maximum": 4294967295,
+											"multipleOf": 1
+										},
+										"revenue": {
+											"type": "number",
+											"minimum": 0
+										}
+									},
+									"required": [
+										"variant",
+										"currency",
+										"orders",
+										"revenue"
+									]
+								}
+							},
+							"goalKey": {
+								"type": "string"
+							},
+							"through": {
+								"type": "string",
+								"minLength": 10,
+								"maxLength": 10
+							},
+							"daily": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"additionalProperties": false,
+									"properties": {
+										"conversions": {
+											"type": "integer",
+											"x-typeTag": "uint32",
+											"minimum": 0,
+											"maximum": 4294967295,
+											"multipleOf": 1
+										},
+										"date": {
+											"type": "string",
+											"minLength": 10,
+											"maxLength": 10
+										},
+										"variantKey": {
+											"enum": [
+												"a",
+												"b",
+												"c"
+											],
+											"type": "string"
+										},
+										"impressions": {
+											"type": "integer",
+											"x-typeTag": "uint32",
+											"minimum": 0,
+											"maximum": 4294967295,
+											"multipleOf": 1
+										},
+										"clicks": {
+											"type": "integer",
+											"x-typeTag": "uint32",
+											"minimum": 0,
+											"maximum": 4294967295,
+											"multipleOf": 1
+										}
+									},
+									"required": [
+										"date",
+										"variantKey",
+										"impressions",
+										"clicks"
+									]
+								}
+							},
+							"intervals": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"additionalProperties": false,
+									"properties": {
+										"variantKey": {
+											"enum": [
+												"a",
+												"b",
+												"c"
+											],
+											"type": "string"
+										},
+										"activeDays": {
+											"type": "integer",
+											"x-typeTag": "uint32",
+											"minimum": 0,
+											"maximum": 4294967295,
+											"multipleOf": 1
+										},
+										"lower": {
+											"type": "number",
+											"minimum": 0,
+											"maximum": 1
+										},
+										"upper": {
+											"type": "number",
+											"minimum": 0,
+											"maximum": 1
+										}
+									},
+									"required": [
+										"variantKey",
+										"activeDays"
+									]
+								}
+							},
+							"reasonCode": {
+								"enum": [
+									"off",
+									"manual",
+									"locked",
+									"candidate",
+									"minimum-days",
+									"allocation",
+									"overlap",
+									"invalid-data",
+									"thresholds-not-met",
+									"tie",
+									"insufficient-data"
+								],
+								"type": "string"
+							},
+							"candidate": {
+								"enum": [
+									"a",
+									"b",
+									"c"
+								],
+								"type": "string"
+							},
+							"minimumActiveDays": {
+								"type": "integer",
+								"x-typeTag": "uint32",
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
+							}
+						},
+						"required": [
+							"through",
+							"daily",
+							"intervals",
+							"reasonCode",
+							"minimumActiveDays"
+						]
+					}
+				},
+				"required": [
+					"instance",
+					"experiment"
+				],
+				"title": "AbTestBlockStatsResponse",
+				"type": "object"
+			},
+			"AbTestBlockReevaluateRequest": {
+				"additionalProperties": false,
+				"properties": {
+					"minimumConversionsPerVariant": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					},
+					"postId": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					},
+					"blockInstanceId": {
+						"type": "string",
+						"minLength": 8,
+						"maxLength": 64
+					},
+					"experimentId": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 191
+					},
+					"variantCount": {
+						"enum": [
+							2,
+							3
+						],
+						"type": "number"
+					},
+					"metric": {
+						"enum": [
+							"ctr",
+							"conversion"
+						],
+						"type": "string"
+					},
+					"minimumImpressionsPerVariant": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					},
+					"minimumClicksPerVariant": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					},
+					"evaluationWindowDays": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 1,
+						"maximum": 365,
+						"multipleOf": 1
+					},
+					"minimumActiveDays": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 1,
+						"maximum": 365,
+						"multipleOf": 1
+					},
+					"lockWinnerAfterSelection": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"postId",
+					"blockInstanceId",
+					"experimentId",
+					"variantCount",
+					"metric",
+					"minimumImpressionsPerVariant",
+					"minimumClicksPerVariant",
+					"evaluationWindowDays",
+					"lockWinnerAfterSelection"
+				],
+				"title": "AbTestBlockReevaluateRequest",
+				"type": "object"
+			},
+			"AbTestBlockReevaluateResponse": {
+				"additionalProperties": false,
+				"properties": {
+					"status": {
+						"enum": [
+							"no-winner",
+							"candidate",
+							"winner-locked"
+						],
+						"type": "string"
+					},
+					"metric": {
+						"enum": [
+							"ctr",
+							"conversion"
+						],
+						"type": "string"
+					},
+					"reasonCode": {
+						"enum": [
+							"off",
+							"manual",
+							"locked",
+							"candidate",
+							"minimum-days",
+							"allocation",
+							"overlap",
+							"invalid-data",
+							"thresholds-not-met",
+							"tie",
+							"insufficient-data"
+						],
+						"type": "string"
+					},
+					"winner": {
+						"enum": [
+							"a",
+							"b",
+							"c"
+						],
+						"type": "string"
+					},
+					"evaluatedAt": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					},
+					"lockedAt": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					},
+					"variants": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"randomized": {
+									"type": "integer",
+									"x-typeTag": "uint32",
+									"minimum": 0,
+									"maximum": 4294967295,
+									"multipleOf": 1
+								},
+								"conversions": {
+									"type": "integer",
+									"x-typeTag": "uint32",
+									"minimum": 0,
+									"maximum": 4294967295,
+									"multipleOf": 1
+								},
+								"variant": {
+									"enum": [
+										"a",
+										"b",
+										"c"
+									],
+									"type": "string"
+								},
+								"impressions": {
+									"type": "integer",
+									"x-typeTag": "uint32",
+									"minimum": 0,
+									"maximum": 4294967295,
+									"multipleOf": 1
+								},
+								"clicks": {
+									"type": "integer",
+									"x-typeTag": "uint32",
+									"minimum": 0,
+									"maximum": 4294967295,
+									"multipleOf": 1
+								},
+								"activeDays": {
+									"type": "integer",
+									"x-typeTag": "uint32",
+									"minimum": 0,
+									"maximum": 4294967295,
+									"multipleOf": 1
+								},
+								"ctr": {
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								}
+							},
+							"required": [
+								"variant",
+								"impressions",
+								"clicks",
+								"activeDays"
+							]
+						}
+					},
+					"stats": {
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"instance": {
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"experimentId": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 191
+									},
+									"variantCount": {
+										"enum": [
+											2,
+											3
+										],
+										"type": "number"
+									},
+									"variants": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"variantKey": {
+													"enum": [
+														"a",
+														"b",
+														"c"
+													],
+													"type": "string"
+												},
+												"impressions": {
+													"type": "integer",
+													"x-typeTag": "uint32",
+													"minimum": 0,
+													"maximum": 4294967295,
+													"multipleOf": 1
+												},
+												"clicks": {
+													"type": "integer",
+													"x-typeTag": "uint32",
+													"minimum": 0,
+													"maximum": 4294967295,
+													"multipleOf": 1
+												},
+												"ctr": {
+													"type": "number",
+													"minimum": 0,
+													"maximum": 1
+												}
+											},
+											"required": [
+												"variantKey",
+												"impressions",
+												"clicks"
+											]
+										}
+									},
+									"postId": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									},
+									"blockInstanceId": {
+										"type": "string",
+										"minLength": 8,
+										"maxLength": 64
+									},
+									"postCount": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									},
+									"blockInstanceCount": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									},
+									"updatedAt": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									}
+								},
+								"required": [
+									"experimentId",
+									"variantCount",
+									"variants"
+								]
+							},
+							"experiment": {
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"experimentId": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 191
+									},
+									"variantCount": {
+										"enum": [
+											2,
+											3
+										],
+										"type": "number"
+									},
+									"variants": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"variantKey": {
+													"enum": [
+														"a",
+														"b",
+														"c"
+													],
+													"type": "string"
+												},
+												"impressions": {
+													"type": "integer",
+													"x-typeTag": "uint32",
+													"minimum": 0,
+													"maximum": 4294967295,
+													"multipleOf": 1
+												},
+												"clicks": {
+													"type": "integer",
+													"x-typeTag": "uint32",
+													"minimum": 0,
+													"maximum": 4294967295,
+													"multipleOf": 1
+												},
+												"ctr": {
+													"type": "number",
+													"minimum": 0,
+													"maximum": 1
+												}
+											},
+											"required": [
+												"variantKey",
+												"impressions",
+												"clicks"
+											]
+										}
+									},
+									"postId": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									},
+									"blockInstanceId": {
+										"type": "string",
+										"minLength": 8,
+										"maxLength": 64
+									},
+									"postCount": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									},
+									"blockInstanceCount": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									},
+									"updatedAt": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									}
+								},
+								"required": [
+									"experimentId",
+									"variantCount",
+									"variants"
+								]
+							},
+							"report": {
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"allocation": {
+										"type": "object",
+										"additionalProperties": false,
+										"properties": {
+											"status": {
+												"enum": [
+													"balanced",
+													"pending",
+													"mismatch"
+												],
+												"type": "string"
+											},
+											"samples": {
+												"type": "array",
+												"items": {
+													"type": "object",
+													"additionalProperties": false,
+													"properties": {
+														"variant": {
+															"enum": [
+																"a",
+																"b",
+																"c"
+															],
+															"type": "string"
+														},
+														"expected": {
+															"type": "number"
+														},
+														"observed": {
+															"type": "number"
+														}
+													},
+													"required": [
+														"variant",
+														"expected",
+														"observed"
+													]
+												}
+											}
+										},
+										"required": [
+											"status",
+											"samples"
+										]
+									},
+									"metric": {
+										"enum": [
+											"ctr",
+											"conversion"
+										],
+										"type": "string"
+									},
+									"productId": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									},
+									"sales": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"variant": {
+													"enum": [
+														"a",
+														"b",
+														"c"
+													],
+													"type": "string"
+												},
+												"currency": {
+													"type": "string"
+												},
+												"orders": {
+													"type": "integer",
+													"x-typeTag": "uint32",
+													"minimum": 0,
+													"maximum": 4294967295,
+													"multipleOf": 1
+												},
+												"revenue": {
+													"type": "number",
+													"minimum": 0
+												}
+											},
+											"required": [
+												"variant",
+												"currency",
+												"orders",
+												"revenue"
+											]
+										}
+									},
+									"goalKey": {
+										"type": "string"
+									},
+									"through": {
+										"type": "string",
+										"minLength": 10,
+										"maxLength": 10
+									},
+									"daily": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"conversions": {
+													"type": "integer",
+													"x-typeTag": "uint32",
+													"minimum": 0,
+													"maximum": 4294967295,
+													"multipleOf": 1
+												},
+												"date": {
+													"type": "string",
+													"minLength": 10,
+													"maxLength": 10
+												},
+												"variantKey": {
+													"enum": [
+														"a",
+														"b",
+														"c"
+													],
+													"type": "string"
+												},
+												"impressions": {
+													"type": "integer",
+													"x-typeTag": "uint32",
+													"minimum": 0,
+													"maximum": 4294967295,
+													"multipleOf": 1
+												},
+												"clicks": {
+													"type": "integer",
+													"x-typeTag": "uint32",
+													"minimum": 0,
+													"maximum": 4294967295,
+													"multipleOf": 1
+												}
+											},
+											"required": [
+												"date",
+												"variantKey",
+												"impressions",
+												"clicks"
+											]
+										}
+									},
+									"intervals": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"variantKey": {
+													"enum": [
+														"a",
+														"b",
+														"c"
+													],
+													"type": "string"
+												},
+												"activeDays": {
+													"type": "integer",
+													"x-typeTag": "uint32",
+													"minimum": 0,
+													"maximum": 4294967295,
+													"multipleOf": 1
+												},
+												"lower": {
+													"type": "number",
+													"minimum": 0,
+													"maximum": 1
+												},
+												"upper": {
+													"type": "number",
+													"minimum": 0,
+													"maximum": 1
+												}
+											},
+											"required": [
+												"variantKey",
+												"activeDays"
+											]
+										}
+									},
+									"reasonCode": {
+										"enum": [
+											"off",
+											"manual",
+											"locked",
+											"candidate",
+											"minimum-days",
+											"allocation",
+											"overlap",
+											"invalid-data",
+											"thresholds-not-met",
+											"tie",
+											"insufficient-data"
+										],
+										"type": "string"
+									},
+									"candidate": {
+										"enum": [
+											"a",
+											"b",
+											"c"
+										],
+										"type": "string"
+									},
+									"minimumActiveDays": {
+										"type": "integer",
+										"x-typeTag": "uint32",
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
+									}
+								},
+								"required": [
+									"through",
+									"daily",
+									"intervals",
+									"reasonCode",
+									"minimumActiveDays"
+								]
+							}
+						},
+						"required": [
+							"instance",
+							"experiment"
+						]
+					}
+				},
+				"required": [
+					"status",
+					"metric",
+					"reasonCode",
+					"evaluatedAt",
+					"variants",
+					"stats"
+				],
+				"title": "AbTestBlockReevaluateResponse",
+				"type": "object"
+			}
+		},
+		"securitySchemes": {
+			"wpRestNonce": {
+				"description": "WordPress REST nonce sent in the X-WP-Nonce header.",
+				"in": "header",
+				"name": "X-WP-Nonce",
+				"type": "apiKey"
+			}
+		}
+	},
+	"info": {
+		"title": "WPTypia A/B Test Block",
+		"version": "1.0.0"
+	},
+	"openapi": "3.1.0",
+	"paths": {
+		"/abtest-block/v1/experiments": {
+			"get": {
+				"operationId": "listExperiments",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AbTestRunsResponse"
+								}
+							}
+						},
+						"description": "Successful response"
+					}
+				},
+				"tags": [
+					"Reports"
+				],
+				"x-typia-authIntent": "authenticated",
+				"x-wp-typia-authPolicy": "authenticated-rest-nonce",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "before",
+						"required": true,
+						"schema": {
+							"type": "number",
+							"x-typeTag": "uint32"
+						}
+					}
+				],
+				"security": [
+					{
+						"wpRestNonce": []
+					}
+				]
+			}
+		},
+		"/abtest-block/v1/assign": {
+			"post": {
+				"operationId": "assignVariant",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AbTestAssignResponse"
+								}
+							}
+						},
+						"description": "Successful response"
+					}
+				},
+				"tags": [
+					"Delivery"
+				],
+				"x-typia-authIntent": "public",
+				"x-wp-typia-authPolicy": "public-read",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/AbTestAssignRequest"
+							}
+						}
+					},
+					"required": true
+				}
+			}
+		},
+		"/abtest-block/v1/event": {
+			"post": {
+				"operationId": "recordEvent",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AbTestBlockRecordEventResponse"
+								}
+							}
+						},
+						"description": "Successful response"
+					}
+				},
+				"tags": [
+					"Tracking"
+				],
+				"x-typia-authIntent": "public-write-protected",
+				"x-wp-typia-authPolicy": "public-signed-token",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/AbTestBlockRecordEventRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"x-wp-typia-publicTokenField": "publicWriteToken"
+			}
+		},
+		"/abtest-block/v1/stats": {
+			"get": {
+				"operationId": "fetchStats",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AbTestBlockStatsResponse"
+								}
+							}
+						},
+						"description": "Successful response"
+					}
+				},
+				"tags": [
+					"Reports"
+				],
+				"x-typia-authIntent": "authenticated",
+				"x-wp-typia-authPolicy": "authenticated-rest-nonce",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "postId",
+						"required": true,
+						"schema": {
+							"type": "number",
+							"x-typeTag": "uint32"
+						}
+					},
+					{
+						"in": "query",
+						"name": "blockInstanceId",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 8,
+							"maxLength": 64
+						}
+					},
+					{
+						"in": "query",
+						"name": "experimentId",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 191
+						}
+					},
+					{
+						"in": "query",
+						"name": "variantCount",
+						"required": true,
+						"schema": {
+							"enum": [
+								2,
+								3
+							],
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "evaluationWindowDays",
+						"required": true,
+						"schema": {
+							"type": "number",
+							"x-typeTag": "uint32",
+							"minimum": 1,
+							"maximum": 365
+						}
+					}
+				],
+				"security": [
+					{
+						"wpRestNonce": []
+					}
+				]
+			}
+		},
+		"/abtest-block/v1/reevaluate": {
+			"post": {
+				"operationId": "reevaluateExperiment",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AbTestBlockReevaluateResponse"
+								}
+							}
+						},
+						"description": "Successful response"
+					}
+				},
+				"tags": [
+					"Reports"
+				],
+				"x-typia-authIntent": "authenticated",
+				"x-wp-typia-authPolicy": "authenticated-rest-nonce",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/AbTestBlockReevaluateRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"security": [
+					{
+						"wpRestNonce": []
+					}
+				]
+			}
+		}
+	},
+	"tags": [
+		{
+			"name": "Reports"
+		},
+		{
+			"name": "Delivery"
+		},
+		{
+			"name": "Tracking"
+		}
+	]
+}

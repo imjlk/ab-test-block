@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "abtest-block/variant",
-	"version": "0.4.1",
+	"version": "1.0.0",
 	"title": "Variant",
 	"category": "design",
 	"icon": "excerpt-view",
@@ -15,7 +15,7 @@
 		"inserter": false,
 		"reusable": false
 	},
-	"textdomain": "ab-test-block",
+	"textdomain": "wptypia-ab-test-block",
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
 	"attributes": {
@@ -41,14 +41,14 @@
 		"innerBlocks": [
 			{
 				"attributes": {
-					"content": "Variant A: Free shipping framing",
+					"content": "What’s for dinner this week?",
 					"level": 3
 				},
 				"name": "core/heading"
 			},
 			{
 				"attributes": {
-					"content": "Use this canonical fixture to validate editor and front-end parity around shell styling, spacing, and CTA rhythm."
+					"content": "Every Sunday, get one seasonal recipe and a short shopping list in your inbox."
 				},
 				"name": "core/paragraph"
 			},
@@ -57,8 +57,8 @@
 					{
 						"attributes": {
 							"className": "abtest-cta",
-							"text": "Explore Variant A",
-							"url": "#variant-a"
+							"text": "Subscribe free",
+							"url": "#subscribe"
 						},
 						"name": "core/button"
 					}

@@ -1,220 +1,162 @@
-# A/B Test Block
+# WPTypia A/B Test Block
 
-Block Directory-ready Gutenberg block plugin for running A/B and A/B/C content experiments directly inside the editor.
+![WPTypia A/B Test Block. Which button gets more clicks?](.wordpress-org/banner-1544x500.png)
 
-## What It Includes
+Would your readers choose **Subscribe free** or **Send me the recipes**? Put both invitations on one page, show one to each reader and compare their clicks in the WordPress editor.
 
--   One top-level `A/B Test` block plus an internal `Variant` child block
--   A/B or A/B/C authoring with fixed variant slots
--   Weighted delivery, sticky assignment, query-string preview overrides
--   Front-end render modes for either pruning inactive variants or hiding them after hydration
--   Sticky assignment scoped either to this page/block or to a shared experiment ID
--   Manual winner and CTR-based automatic winner
--   Editor actions for marking a selected block as the primary CTA
--   Quick-start starter templates for seeding common experiment layouts
--   Fresh experiment lifecycle actions for starting a new run or using the current winner as a new baseline
--   Variant productivity actions for copying the visible variant, swapping A/B content, and syncing structure from the active variant
--   Decision-oriented variant compare cards plus CTA fallback visibility in the editor
--   Viewable impression and primary CTA click aggregation through REST + custom table
--   Browser event, `window.kexpLayer`, `window.dataLayer`, and Clarity hook outputs
--   Server stats surfaced back into the editor Diagnostics panel
--   Optional assignment label that can be toggled in both the toolbar and inspector
+[한국어 시작 가이드](docs/guide.ko.html) · [Directory description and FAQ](readme.txt) · [Release history](CHANGELOG.md)
 
-## Tracking Semantics
+**[Try the live experiment in WordPress Playground ↗](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/imjlk/ab-test-block/playground-build/demo.json)**
 
--   `impression` means the active variant stays at least 50% visible for 1 second.
--   `click` means the first primary CTA click for the block on the current page.
--   `abtest_stats` / `abtest:stats` carry saved aggregate stats after counted events.
--   When a CTA-capable block is selected in the editor, use `Primary CTA` from the toolbar or the `Tracking` panel to add the explicit marker automatically.
--   For custom markup, use the `data-abtest-cta` attribute instead.
--   If no CTA marker exists inside the active variant, links and buttons fall back automatically.
--   The editor now tells you whether the active variant has an explicit primary CTA, is relying on fallback tracking, or still needs a CTA candidate.
+Switch A and B in the editor. Click a button on the published post and open **View results** back in the editor. Your demo runs in this browser. No signup or hosting is required.
 
-## Experiment Identity
+## Try it on a post
 
--   A single block instance is identified by `postId + blockInstanceId`.
--   `experimentId` is the logical experiment key and may be reused across multiple posts or pages.
--   The default sticky identity is a first-party cookie, not logged-in user identity.
--   Default sticky scope is the current page/block instance.
--   Optional shared-experiment sticky uses the cookie key `abtest_exp_{experimentId}`.
--   Page-block sticky uses the cookie key `abtest_{postId}_{blockInstanceId}`.
--   Existing `localStorage` keys are treated as a one-release migration fallback and promoted into cookies on the front end.
--   Server-side stats are aggregate only. Individual browser sticky assignments are not readable from the server.
--   Future CLI/reporting work should support both per-instance inspection and cross-post aggregation by `experimentId`.
+1. Install the ZIP and activate **WPTypia A/B Test Block**. Insert **A/B Test** in a post or page.
+2. Choose **Newsletter signup**. Keep the offer and destination the same. Replace the sample links in A and B. The **Primary CTA** button is already marked in each.
+3. Pick a split in **Traffic Allocation**. For a third version, choose A/B/C in **General**.
+4. Exclude the page from shared caches or enable **Shared page cache** for every experiment on it. Save, then use **Preview** in the inspector to open a version without counting it. A regular visit to the published URL counts.
+5. Open **View results**. Use **Winning Rules → Manual** to keep one version, then save. Open **Experiment checks** to review actions, links and traffic. In Automatic mode the recommendation stays advisory until you enable locking.
 
-## Front-end Output
+![Sample experiment with 250 impressions per version, comparing 15 clicks with 24.](.wordpress-org/screenshot-3.png)
 
--   Default front-end output is `Only render chosen variant`, which uses the internal `dom-prune` mode to render only the resolved active variant into the front-end HTML.
--   Optional `Keep all variants in HTML` mode uses the internal `css-hide` behavior and hides inactive variants after hydration.
--   Query preview, locked winner, manual winner, automatic winner candidate, sticky assignment, and weighted random all share the same precedence in PHP and the browser runtime.
--   The assignment label is hidden by default and can be toggled from the block toolbar or the `Labels & Hints` inspector panel.
--   The `Variant structure` panel compares every other variant against the active structure and offers one-click sync when they no longer match.
--   `Quick-start templates` seed every variant with the same starting layout and pre-mark the starter button as the primary CTA.
--   `Compare variants` keeps the active variant as the baseline, summarizes changed blocks only for the other variants, and links directly into edit or structure sync actions.
+A gets 15 clicks in 250 impressions and B gets 24. The change from 6% to 9.6% is **+3.6 percentage points**, or **+60% relative to A**. Their estimated ranges still overlap. Open **Daily results** to see whether a few busy days drove the change. In this example 6 and 7 visitors reach the confirmation page. The difference in signups is just one.
 
-## REST and Diagnostics Surface
+## From an existing block to a finished test
 
--   `GET /wp-json/abtest-block/v1/stats` returns both `instance` and `experiment` snapshots.
--   `POST /wp-json/abtest-block/v1/event` and `POST /wp-json/abtest-block/v1/reevaluate` both return the latest stats snapshot.
--   Automatic reevaluation now returns a `reasonCode` such as `thresholds-not-met`, `tie`, or `insufficient-data` so Diagnostics and CLI output explain why a winner does or does not exist.
--   The editor Diagnostics panel shows `This block` and `This experiment` cards with impressions, clicks, CTR, last update time, and short winner explanations.
--   `Winning Rules` can now reevaluate automatic winner state on demand, apply the current candidate as a manual winner, or return a manual winner back to automatic mode.
+1. Select a heading, paragraph, group, column layout, cover, image, list, buttons block or its sole button. **Create A/B Test** wraps two independent copies in the current position. The editor respects insertion and removal restrictions.
+2. In **Schedule and goals**, set optional UTC dates. Start is inclusive and end exclusive. Paused and future tests serve A. Ended tests serve the saved manual or locked winner or default to A. Dates are evaluated on delivery and writes, so no background scheduling is needed.
+3. To compare signups, set a goal such as `signup`. Changing the key creates a fresh experiment and resets its winner. Put `abtest-goal-signup` in the Additional CSS class(es) of a block on the same site's separate confirmation page. The first eligible visit after exposure in the same tab consumes the pending record. A same-page form can instead dispatch `window.dispatchEvent(new CustomEvent('abtest:convert', {detail: {goal: 'signup'}}))` on success after an impression. Keep impressions enabled. The one-hour token bounds attribution. For automatic decisions, choose CTR or conversion rate under **Winning Rules → Winner metric**. Conversion-based decisions require a goal and impressions. They use their own minimum per variant.
+4. In the editor’s **General** panel open **A/B experiments**, or use Options → Panels → **A/B experiments**. Older editors may place the item directly in Options. The list shows lifetime results for posts you can edit. Export all matching rows as UTF-8 CSV with fractional rates. Filter by **History** for removed tests.
+5. **Experiment lifecycle → Apply winner** replaces the wrapper with normal editable blocks. Verify the selection before saving. An undo before saving preserves the test. History starts when a previously saved experiment disappears from the post. Applying a version records your choice with the archived result. Ordinary removal retains the last saved winner, if any.
 
-## Operations
+![Experiment history and conversion report in Gutenberg](.wordpress-org/screenshot-5.png)
 
--   `wp abtest-block experiments --format=table|json [--limit=<n>]` lists tracked experiments with aggregate counts and last update time.
--   `wp abtest-block stats --post=<id> --block-instance=<id>` shows the current block-instance snapshot.
--   `wp abtest-block stats --experiment=<id>` shows the shared experiment aggregate snapshot.
--   `wp abtest-block winner-state --post=<id> --block-instance=<id> --format=json` shows the stored winner snapshot for one block instance.
--   The `winner-state` JSON also includes `reasonSummary`, `thresholds`, and `variantProgress` so the current automatic winner state is readable without opening the editor.
--   `define( 'AB_TEST_BLOCK_DISABLE_TRACKING', true );` disables new tracking writes and browser-layer emits site-wide while keeping saved stats readable.
--   Advanced installations can also short-circuit tracking through the `ab_test_block_tracking_enabled` filter.
+## Audience and purchase reports
 
-## WordPress Playground
+Open **Audience** to restrict a test by device, sign-in state, `utm_source` and referring host. A visitor must match every configured condition. Other visitors see A without measurement. WordPress uses `wp_is_mobile()`. Browser referrer restrictions can exclude visits. A preview remains available, so use only public content. Changing the audience or product starts a new run on save. The editor dashboard retains the old conditions in history and CSV.
 
--   Open the latest `main` build in Playground: [Open in Playground](https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Fimjlk%2Fab-test-block%2Fplayground-build%2F.wordpress-org%2Fblueprints%2Fgithub-blueprint.json)
--   That README link uses the generated `playground-build` branch, which is refreshed from `main` and serves the current built plugin zip plus blueprint.
--   `bun run playground:sync` regenerates the tracked blueprint files under `.wordpress-org/blueprints/`.
--   `bun run playground:preview-link` prints the raw `playground-build` blueprint URL and the matching Playground link for the current repository remote.
--   `.wordpress-org/blueprints/blueprint.json` is the WordPress.org preview blueprint that is meant to land in the plugin SVN assets path as `assets/blueprints/blueprint.json`.
--   `bun run wordpress-org:copy-assets -- --target=/path/to/svn/assets` copies only the publishable WordPress.org assets into an existing SVN `assets/` directory.
--   Pull requests from this repository get a Playground preview button in the PR description with the current branch build installed.
+![An experiment for signed-out mobile visitors from a newsletter](.wordpress-org/screenshot-6.png)
 
-## Development
+If WooCommerce is active and you can view its reports, select a product by ID in **Schedule and goals**. A first-party HttpOnly cookie links the most recent qualifying exposure per product to a checkout within an hour. The optional integration reads WooCommerce orders and line refunds. It sums positive net line totals by payment date and currency, excluding taxes and shipping. A refund assigned only to the overall order cannot be apportioned to a product. Only users who can edit the post and view WooCommerce reports see these sales. See [storage and attribution details](readme.txt). Purchase metrics are separate from the conversion goal.
 
-```bash
-bun install
-bun run start
+## Plan and check an experiment
+
+- **Sample size planner** uses a [two-proportion normal approximation](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.power_proportions_2indep.html), 80% power and two-sided alpha 0.05 split across comparisons against A. It estimates a fresh run with the current weights and minimums. It does not predict when the stricter automatic lock will trigger.
+- **Traffic check (SRM)** measures new random impressions, excluding sticky visits and forced delivery. The [sample ratio mismatch diagnostic](https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/) uses [Pearson critical values](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3674.htm) at alpha .001, with one or two degrees of freedom. It waits for five expected observations per arm. Treat it as an exposure-quality signal. Changing weights selects a separate daily series, and returning to a previous split includes earlier observations under that split in the window.
+- **Test audience** checks simulated values locally. **Book a demo** and **Download the guide** seed conversion goals when the current test has none. Replace the CTA link and connect the actual success signal.
+- **Restore experiment** is available on the original post for newly applied winners with a saved backup. Only an unchanged, unique match in its saved position is replaced. Otherwise you can append an independent copy. Review dates before resuming the paused experiment.
+- Both same-page completions and confirmation markers retry transient failures with the same exposure ID. The server pairs a unique receipt with the daily increment in a database transaction. Retry delays start at 1, 3 and 9 seconds and respect Retry-After. The original one-hour attribution limit still applies. See the privacy section of [readme.txt](readme.txt).
+
+![Sample size planner in Gutenberg](.wordpress-org/screenshot-7.png)
+
+## How it works
+
+- WordPress 6.9 or newer, PHP 7.4 or newer. The parent is a dynamic block with a static Variant child. Keep the names `abtest-block/test` and `abtest-block/variant` and their saved markup stable.
+- PHP decides which version to show. A scoped preview takes precedence. Manual mode applies the saved choice. Automatic mode serves the locked version when locking is enabled. An unlocked candidate keeps the traffic split running. Otherwise the plugin uses a sticky assignment if available and then weighted random selection.
+- The default renders only the chosen child. Compatibility mode renders all versions with inactive ones hidden. Use regular post or page content for counted tests. The event handler verifies the saved block in that post. Synced patterns and template parts are outside that lookup.
+- With the default or CSS visibility mode, bypass full-page caches and CDN HTML caching for experiment pages. The server sends no-cache headers on singular posts containing the block. Caches that intercept before WordPress runs can ignore these headers. Purge old pages when upgrading.
+- **Shared page cache** is opt-in per experiment. Configure every experiment on a page and purge HTML on updates. All variants must be safe to publish together. The cacheable shell displays A unless a fresh request succeeds. POST `/abtest-block/v1/assign` returns a decision and, where allowed, a fresh event token. Stale revisions, private or password-protected posts, previews and disabled tracking never receive a live token. Bypass caching for all REST calls.
+- A first-party cookie remembers the letter for 30 days by default. The key is scoped to the post and block or the shared experiment ID. An existing local storage assignment can migrate to the cookie. Use the `ab_test_block_sticky_cookie_ttl_days` filter to change its lifetime.
+- With JavaScript enabled, a view qualifies after half the area that can fit in the viewport is visible in a foreground tab for one continuous second. A first CTA click before that timer fires counts both events in a single write if both tracking options are enabled. Without a marker, links, buttons and submit controls qualify. Custom HTML may use `data-abtest-cta`.
+- Counters use UTC calendar days. A block run is identified by post and block instance. A common experiment ID groups reports across pages. Automatic selection uses the individual block's counters. Changing an experiment ID in the inspector starts a new block run.
+- The defaults require 100 impressions, one click (one completion for the conversion metric) and three UTC dates with impressions **for each variant** in the last 14 UTC days. The active-day minimum is capped at the reporting window. A zero-share variant may prevent a decision. Disable locking, save and reevaluate to revisit a previous choice.
+- Database tables and winner metadata persist on deactivation and deletion so reinstalling preserves results. For privacy settings and analytics consent, see [the privacy section](readme.txt).
+
+## Reading the report
+
+The editor shows per-variant counts, rates, lift relative to A and approximate 95% simultaneous intervals for the selected metric for one snapshot. We calculate [Wilson score intervals](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm) with a [Bonferroni adjustment](https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm) across the two or three variants. A unique leader qualifies only when its lower bound exceeds every other upper bound after the configured minimums are met. This conservative decision rule assumes independent observations. Visitors can return, and repeated checks on a rolling window do not have a guaranteed 5% false positive rate. Treat recommendations as guidance.
+
+Switch the trend between impressions, clicks, CTR, conversions and conversion rate. Move the pointer across the plot or use the arrow keys on its slider. **Daily data** opens a table with the same values. Days with no views are gaps in the rate series. A zero baseline has no relative lift. Inconsistent counts (more measured actions than impressions) retain their raw values, omit the rate and prevent a new automatic decision. Start a fresh run if older data used different tracking rules.
+
+The editor-only `report` field includes daily totals, intervals, active dates and a reason code. Public opt-in aggregate events omit this history. An early click sends `includeImpression` and the server can confirm `impressionIncluded`. Cache exclusions still require site configuration.
+
+## Integration
+
+`GET /abtest-block/v1/stats` and `POST /abtest-block/v1/reevaluate` use WordPress REST authentication and check the current user's permission to edit the post. Save rule changes before reevaluating. Visitors send `POST /abtest-block/v1/event` with a short-lived token scoped to the post, experiment, block and variant. No browser-supplied threshold or timestamp controls automatic decisions. A public token limits where an event can be counted. It does not identify people or prevent repeated requests from automated traffic.
+
+Enable optional browser integrations in **Tracking**. Events include `abtest:assigned`, `abtest:impression`, `abtest:click`, `abtest:winner_applied` and `abtest:winner_changed`. The data layer uses underscores. The plugin can write to an existing `kexpLayer`, `dataLayer` or Clarity hook. It does not install external scripts. Since 0.5.0, `abtest:stats` and `abtest_stats` require **Share aggregate stats with visitors**. That option also makes the aggregate reports public in event responses.
+
+Use `define( 'AB_TEST_BLOCK_DISABLE_TRACKING', true );` in wp-config.php to suspend measurement, analytics emissions and assignment cookies. The `ab_test_block_tracking_enabled` filter can implement a site-specific consent check. Apply the same check on page and REST requests. Existing reports remain readable.
+
+`GET /abtest-block/v1/experiments?before=0` lists editable runs for authenticated users. Use `before` from the response for subsequent batches until zero. A report loads only when opened. Conversions are private to the editor. Page-confirmation tracking stores a short-lived assignment in session storage and does not verify transactions.
+
+### Read-only WP-CLI commands
+
+Use the optional helper in the source checkout or release kit. The install ZIP excludes developer tooling. When using the kit, replace `tools/wp-cli.php` with the path to `wp-cli.php`.
+
+```sh
+wp --require=tools/wp-cli.php abtest-block experiments --format=json --limit=20
+wp --require=tools/wp-cli.php abtest-block stats --post=1001 --block-instance=playdemo01
+wp --require=tools/wp-cli.php abtest-block stats --experiment=newsletter_cta
+wp --require=tools/wp-cli.php abtest-block winner-state --post=1001 --block-instance=playdemo01 --format=json
 ```
 
-## Validation
+The experiment list can be cached for a minute. The stats commands read current counters.
 
-```bash
-bun run typecheck
+## Local development and tests
+
+Use Node 24, Bun 1.4.5, Docker and the system zip and unzip tools. Use disposable local WordPress installs for tests and screenshots. The commands create and remove sample posts.
+
+```sh
+bun install --frozen-lockfile
 bun run lint
+bun run check:generated
+bun run typecheck
+bun run test
 bun run build
-```
-
-Recommended local loop:
-
-```bash
-bun run build
-bun run smoke:e2e:editor
-bun run visual:e2e:check
-bun run plugin-zip
-bun run wordpress-org:preflight
-bun run plugin-check:submission
-```
-
-## Smoke Modes
-
--   `bun run smoke:e2e:core` checks front-end render, `dom-prune` versus `css-hide`, `abtest_impression` / `abtest_stats`, sticky assignment for both `instance` and `experiment` scopes, and legacy `localStorage` migration into cookies.
--   `bun run smoke:e2e:editor` focuses on editor regressions such as parent selection retention, toolbar variant switching, visible variant persistence, block add/remove, and Diagnostics panel visibility.
--   The editor smoke also checks active-structure mismatch guidance, one-click structure sync, and A/B/C structure alignment flows.
--   `bun run smoke:e2e` runs the full suite by combining `core` and `editor`.
--   GitHub Actions only hard-asserts `smoke:e2e:core`.
--   The editor smoke keeps the `Experiment Identity` panel `Experiment ID` toggle as a best-effort check so sidebar DOM changes do not make CI flaky.
--   CI also runs a clean zip-install smoke that installs `ab-test-block.zip` into a fresh WordPress environment before checking routes and front-end render.
-
-## Visual QA
-
--   `bun run visual:e2e:update` refreshes the repo-tracked Playwright baseline screenshots for the canonical parity fixture.
--   `bun run visual:e2e:check` recaptures the same fixture locally and compares it against the committed baselines.
--   `bun run visual:e2e:ci` checks the most stable front-end subset (`front-a.png`) with a small pixel-diff tolerance so we can keep evaluating it as a future CI candidate.
--   `bun run wordpress-org:sync-screenshots` copies the current front/editor parity baselines into `.wordpress-org/screenshot-1.png` and `.wordpress-org/screenshot-2.png`.
--   The current baseline set covers:
-    -   front `Variant A`
-    -   front `Variant B`
-    -   editor with the parent block selected
-    -   editor with a child variant selected
--   The suite remains local-first while we keep stabilizing runner-to-runner screenshot drift before promoting any subset into CI.
-
-## Local WordPress Validation
-
-```bash
+bunx playwright install chromium
 bun run env:start
-```
-
-The local site runs at `http://localhost:8890/wp-admin` with username `admin` and password `password`.
-
-Suggested smoke-test loop:
-
-1. Insert the `A/B Test` block in a new post.
-2. Confirm A/B variants are created automatically and `Variant` is hidden from the inserter.
-3. Add and remove Variant C, adjust weights, save, reload, and confirm there is no invalid block warning.
-4. Preview with both `?abtest=experiment_id:b` and the block-specific preview key.
-5. Confirm frontend assignment, sticky behavior, viewable impressions, and CTA click tracking on a published post.
-
-Stop or reset the environment with:
-
-```bash
+bun run test:wordpress
+bun run smoke:e2e
+bun run smoke:e2e:roundtrip
+bun run smoke:e2e:migration
+bun run smoke:e2e:release
+bun run smoke:e2e:growth
+bun run visual:e2e:check
 bun run env:stop
-bun run env:destroy
 ```
+
+On an isolated localhost install with WooCommerce, set `AB_TEST_BLOCK_WC_TEST_FILE` to the WP-CLI path of `tests/woocommerce.php` for `bun run smoke:e2e:growth`. It creates test products, orders and refunds, and checks net sales in the editor. It skips payment gateways and suppresses mail in the fixture. Discard this test database after the run.
+
+`bun run start` watches source changes. The default wp-env URL is http://localhost:8890. Set `WP_ENV_PORT`, `WP_ENV_TESTS_PORT` and `AB_TEST_BLOCK_SITE_URL` together if the ports are busy. `AB_TEST_BLOCK_WP_CONTAINER` optionally selects an existing disposable Docker CLI container. CI covers WordPress 6.9 and 7.2. Use `visual:e2e:update` after reviewing intentional layout changes.
+
+The metadata and REST schemas are generated from TypeScript. Edit `src/types.ts` or `src/api-types.ts` and run `bun run build`. The [OpenAPI 3.1 document](src/api-schemas/routes.openapi.json) describes all five routes and their authentication. The PHP handlers read the separate request schemas. `bun run check:generated` checks the final files including the newsletter examples without writing to the checkout. The WordPress integration test checks successful responses against both schema sets.
+
+The build uses TypeScript 7 and the wp-typia runtime with typia 15.6 and ttsc 0.40. The WordPress ESLint preset uses the TypeScript 5 compiler API through a lint-only package alias. Keep these versions and the CI Bun version aligned when upgrading.
+
+The migration smoke test opens a [post serialized by 0.5.1](tests/fixtures/0.5.1.html) with two placements of one experiment, duplicates a nested block, saves and reloads the post. Keep this fixture unchanged. When a saved attribute or markup changes, add a new fixture and explicitly test the conversion before shipping.
+
+Regenerate demo posts with `bun run playground:sync`. The GitHub preview blueprint uses the published playground-build branch, so it reflects that branch only. The WordPress.org blueprint expects the directory to supply the plugin.
 
 ## Packaging
 
-```bash
-bun run plugin-zip
+The submission version is pinned to `1.0.0` in `scripts/wordpress-org-utils.ts`. Keep new notes under that heading while preparing the submission. Run `bun run release:prepare` to sync the plugin, blocks, REST metadata and catalogs. The release workflow preserves pending Sampo changesets and leaves the version fixed. Use `bun run release:check` for a read-only check. Compare checksums to distinguish test builds with the same version.
+
+```sh
+bun run wordpress-org:brand
+bun run wordpress-org:sync-screenshots
 bun run playground:sync
-bun run wordpress-org:preflight
-bun run wordpress-org:stage
-bun run plugin-check:submission
-```
-
-This generates a submission-ready zip that includes the built plugin files under the `ab-test-block` root folder.
-
-The Playground blueprint sync keeps these repo-tracked files up to date:
-
--   `.wordpress-org/blueprints/blueprint.json`
--   `.wordpress-org/blueprints/github-blueprint.json`
-
-## WordPress.org Deployment
-
-Use this release sequence:
-
-1. Merge the release PR generated from `sampo`.
-2. Tag the version and publish the GitHub release.
-3. Run the manual `WordPress.org Deploy` workflow from GitHub Actions.
-
-Local dry-run commands:
-
-```bash
 bun run plugin-zip
 bun run wordpress-org:preflight
 bun run wordpress-org:stage
+bun run wordpress-org:kit
 bun run plugin-check:submission
 ```
 
-`bun run plugin-check:submission` builds the zip, stages the WordPress.org payload, and runs `Plugin Check` inside a disposable slug-correct wp-env install so submission validation reflects the real shipped plugin instead of the repo root.
+Regenerating screenshots needs a running local site. The kit command creates a self-contained Korean walkthrough, the plugin ZIP, directory artwork and a clean SVN tree under `dist/wptypia-ab-test-block-<version>/`. The SVN layout under `.wordpress-org-dist/wptypia-ab-test-block/` separates trunk, version tags and assets. The new-plugin form takes only `wptypia-ab-test-block.zip`. Keep GitHub releases, SVN deployment and public Playground previews separate from local preparation. See [the submission checklist](docs/submission.md).
 
-`bun run wordpress-org:stage` writes a ready-to-commit SVN layout under `.wordpress-org-dist/ab-test-block/`:
+## License
 
--   `trunk/`
--   `tags/<version>/`
--   `assets/`
+GPL-2.0-or-later. See [LICENSE](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.txt).
 
-If you only need to refresh an existing SVN `assets/` directory, copy the publishable assets with:
+## Localization
 
-```bash
-bun run wordpress-org:copy-assets -- --target=/path/to/plugin-svn/assets
-```
+The requested WordPress.org slug and text domain are `wptypia-ab-test-block`. Existing post markup still uses `abtest-block/test` and `abtest-block/variant`. The parent bundle lives in `build/blocks/experiment` because the standard WP-CLI extractor skips directories named `test`.
 
-The manual GitHub workflow expects these secrets:
+The English source is accompanied by 19 AI-assisted translations awaiting fluent human review. See [the Polyglots guide](https://make.wordpress.org/polyglots/handbook/plugin-theme-authors-guide/) before contributing to translate.wordpress.org. Keep draft PO files in `translations/`. The install ZIP includes the template, PHP MO files and editor JSON catalogs. Core loads the plugin's Domain Path and checks community language packs first. JavaScript falls back to the bundled catalog only on the final lookup for this editor script.
 
--   `WPORG_SVN_USERNAME`
--   `WPORG_SVN_PASSWORD`
-
-## Code Structure
-
--   `src/types.ts`: shared experiment domain types
--   `src/blocks/test`: parent block editor, render, and view runtime
--   `src/blocks/variant`: internal child block editor and save markup
--   `ab-test-block.php`: block registration, stats storage, token verification, REST routes
--   `src/api-types.ts` and `src/api-schemas`: runtime REST contracts
-
-## Generated Artifacts
-
-`bun run sync-types` generates block metadata and PHP validators for the parent and child blocks.
-
-`bun run sync-rest` generates JSON Schema and OpenAPI files for the runtime event, stats, and reevaluation endpoints.
+1. Run `bun run build` then `bun run i18n:extract` with WP-CLI installed. Merge changed keys into the PO files and review plurals and placeholders. Use the locale codes and plural rules of the corresponding WordPress core packages.
+2. Run `bun run i18n:build` and `bun run i18n:check`. The release preflight also verifies the compiled catalogs against the ZIP. Run `bun run plugin-zip` after catalog changes.
+3. Use a disposable wp-env site. Install the desired WordPress core languages via `wp language core install` and run `wp eval-file wp-content/plugins/wptypia-ab-test-block/tests/localization.php`. The screenshot tool temporarily changes the site language, creates sample pages and counters, and restores the language on exit. Use a test administrator with the site default as the profile language.
+4. Run `bun run wordpress-org:brand` and `bun run wordpress-org:sync-screenshots`. To capture a subset, set `AB_TEST_BLOCK_LOCALE=ko_KR,ja`. Run `bun run wordpress-org:kit` to rebuild the standalone multilingual review, Korean guide, separate translation sources, directory assets and SVN layout. Only the installation ZIP belongs in the initial submission.

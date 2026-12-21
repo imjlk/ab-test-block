@@ -33,32 +33,38 @@
 								"type": "string"
 							},
 							"impressions": {
-								"type": "number",
+								"type": "integer",
 								"x-typeTag": "uint32",
-								"minimum": 0
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
 							},
 							"clicks": {
-								"type": "number",
+								"type": "integer",
 								"x-typeTag": "uint32",
-								"minimum": 0
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
 							},
 							"ctr": {
 								"type": "number",
-								"minimum": 0
+								"minimum": 0,
+								"maximum": 1
 							}
 						},
 						"required": [
 							"variantKey",
 							"impressions",
-							"clicks",
-							"ctr"
+							"clicks"
 						]
 					}
 				},
 				"postId": {
-					"type": "number",
+					"type": "integer",
 					"x-typeTag": "uint32",
-					"minimum": 0
+					"minimum": 0,
+					"maximum": 4294967295,
+					"multipleOf": 1
 				},
 				"blockInstanceId": {
 					"type": "string",
@@ -66,19 +72,25 @@
 					"maxLength": 64
 				},
 				"postCount": {
-					"type": "number",
+					"type": "integer",
 					"x-typeTag": "uint32",
-					"minimum": 0
+					"minimum": 0,
+					"maximum": 4294967295,
+					"multipleOf": 1
 				},
 				"blockInstanceCount": {
-					"type": "number",
+					"type": "integer",
 					"x-typeTag": "uint32",
-					"minimum": 0
+					"minimum": 0,
+					"maximum": 4294967295,
+					"multipleOf": 1
 				},
 				"updatedAt": {
-					"type": "number",
+					"type": "integer",
 					"x-typeTag": "uint32",
-					"minimum": 0
+					"minimum": 0,
+					"maximum": 4294967295,
+					"multipleOf": 1
 				}
 			},
 			"required": [
@@ -118,32 +130,38 @@
 								"type": "string"
 							},
 							"impressions": {
-								"type": "number",
+								"type": "integer",
 								"x-typeTag": "uint32",
-								"minimum": 0
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
 							},
 							"clicks": {
-								"type": "number",
+								"type": "integer",
 								"x-typeTag": "uint32",
-								"minimum": 0
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
 							},
 							"ctr": {
 								"type": "number",
-								"minimum": 0
+								"minimum": 0,
+								"maximum": 1
 							}
 						},
 						"required": [
 							"variantKey",
 							"impressions",
-							"clicks",
-							"ctr"
+							"clicks"
 						]
 					}
 				},
 				"postId": {
-					"type": "number",
+					"type": "integer",
 					"x-typeTag": "uint32",
-					"minimum": 0
+					"minimum": 0,
+					"maximum": 4294967295,
+					"multipleOf": 1
 				},
 				"blockInstanceId": {
 					"type": "string",
@@ -151,25 +169,267 @@
 					"maxLength": 64
 				},
 				"postCount": {
-					"type": "number",
+					"type": "integer",
 					"x-typeTag": "uint32",
-					"minimum": 0
+					"minimum": 0,
+					"maximum": 4294967295,
+					"multipleOf": 1
 				},
 				"blockInstanceCount": {
-					"type": "number",
+					"type": "integer",
 					"x-typeTag": "uint32",
-					"minimum": 0
+					"minimum": 0,
+					"maximum": 4294967295,
+					"multipleOf": 1
 				},
 				"updatedAt": {
-					"type": "number",
+					"type": "integer",
 					"x-typeTag": "uint32",
-					"minimum": 0
+					"minimum": 0,
+					"maximum": 4294967295,
+					"multipleOf": 1
 				}
 			},
 			"required": [
 				"experimentId",
 				"variantCount",
 				"variants"
+			]
+		},
+		"report": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"allocation": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"status": {
+							"enum": [
+								"balanced",
+								"pending",
+								"mismatch"
+							],
+							"type": "string"
+						},
+						"samples": {
+							"type": "array",
+							"items": {
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"variant": {
+										"enum": [
+											"a",
+											"b",
+											"c"
+										],
+										"type": "string"
+									},
+									"expected": {
+										"type": "number"
+									},
+									"observed": {
+										"type": "number"
+									}
+								},
+								"required": [
+									"variant",
+									"expected",
+									"observed"
+								]
+							}
+						}
+					},
+					"required": [
+						"status",
+						"samples"
+					]
+				},
+				"metric": {
+					"enum": [
+						"ctr",
+						"conversion"
+					],
+					"type": "string"
+				},
+				"productId": {
+					"type": "integer",
+					"x-typeTag": "uint32",
+					"minimum": 0,
+					"maximum": 4294967295,
+					"multipleOf": 1
+				},
+				"sales": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"variant": {
+								"enum": [
+									"a",
+									"b",
+									"c"
+								],
+								"type": "string"
+							},
+							"currency": {
+								"type": "string"
+							},
+							"orders": {
+								"type": "integer",
+								"x-typeTag": "uint32",
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
+							},
+							"revenue": {
+								"type": "number",
+								"minimum": 0
+							}
+						},
+						"required": [
+							"variant",
+							"currency",
+							"orders",
+							"revenue"
+						]
+					}
+				},
+				"goalKey": {
+					"type": "string"
+				},
+				"through": {
+					"type": "string",
+					"minLength": 10,
+					"maxLength": 10
+				},
+				"daily": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"conversions": {
+								"type": "integer",
+								"x-typeTag": "uint32",
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
+							},
+							"date": {
+								"type": "string",
+								"minLength": 10,
+								"maxLength": 10
+							},
+							"variantKey": {
+								"enum": [
+									"a",
+									"b",
+									"c"
+								],
+								"type": "string"
+							},
+							"impressions": {
+								"type": "integer",
+								"x-typeTag": "uint32",
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
+							},
+							"clicks": {
+								"type": "integer",
+								"x-typeTag": "uint32",
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
+							}
+						},
+						"required": [
+							"date",
+							"variantKey",
+							"impressions",
+							"clicks"
+						]
+					}
+				},
+				"intervals": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"variantKey": {
+								"enum": [
+									"a",
+									"b",
+									"c"
+								],
+								"type": "string"
+							},
+							"activeDays": {
+								"type": "integer",
+								"x-typeTag": "uint32",
+								"minimum": 0,
+								"maximum": 4294967295,
+								"multipleOf": 1
+							},
+							"lower": {
+								"type": "number",
+								"minimum": 0,
+								"maximum": 1
+							},
+							"upper": {
+								"type": "number",
+								"minimum": 0,
+								"maximum": 1
+							}
+						},
+						"required": [
+							"variantKey",
+							"activeDays"
+						]
+					}
+				},
+				"reasonCode": {
+					"enum": [
+						"off",
+						"manual",
+						"locked",
+						"candidate",
+						"minimum-days",
+						"allocation",
+						"overlap",
+						"invalid-data",
+						"thresholds-not-met",
+						"tie",
+						"insufficient-data"
+					],
+					"type": "string"
+				},
+				"candidate": {
+					"enum": [
+						"a",
+						"b",
+						"c"
+					],
+					"type": "string"
+				},
+				"minimumActiveDays": {
+					"type": "integer",
+					"x-typeTag": "uint32",
+					"minimum": 0,
+					"maximum": 4294967295,
+					"multipleOf": 1
+				}
+			},
+			"required": [
+				"through",
+				"daily",
+				"intervals",
+				"reasonCode",
+				"minimumActiveDays"
 			]
 		}
 	},

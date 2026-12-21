@@ -2,7 +2,6 @@
 	"components": {
 		"schemas": {
 			"AbTestBlockRecordEventResponse": {
-				"$schema": "https://json-schema.org/draft/2020-12/schema",
 				"additionalProperties": false,
 				"properties": {
 					"accepted": {
@@ -11,9 +10,15 @@
 					"counted": {
 						"type": "boolean"
 					},
+					"impressionIncluded": {
+						"type": "boolean"
+					},
 					"postId": {
-						"type": "number",
-						"x-typeTag": "uint32"
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
 					},
 					"blockInstanceId": {
 						"type": "string",
@@ -36,7 +41,8 @@
 					"eventType": {
 						"enum": [
 							"impression",
-							"click"
+							"click",
+							"conversion"
 						],
 						"type": "string"
 					},
@@ -75,32 +81,38 @@
 													"type": "string"
 												},
 												"impressions": {
-													"type": "number",
+													"type": "integer",
 													"x-typeTag": "uint32",
-													"minimum": 0
+													"minimum": 0,
+													"maximum": 4294967295,
+													"multipleOf": 1
 												},
 												"clicks": {
-													"type": "number",
+													"type": "integer",
 													"x-typeTag": "uint32",
-													"minimum": 0
+													"minimum": 0,
+													"maximum": 4294967295,
+													"multipleOf": 1
 												},
 												"ctr": {
 													"type": "number",
-													"minimum": 0
+													"minimum": 0,
+													"maximum": 1
 												}
 											},
 											"required": [
 												"variantKey",
 												"impressions",
-												"clicks",
-												"ctr"
+												"clicks"
 											]
 										}
 									},
 									"postId": {
-										"type": "number",
+										"type": "integer",
 										"x-typeTag": "uint32",
-										"minimum": 0
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
 									},
 									"blockInstanceId": {
 										"type": "string",
@@ -108,19 +120,25 @@
 										"maxLength": 64
 									},
 									"postCount": {
-										"type": "number",
+										"type": "integer",
 										"x-typeTag": "uint32",
-										"minimum": 0
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
 									},
 									"blockInstanceCount": {
-										"type": "number",
+										"type": "integer",
 										"x-typeTag": "uint32",
-										"minimum": 0
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
 									},
 									"updatedAt": {
-										"type": "number",
+										"type": "integer",
 										"x-typeTag": "uint32",
-										"minimum": 0
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
 									}
 								},
 								"required": [
@@ -160,32 +178,38 @@
 													"type": "string"
 												},
 												"impressions": {
-													"type": "number",
+													"type": "integer",
 													"x-typeTag": "uint32",
-													"minimum": 0
+													"minimum": 0,
+													"maximum": 4294967295,
+													"multipleOf": 1
 												},
 												"clicks": {
-													"type": "number",
+													"type": "integer",
 													"x-typeTag": "uint32",
-													"minimum": 0
+													"minimum": 0,
+													"maximum": 4294967295,
+													"multipleOf": 1
 												},
 												"ctr": {
 													"type": "number",
-													"minimum": 0
+													"minimum": 0,
+													"maximum": 1
 												}
 											},
 											"required": [
 												"variantKey",
 												"impressions",
-												"clicks",
-												"ctr"
+												"clicks"
 											]
 										}
 									},
 									"postId": {
-										"type": "number",
+										"type": "integer",
 										"x-typeTag": "uint32",
-										"minimum": 0
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
 									},
 									"blockInstanceId": {
 										"type": "string",
@@ -193,19 +217,25 @@
 										"maxLength": 64
 									},
 									"postCount": {
-										"type": "number",
+										"type": "integer",
 										"x-typeTag": "uint32",
-										"minimum": 0
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
 									},
 									"blockInstanceCount": {
-										"type": "number",
+										"type": "integer",
 										"x-typeTag": "uint32",
-										"minimum": 0
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
 									},
 									"updatedAt": {
-										"type": "number",
+										"type": "integer",
 										"x-typeTag": "uint32",
-										"minimum": 0
+										"minimum": 0,
+										"maximum": 4294967295,
+										"multipleOf": 1
 									}
 								},
 								"required": [
@@ -219,6 +249,22 @@
 							"instance",
 							"experiment"
 						]
+					},
+					"winnerStatus": {
+						"enum": [
+							"no-winner",
+							"candidate",
+							"winner-locked"
+						],
+						"type": "string"
+					},
+					"winner": {
+						"enum": [
+							"a",
+							"b",
+							"c"
+						],
+						"type": "string"
 					}
 				},
 				"required": [
@@ -228,8 +274,7 @@
 					"blockInstanceId",
 					"experimentId",
 					"variant",
-					"eventType",
-					"stats"
+					"eventType"
 				],
 				"title": "AbTestBlockRecordEventResponse",
 				"type": "object"

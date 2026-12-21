@@ -2,12 +2,21 @@
 	"components": {
 		"schemas": {
 			"AbTestBlockReevaluateRequest": {
-				"$schema": "https://json-schema.org/draft/2020-12/schema",
 				"additionalProperties": false,
 				"properties": {
+					"minimumConversionsPerVariant": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					},
 					"postId": {
-						"type": "number",
-						"x-typeTag": "uint32"
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
 					},
 					"blockInstanceId": {
 						"type": "string",
@@ -19,11 +28,6 @@
 						"minLength": 1,
 						"maxLength": 191
 					},
-					"publicWriteToken": {
-						"type": "string",
-						"minLength": 1,
-						"maxLength": 512
-					},
 					"variantCount": {
 						"enum": [
 							2,
@@ -33,25 +37,38 @@
 					},
 					"metric": {
 						"enum": [
-							"ctr"
+							"ctr",
+							"conversion"
 						],
 						"type": "string"
 					},
 					"minimumImpressionsPerVariant": {
-						"type": "number",
+						"type": "integer",
 						"x-typeTag": "uint32",
-						"minimum": 0
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
 					},
 					"minimumClicksPerVariant": {
-						"type": "number",
+						"type": "integer",
 						"x-typeTag": "uint32",
-						"minimum": 0
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
 					},
 					"evaluationWindowDays": {
-						"type": "number",
+						"type": "integer",
 						"x-typeTag": "uint32",
 						"minimum": 1,
-						"maximum": 365
+						"maximum": 365,
+						"multipleOf": 1
+					},
+					"minimumActiveDays": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 1,
+						"maximum": 365,
+						"multipleOf": 1
 					},
 					"lockWinnerAfterSelection": {
 						"type": "boolean"

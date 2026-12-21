@@ -1,0 +1,1928 @@
+# Copyright (C) 2026 imjlk
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WPTypia A/B Test Block 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wptypia-ab-test-block\n"
+"Last-Translator: WPTypia A/B Test Block (AI-assisted draft)\n"
+"Language-Team: sv_SE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-21T14:38:01+00:00\n"
+"PO-Revision-Date: 2026-12-21 14:40+0000\n"
+"X-Generator: WPTypia A/B Test Block\n"
+"X-Domain: wptypia-ab-test-block\n"
+"Language: sv_SE\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#: wptypia-ab-test-block.php
+#. Plugin Name of the plugin
+msgid "WPTypia A/B Test Block"
+msgstr "WPTypia A/B Test Block"
+
+#: wptypia-ab-test-block.php
+#. Description of the plugin
+msgid ""
+"Compare two or three versions of a headline, button or section. See clicks "
+"and choose a winner in the block editor."
+msgstr ""
+"Jämför två eller tre rubriker, knappar eller avsnitt. Se antalet klick och "
+"välj en vinnare i blockredigeraren."
+
+#: wptypia-ab-test-block.php
+#. Author of the plugin
+msgid "imjlk"
+msgstr "imjlk"
+
+#: wptypia-ab-test-block.php:83
+msgid "Newsletter button copy"
+msgstr "Knapptext för nyhetsbrev"
+
+#: wptypia-ab-test-block.php:85
+#: build/blocks/experiment/index.js:42
+msgid "What’s for dinner this week?"
+msgstr "Vad blir det till middag i veckan?"
+
+#: wptypia-ab-test-block.php:86
+#: build/blocks/experiment/index.js:42
+msgid ""
+"Every Sunday, get one seasonal recipe and a short shopping list in your "
+"inbox."
+msgstr "Varje söndag får du ett säsongsrecept och en kort inköpslista via e-post."
+
+#: wptypia-ab-test-block.php:88
+#: build/blocks/experiment/index.js:42
+msgid "Subscribe free"
+msgstr "Prenumerera gratis"
+
+#: wptypia-ab-test-block.php:89
+#: build/blocks/experiment/index.js:42
+msgid "Send me the recipes"
+msgstr "Skicka recepten till mig"
+
+#: includes/assignment.php:58
+#: includes/rest.php:131
+msgid "This experiment is no longer available."
+msgstr "Testet är inte längre tillgängligt."
+
+#: includes/delivery.php:243
+#: build/blocks/experiment/index.js:1
+msgid "traffic split"
+msgstr "trafikfördelning"
+
+#: includes/delivery.php:247
+#: build/blocks/experiment/index.js:1
+msgid "preview override"
+msgstr "vald förhandsvisning"
+
+#: includes/delivery.php:250
+#: build/blocks/experiment/index.js:1
+msgid "locked winner"
+msgstr "låst vinnare"
+
+#: includes/delivery.php:253
+#: build/blocks/experiment/index.js:1
+#: build/blocks/experiment/index.js:28
+msgid "manual winner"
+msgstr "manuellt val"
+
+#: includes/delivery.php:256
+#: build/blocks/experiment/index.js:1
+msgid "automatic winner"
+msgstr "automatiskt val"
+
+#: includes/delivery.php:259
+#: build/blocks/experiment/index.js:1
+msgid "sticky assignment"
+msgstr "fast tilldelning"
+
+#: includes/delivery.php:265
+#: build/blocks/experiment/index.js:47
+#. translators: 1: experiment ID, 2: variant letter, 3: how this version was selected.
+msgid "%1$s: Variant %2$s (%3$s)"
+msgstr "%1$s · Variant %2$s (%3$s)"
+
+#: includes/delivery.php:289
+msgid "No renderable variants were found for this experiment block."
+msgstr "Det finns inga varianter att visa i testet."
+
+#: includes/delivery.php:297
+#. translators: 1: requested variant letter, 2: available variant letter.
+msgid "Requested Variant %1$s could not be rendered. Showing Variant %2$s instead."
+msgstr "Variant %1$s kan inte visas. I stället visas variant %2$s."
+
+#: includes/rest.php:66
+msgid "Missing REST schema."
+msgstr "REST-schema saknas."
+
+#: includes/rest.php:205
+msgid "Save the experiment before evaluating it."
+msgstr "Spara testet före utvärdering."
+
+#: includes/rest.php:212
+#: build/blocks/experiment/index.js:52
+msgid "Save your updated rules before evaluating them."
+msgstr "Spara de ändrade reglerna först."
+
+#: includes/stats.php:103
+msgid "Failed to record the event."
+msgstr "Det gick inte att registrera händelsen."
+
+#: build/blocks/experiment/index.js:1
+msgid "Restore experiment"
+msgstr "Återställ experiment"
+
+#: build/blocks/experiment/index.js:1
+msgid "Cannot restore here. Check block permissions and content."
+msgstr ""
+"Det går inte att återställa här. Kontrollera blockets behörigheter och "
+"innehåll."
+
+#: build/blocks/experiment/index.js:1
+msgid "Replace the unchanged winner with the paused experiment? Save to confirm."
+msgstr ""
+"Ersätta den oförändrade vinnaren med det pausade experimentet? Spara för "
+"att bekräfta."
+
+#: build/blocks/experiment/index.js:1
+msgid ""
+"The winner changed or is not unique. Append a paused copy without replacing "
+"content?"
+msgstr ""
+"Vinnaren har ändrats eller finns på flera ställen. Lägg till en pausad "
+"kopia sist utan att ersätta innehåll?"
+
+#: build/blocks/experiment/index.js:1
+#: build/blocks/experiment/index.js:11
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:8
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:21
+#: build/blocks/experiment/index.js:41
+#: build/blocks/experiment/index.js:42
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:59
+#: build/blocks/experiment/index.js:61
+#. translators: %s: variant key
+msgid "Variant %s"
+msgstr "Variant %s"
+
+#: build/blocks/experiment/index.js:2
+msgid "Paid orders"
+msgstr "Betalda beställningar"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "WooCommerce product ID"
+msgstr "Produkt-ID i WooCommerce"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "Variant"
+msgstr "Variant"
+
+#: build/blocks/experiment/index.js:2
+msgid "Purchase rate"
+msgstr "Köpfrekvens"
+
+#: build/blocks/experiment/index.js:2
+msgid "Net product sales"
+msgstr "Nettoförsäljning av produkten"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "CTR"
+msgstr "CTR"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:54
+msgid "Impressions"
+msgstr "Visningar"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "Clicks"
+msgstr "Klick"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:54
+msgid "Conversions"
+msgstr "Konverteringar"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "Conversion rate"
+msgstr "Konverteringsgrad"
+
+#: build/blocks/experiment/index.js:2
+msgid "Daily results (UTC)"
+msgstr "Dagliga resultat (UTC)"
+
+#: build/blocks/experiment/index.js:2
+msgid "Daily data"
+msgstr "Dagliga data"
+
+#: build/blocks/experiment/index.js:3
+#. translators: %s: variant key
+msgid "Manual winner is in use: Variant %s"
+msgstr "Manuellt val · Variant %s"
+
+#: build/blocks/experiment/index.js:4
+#. translators: %s: variant key
+msgid "Winner locked to Variant %s"
+msgstr "Variant %s är låst som vinnare"
+
+#: build/blocks/experiment/index.js:5
+#: build/blocks/experiment/index.js:10
+#. translators: %s: variant key
+msgid "Automatic winner candidate: Variant %s"
+msgstr "Automatiskt förslag · Variant %s"
+
+#: build/blocks/experiment/index.js:5
+msgid "Automatic winner is off"
+msgstr "Automatiskt val avstängt"
+
+#: build/blocks/experiment/index.js:5
+#: build/blocks/experiment/index.js:11
+msgid "Traffic split mismatch. New automatic decisions are on hold."
+msgstr "Trafikfördelningen avviker. Nya automatiska beslut har pausats."
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversion rate intervals overlap. Keep testing."
+msgstr "Intervallen för konverteringsgraden överlappar. Fortsätt testa."
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversions exceed impressions. Check tracking."
+msgstr "Fler konverteringar än visningar. Kontrollera spårningen."
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversion rates are tied."
+msgstr "Konverteringsgraderna är lika."
+
+#: build/blocks/experiment/index.js:5
+msgid "Manual winner is in use"
+msgstr "Manuell vinnare används"
+
+#: build/blocks/experiment/index.js:5
+msgid "A locked winner is already set"
+msgstr "En vinnare är redan låst"
+
+#: build/blocks/experiment/index.js:5
+msgid "An automatic winner candidate is ready"
+msgstr "Ett automatiskt förslag finns"
+
+#: build/blocks/experiment/index.js:5
+msgid "More active days needed"
+msgstr "Fler aktiva dagar behövs"
+
+#: build/blocks/experiment/index.js:5
+msgid "CTR intervals overlap. Keep testing."
+msgstr "CTR-intervallen överlappar. Fortsätt testa."
+
+#: build/blocks/experiment/index.js:5
+msgid "Clicks exceed impressions. Check tracking before deciding."
+msgstr "Fler klick än visningar. Kontrollera spårningen innan du fattar beslut."
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: minimum data not met"
+msgstr "Minimikraven är inte uppfyllda"
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: tied CTR"
+msgstr "Lika hög klickfrekvens"
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: not enough data"
+msgstr "För lite data för att utse vinnare"
+
+#: build/blocks/experiment/index.js:6
+#. translators: %s: date and time
+msgid "Updated %s"
+msgstr "Uppdaterades %s"
+
+#: build/blocks/experiment/index.js:6
+msgid "No saved events yet"
+msgstr "Inga sparade händelser"
+
+#: build/blocks/experiment/index.js:7
+#. translators: 1: post count, 2: block instance count
+msgid "%1$d posts · %2$d block instances"
+msgstr "Inlägg %1$d · Blockinstanser %2$d"
+
+#: build/blocks/experiment/index.js:9
+#. translators: 1: impression count, 2: click count, 3: ctr percentage
+msgid "%1$d impressions · %2$d clicks · %3$s CTR"
+msgstr "Visningar %1$d · Klick %2$d · CTR %3$s"
+
+#: build/blocks/experiment/index.js:10
+#: build/blocks/experiment/index.js:12
+msgid "Check the block settings."
+msgstr "Kontrollera blockets inställningar."
+
+#: build/blocks/experiment/index.js:11
+#. translators: %d is the number of days in the reporting window.
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] "Senaste %d dagen"
+msgstr[1] "Senaste %d dagarna"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:55
+msgid "Refreshing…"
+msgstr "Uppdaterar…"
+
+#: build/blocks/experiment/index.js:11
+msgid "Refresh results"
+msgstr "Uppdatera resultat"
+
+#: build/blocks/experiment/index.js:11
+msgid "Click-through rate"
+msgstr "Klickfrekvens"
+
+#: build/blocks/experiment/index.js:11
+msgid "Lift vs A"
+msgstr "Ändring jämfört med A"
+
+#: build/blocks/experiment/index.js:11
+msgid "Conversion goal"
+msgstr "Konverteringsmål"
+
+#: build/blocks/experiment/index.js:11
+msgid "Traffic check (SRM)"
+msgstr "Kontroll av trafikfördelning (SRM)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Collecting data"
+msgstr "Samlar in data"
+
+#: build/blocks/experiment/index.js:11
+msgid "No mismatch detected"
+msgstr "Ingen avvikelse upptäckt"
+
+#: build/blocks/experiment/index.js:11
+msgid "New random impressions only"
+msgstr "Endast visningar med ny slumpmässig tilldelning"
+
+#: build/blocks/experiment/index.js:11
+msgid "Expected"
+msgstr "Förväntat"
+
+#: build/blocks/experiment/index.js:11
+msgid "Observed"
+msgstr "Observerat"
+
+#: build/blocks/experiment/index.js:11
+msgid "Active days"
+msgstr "Aktiva dagar"
+
+#: build/blocks/experiment/index.js:11
+msgid "Conversion rate intervals (95%)"
+msgstr "Intervall för konverteringsgrad (95 %)"
+
+#: build/blocks/experiment/index.js:11
+msgid "95% CTR intervals"
+msgstr "95 % intervall för CTR"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Approximate Wilson ranges adjusted for all variants in this report. Repeat "
+"visits and repeated checks can affect reliability."
+msgstr ""
+"Ungefärliga Wilson-intervall justerade för alla varianter i rapporten. "
+"Upprepade besök och kontroller kan påverka tillförlitligheten."
+
+#: build/blocks/experiment/index.js:11
+msgid "Publish the page to collect results. Preview links are excluded."
+msgstr "Publicera sidan för att samla in resultat. Förhandsvisningar räknas inte."
+
+#: build/blocks/experiment/index.js:11
+msgid "Mobile and tablet"
+msgstr "Mobil och surfplatta"
+
+#: build/blocks/experiment/index.js:11
+msgid "Desktop"
+msgstr "Dator"
+
+#: build/blocks/experiment/index.js:11
+msgid "Signed in"
+msgstr "Inloggad"
+
+#: build/blocks/experiment/index.js:11
+msgid "Signed out"
+msgstr "Utloggad"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+msgid "A/B experiments"
+msgstr "A/B-tester"
+
+#: build/blocks/experiment/index.js:11
+msgid "All"
+msgstr "Alla"
+
+#: build/blocks/experiment/index.js:11
+msgid "Running"
+msgstr "Pågår"
+
+#: build/blocks/experiment/index.js:11
+msgid "Scheduled"
+msgstr "Schemalagt"
+
+#: build/blocks/experiment/index.js:11
+msgid "Paused"
+msgstr "Pausat"
+
+#: build/blocks/experiment/index.js:11
+msgid "Ended"
+msgstr "Avslutat"
+
+#: build/blocks/experiment/index.js:11
+msgid "Unpublished"
+msgstr "Opublicerat"
+
+#: build/blocks/experiment/index.js:11
+msgid "History"
+msgstr "Historik"
+
+#: build/blocks/experiment/index.js:11
+msgid "Search experiments"
+msgstr "Sök tester"
+
+#: build/blocks/experiment/index.js:11
+msgid "Status"
+msgstr "Status"
+
+#: build/blocks/experiment/index.js:11
+msgid "Export CSV"
+msgstr "Exportera CSV"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:12
+msgid "WordPress returned an invalid report. Refresh the page and try again."
+msgstr "WordPress returnerade en ogiltig rapport. Ladda om sidan och försök igen."
+
+#: build/blocks/experiment/index.js:11
+msgid "No experiments found."
+msgstr "Inga tester hittades."
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+msgid "Experiment"
+msgstr "Test"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:51
+msgid "Winner"
+msgstr "Vinnare"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "Winner metric"
+msgstr "Mätvärde för att välja vinnare"
+
+#: build/blocks/experiment/index.js:11
+msgid "Audience"
+msgstr "Målgrupp"
+
+#: build/blocks/experiment/index.js:11
+msgid "All time"
+msgstr "Hela perioden"
+
+#: build/blocks/experiment/index.js:11
+msgid "Previous"
+msgstr "Föregående"
+
+#: build/blocks/experiment/index.js:11
+msgid "Next"
+msgstr "Nästa"
+
+#: build/blocks/experiment/index.js:11
+msgid "Block"
+msgstr "Block"
+
+#: build/blocks/experiment/index.js:11
+msgid "Button CTA"
+msgstr "CTA-knapp"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML CTA"
+msgstr "CTA i anpassad HTML"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+msgid "Primary CTA"
+msgstr "Primär CTA"
+
+#: build/blocks/experiment/index.js:11
+msgid "Link CTA"
+msgstr "CTA-länk"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML link"
+msgstr "Länk i anpassad HTML"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML button"
+msgstr "Knapp i anpassad HTML"
+
+#: build/blocks/experiment/index.js:11
+msgid "Create A/B Test"
+msgstr "Skapa A/B-test"
+
+#: build/blocks/experiment/index.js:11
+msgid "Apply winner"
+msgstr "Använd vinnaren"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Only the selected blocks will remain. Save the post to archive this "
+"experiment."
+msgstr "Bara de valda blocken blir kvar. Spara inlägget för att arkivera testet."
+
+#: build/blocks/experiment/index.js:11
+msgid "Sample size planner"
+msgstr "Beräkna stickprovsstorlek"
+
+#: build/blocks/experiment/index.js:11
+msgid "Baseline (%)"
+msgstr "Utgångsvärde (%)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Target (%)"
+msgstr "Målvärde (%)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Impressions per day"
+msgstr "Visningar per dag"
+
+#: build/blocks/experiment/index.js:11
+msgid "Estimated end (UTC)"
+msgstr "Beräknat slut (UTC)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Allow more time in the schedule or evaluation window."
+msgstr "Förläng schemat eller utvärderingsperioden."
+
+#: build/blocks/experiment/index.js:11
+msgid "Use two different rates between 0 and 100 and give every variant traffic."
+msgstr "Ange två olika värden mellan 0 och 100 och tilldela varje variant trafik."
+
+#: build/blocks/experiment/index.js:11
+msgid "Fresh run estimate. Power 80%, confidence 95%. A winner may take longer."
+msgstr ""
+"Uppskattning för ett nytt test med 80 % styrka och 95 % konfidensnivå. Det "
+"kan ta längre tid att utse en vinnare."
+
+#: build/blocks/experiment/index.js:11
+msgid "Device"
+msgstr "Enhet"
+
+#: build/blocks/experiment/index.js:11
+msgid "Login status"
+msgstr "Inloggningsstatus"
+
+#: build/blocks/experiment/index.js:11
+msgid "Referring domain"
+msgstr "Hänvisande domän"
+
+#: build/blocks/experiment/index.js:11
+msgid "Test audience"
+msgstr "Testa målgrupp"
+
+#: build/blocks/experiment/index.js:11
+msgid "Excluded. A without tracking."
+msgstr "Utanför målgruppen. A visas utan spårning."
+
+#: build/blocks/experiment/index.js:11
+msgid "Matches the audience."
+msgstr "Matchar målgruppen."
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"All filters must match. Other visitors see A without tracking. Changing "
+"filters starts a new experiment."
+msgstr ""
+"Alla filter måste stämma. Andra besökare ser A utan spårning. Ett nytt "
+"experiment startar om du ändrar filtren."
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Changing the product starts a new experiment. A one-hour cookie links "
+"impressions to checkout."
+msgstr ""
+"Ett produktbyte startar ett nytt experiment. En cookie som gäller i en "
+"timme kopplar visningar till beställningen."
+
+#: build/blocks/experiment/index.js:11
+msgid "Schedule and goals"
+msgstr "Schema och mål"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Outside the schedule, tracking stops. Paused tests show A. Ended tests show "
+"the saved winner or A."
+msgstr ""
+"Utanför schemat stoppas mätningen. Pausade tester visar A. Avslutade tester "
+"visar den sparade vinnaren eller A."
+
+#: build/blocks/experiment/index.js:11
+msgid "Start (UTC)"
+msgstr "Start (UTC)"
+
+#: build/blocks/experiment/index.js:11
+msgid "End (UTC)"
+msgstr "Slut (UTC)"
+
+#: build/blocks/experiment/index.js:11
+msgid "End must be after start. Tracking is paused."
+msgstr "Sluttiden måste vara efter starttiden. Mätningen är pausad."
+
+#: build/blocks/experiment/index.js:11
+msgid "Use a–z, 0–9, - or _. Changing the goal starts a new experiment."
+msgstr "Använd a–z, 0–9, - eller _. Om du ändrar målet startar ett nytt experiment."
+
+#: build/blocks/experiment/index.js:11
+msgid "Add this CSS class to a block on the confirmation page on this site."
+msgstr "Lägg till den här CSS-klassen i ett block på webbplatsens bekräftelsesida."
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:52
+msgid "Enable impression tracking to measure conversions."
+msgstr "Aktivera visningsspårning för att mäta konverteringar."
+
+#: build/blocks/experiment/index.js:11
+msgid "Traffic Allocation"
+msgstr "Trafikfördelning"
+
+#: build/blocks/experiment/index.js:12
+#. translators: %s is a variant letter.
+msgid "Weight %s (%%)"
+msgstr "Andel %s (%%)"
+
+#: build/blocks/experiment/index.js:12
+msgid "Change one percentage and the other shares adjust to keep the total at 100%."
+msgstr "Ändra en andel så justeras de andra automatiskt till totalt 100 %."
+
+#: build/blocks/experiment/index.js:12
+msgid "Equalize weights"
+msgstr "Fördela jämnt"
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit a variant"
+msgstr "Redigera en variant"
+
+#: build/blocks/experiment/index.js:12
+msgid "Traffic allocation weights must sum to 100."
+msgstr "Andelarna måste bli 100 tillsammans."
+
+#: build/blocks/experiment/index.js:12
+msgid "Manual winner must match one of the active variants."
+msgstr "Välj en aktiv variant som manuell vinnare."
+
+#: build/blocks/experiment/index.js:12
+msgid "Preview query key is required."
+msgstr "Ange en parameter för förhandsvisning."
+
+#: build/blocks/experiment/index.js:12
+msgid "Block instance ID must be at least 8 characters."
+msgstr "Blockinstansens ID måste ha minst 8 tecken."
+
+#: build/blocks/experiment/index.js:12
+msgid "Check the reporting period and minimum counts."
+msgstr "Kontrollera rapportperioden och det lägsta antalet visningar och klick."
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s: CTA label
+msgid "Primary CTA: %s"
+msgstr "Primär CTA · %s"
+
+#: build/blocks/experiment/index.js:13
+msgid "Selected"
+msgstr "Vald"
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s: CTA label
+msgid "Fallback CTA: %s"
+msgstr "Reserv-CTA · %s"
+
+#: build/blocks/experiment/index.js:14
+#: build/blocks/experiment/index.js:33
+msgid "No CTA detected yet"
+msgstr "Ingen CTA hittades"
+
+#: build/blocks/experiment/index.js:14
+msgid "Structure differs"
+msgstr "Annan struktur"
+
+#: build/blocks/experiment/index.js:14
+msgid "CTA differs"
+msgstr "Annan CTA"
+
+#: build/blocks/experiment/index.js:14
+msgid "Weight differs"
+msgstr "Annan andel"
+
+#: build/blocks/experiment/index.js:15
+#. translators: %s: missing baseline block labels
+msgid "Added from baseline: %s"
+msgstr "Tillagt från mallen · %s"
+
+#: build/blocks/experiment/index.js:16
+#. translators: 1: target variant key, 2: extra block labels
+msgid "Only in Variant %1$s: %2$s"
+msgstr "Bara i variant %1$s · %2$s"
+
+#: build/blocks/experiment/index.js:17
+#. translators: %s: desired order summary
+msgid "Order differs: %s"
+msgstr "Annan ordning · %s"
+
+#: build/blocks/experiment/index.js:18
+#. translators: 1: block label, 2: nested summary
+msgid "Nested structure differs in %1$s: %2$s"
+msgstr "Annan understruktur i %1$s · %2$s"
+
+#: build/blocks/experiment/index.js:18
+msgid "No nested baseline blocks"
+msgstr "Inga underblock i mallen"
+
+#: build/blocks/experiment/index.js:18
+msgid "Structure differs from the active baseline."
+msgstr "Strukturen skiljer sig från den aktiva mallen."
+
+#: build/blocks/experiment/index.js:18
+msgid "No blocks yet"
+msgstr "Inga block än"
+
+#: build/blocks/experiment/index.js:18
+msgid "Shown in winner preview"
+msgstr "Visas i förhandsvisningen av vinnaren"
+
+#: build/blocks/experiment/index.js:18
+#: build/blocks/experiment/index.js:52
+msgid "Manual winner"
+msgstr "Manuell vinnare"
+
+#: build/blocks/experiment/index.js:18
+msgid "Automatic candidate"
+msgstr "Automatiskt förslag"
+
+#: build/blocks/experiment/index.js:18
+msgid "Locked winner"
+msgstr "Låst vinnare"
+
+#: build/blocks/experiment/index.js:19
+#. translators: 1: first variant label, 2: second variant label
+msgid "%1$s and %2$s"
+msgstr "%1$s och %2$s"
+
+#: build/blocks/experiment/index.js:20
+#. translators: 1: comma-separated variant labels, 2: final variant label
+msgid "%1$s, and %2$s"
+msgstr "%1$s och %2$s"
+
+#: build/blocks/experiment/index.js:22
+#. translators: 1: first variant key, 2: second variant key
+msgid "Variants %1$s and %2$s"
+msgstr "Varianterna %1$s och %2$s"
+
+#: build/blocks/experiment/index.js:23
+#. translators: 1: comma-separated variant keys, 2: final variant key
+msgid "Variants %1$s, and %2$s"
+msgstr "Varianterna %1$s och %2$s"
+
+#: build/blocks/experiment/index.js:24
+#. translators: 1: drifted variant key, 2: source variant key
+msgid "Variant %1$s differs from the active structure in Variant %2$s."
+msgstr "Variant %1$s har en annan struktur än den aktiva varianten %2$s."
+
+#: build/blocks/experiment/index.js:25
+#. translators: 1: drifted variants summary, 2: source variant key
+msgid "%1$s differ from the active structure in Variant %2$s."
+msgstr "%1$s har en annan struktur än den aktiva varianten %2$s."
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:52
+msgid "Remove primary CTA"
+msgstr "Ta bort markeringen som primär CTA"
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:52
+msgid "Mark as primary CTA"
+msgstr "Markera som primär CTA"
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:31
+msgid "Selected block"
+msgstr "Valt block"
+
+#: build/blocks/experiment/index.js:26
+#. translators: 1: active variant key, 2: weight summary
+msgid "Editing Variant %1$s in traffic mode. Delivery: %2$s."
+msgstr "Du redigerar variant %1$s i trafikläge. Fördelning · %2$s."
+
+#: build/blocks/experiment/index.js:27
+#. translators: %s: variant key
+msgid "Winner preview is showing Variant %s."
+msgstr "Förhandsvisningen visar vinnaren %s."
+
+#: build/blocks/experiment/index.js:28
+#. translators: %s: winner reason summary
+msgid "Winner preview is enabled, but %s."
+msgstr "Förhandsvisning av vinnaren är aktiv. %s."
+
+#: build/blocks/experiment/index.js:28
+msgid "automatic winner candidate"
+msgstr "Automatiskt vinnarförslag"
+
+#: build/blocks/experiment/index.js:28
+msgid "locked automatic winner"
+msgstr "Låst automatisk vinnare"
+
+#: build/blocks/experiment/index.js:29
+#. translators: 1: variant key, 2: preview source
+msgid "Previewing Variant %1$s from %2$s."
+msgstr "Förhandsvisar variant %1$s via %2$s."
+
+#: build/blocks/experiment/index.js:30
+#. translators: %s: winner reason summary
+msgid "Winner preview is active. %s."
+msgstr "Förhandsvisning av vinnaren är aktiv. %s."
+
+#: build/blocks/experiment/index.js:31
+#. translators: %s: variant key
+msgid "Previewing Variant %s in traffic mode."
+msgstr "Förhandsvisar variant %s i trafikläge."
+
+#: build/blocks/experiment/index.js:31
+msgid "Manual winner preview"
+msgstr "Förhandsvisa manuell vinnare"
+
+#: build/blocks/experiment/index.js:31
+msgid "Locked automatic winner"
+msgstr "Låst automatisk vinnare"
+
+#: build/blocks/experiment/index.js:31
+msgid "Automatic winner candidate"
+msgstr "Automatiskt vinnarförslag"
+
+#: build/blocks/experiment/index.js:31
+msgid "Sticky assignment for this experiment"
+msgstr "Fast tilldelning för detta test"
+
+#: build/blocks/experiment/index.js:31
+msgid "Sticky assignment for this block"
+msgstr "Fast tilldelning för detta block"
+
+#: build/blocks/experiment/index.js:32
+#. translators: 1: drifted variant key, 2: source variant key
+msgid "Variant %1$s differs from Variant %2$s."
+msgstr "Variant %1$s skiljer sig från variant %2$s."
+
+#: build/blocks/experiment/index.js:33
+#. translators: 1: drifted variants summary, 2: source variant key
+msgid "%1$s differ from Variant %2$s."
+msgstr "%1$s skiljer sig från variant %2$s."
+
+#: build/blocks/experiment/index.js:33
+msgid "All variants match the active structure."
+msgstr "Alla varianter följer den aktiva strukturen."
+
+#: build/blocks/experiment/index.js:33
+msgid "Newsletter signup"
+msgstr "Nyhetsbrev"
+
+#: build/blocks/experiment/index.js:33
+msgid "Test different button labels on the same newsletter invitation."
+msgstr "Prova olika knapptexter i samma inbjudan."
+
+#: build/blocks/experiment/index.js:33
+msgid "Heading, body copy, and one primary CTA."
+msgstr "Rubrik, brödtext och en primär CTA."
+
+#: build/blocks/experiment/index.js:33
+msgid "Headline + body + button"
+msgstr "Rubrik + text + knapp"
+
+#: build/blocks/experiment/index.js:33
+msgid "Hero-style message with supporting copy and one CTA."
+msgstr "Framhävt budskap med stödtext och en CTA."
+
+#: build/blocks/experiment/index.js:33
+msgid "Hero CTA"
+msgstr "Framhävd CTA"
+
+#: build/blocks/experiment/index.js:33
+msgid "Offer framing with pricing bullets and one CTA."
+msgstr "Lista med fördelar, pris och en CTA."
+
+#: build/blocks/experiment/index.js:33
+msgid "Pricing / offer framing"
+msgstr "Pris och erbjudande"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:42
+msgid "Book a demo"
+msgstr "Boka en demo"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:42
+msgid "Download the guide"
+msgstr "Ladda ned guiden"
+
+#: build/blocks/experiment/index.js:33
+msgid "Structure"
+msgstr "Struktur"
+
+#: build/blocks/experiment/index.js:33
+msgid "CTA"
+msgstr "CTA"
+
+#: build/blocks/experiment/index.js:33
+msgid "Weight"
+msgstr "Andel"
+
+#: build/blocks/experiment/index.js:33
+msgid "Relevance"
+msgstr "Relevans"
+
+#: build/blocks/experiment/index.js:33
+msgid "No special state"
+msgstr "Ingen särskild status"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:52
+msgid "Turn on both clicks and impressions in Tracking to evaluate automatically."
+msgstr "Aktivera både klick och visningar under Spårning för automatisk utvärdering."
+
+#: build/blocks/experiment/index.js:33
+msgid "No traffic allocated"
+msgstr "Ingen trafik tilldelad"
+
+#: build/blocks/experiment/index.js:33
+msgid "Check empty or sample links."
+msgstr "Kontrollera tomma länkar och exempellänkar."
+
+#: build/blocks/experiment/index.js:34
+#. translators: 1: variant key, 2: CTA label
+msgid "Primary CTA selected in Variant %1$s: %2$s."
+msgstr "Primär CTA i variant %1$s · %2$s."
+
+#: build/blocks/experiment/index.js:34
+msgid "Selected CTA"
+msgstr "Vald CTA"
+
+#: build/blocks/experiment/index.js:35
+#. translators: 1: variant key, 2: fallback CTA label
+msgid "No explicit CTA in Variant %1$s. Fallback tracking is active for %2$s."
+msgstr "Variant %1$s saknar markerad CTA. Klick på %2$s mäts i stället."
+
+#: build/blocks/experiment/index.js:36
+#. translators: %s: variant key
+msgid "No explicit CTA in Variant %s, and no fallback link or button is ready yet."
+msgstr "Variant %s saknar CTA och reservlänk eller knapp."
+
+#: build/blocks/experiment/index.js:37
+#. translators: %s: variant key
+msgid "Click tracking is off for Variant %s."
+msgstr "Klickmätning för variant %s är avstängd."
+
+#: build/blocks/experiment/index.js:38
+#. translators: %s: variant key
+msgid "Variant %s CTA: Primary CTA selected"
+msgstr "Variant %s · Primär CTA vald"
+
+#: build/blocks/experiment/index.js:39
+#. translators: %s: variant key
+msgid "Variant %s CTA: Fallback tracking is active"
+msgstr "Variant %s · Reservmätning aktiv"
+
+#: build/blocks/experiment/index.js:40
+#. translators: %s: variant key
+msgid "Variant %s CTA: No CTA detected yet"
+msgstr "Variant %s · Ingen CTA hittades"
+
+#: build/blocks/experiment/index.js:40
+msgid "Click tracking is off"
+msgstr "Klickmätning avstängd"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Manual"
+msgstr "Manuellt"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Automatic"
+msgstr "Automatiskt"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Off"
+msgstr "Av"
+
+#: build/blocks/experiment/index.js:42
+msgid "None yet"
+msgstr "Ingen ännu"
+
+#: build/blocks/experiment/index.js:42
+msgid "Not reevaluated yet"
+msgstr "Inte utvärderat på nytt"
+
+#: build/blocks/experiment/index.js:42
+msgid "Get the Sunday letter"
+msgstr "Få söndagsbrevet"
+
+#: build/blocks/experiment/index.js:42
+msgid "Free shipping on your first order"
+msgstr "Fri frakt på din första beställning"
+
+#: build/blocks/experiment/index.js:42
+msgid "Checkout in one fast step"
+msgstr "Betala i ett enda steg"
+
+#: build/blocks/experiment/index.js:42
+msgid "Limited-time bonus for new customers"
+msgstr "Tidsbegränsad bonus för nya kunder"
+
+#: build/blocks/experiment/index.js:42
+msgid "Explore free shipping"
+msgstr "Läs om fri frakt"
+
+#: build/blocks/experiment/index.js:42
+msgid "See one-click checkout"
+msgstr "Se köp med ett klick"
+
+#: build/blocks/experiment/index.js:42
+msgid "Unlock this week’s bonus"
+msgstr "Hämta veckans bonus"
+
+#: build/blocks/experiment/index.js:42
+msgid "Find your next weekend walk"
+msgstr "Hitta nästa helgpromenad"
+
+#: build/blocks/experiment/index.js:42
+msgid "A quiet trail is closer than you think"
+msgstr "En lugn stig finns närmare än du tror"
+
+#: build/blocks/experiment/index.js:42
+msgid "Where will you walk this Saturday?"
+msgstr "Var vill du gå på lördag?"
+
+#: build/blocks/experiment/index.js:42
+msgid "A year of field guides for $60"
+msgstr "Ett år med vandringsguider för 60 dollar"
+
+#: build/blocks/experiment/index.js:42
+msgid "Get every field guide for $5 a month"
+msgstr "Alla guider för 5 dollar i månaden"
+
+#: build/blocks/experiment/index.js:42
+msgid "Twelve new field guides, one annual pass"
+msgstr "Tolv nya guider, ett årskort"
+
+#: build/blocks/experiment/index.js:42
+msgid "See how it works"
+msgstr "Se hur det fungerar"
+
+#: build/blocks/experiment/index.js:42
+msgid "Bring a question to a free 15-minute demo."
+msgstr "Ställ dina frågor under en kostnadsfri demo på 15 minuter."
+
+#: build/blocks/experiment/index.js:42
+msgid "Choose a time"
+msgstr "Välj en tid"
+
+#: build/blocks/experiment/index.js:42
+msgid "Reserve my spot"
+msgstr "Boka min plats"
+
+#: build/blocks/experiment/index.js:42
+msgid "Every route includes a printable map."
+msgstr "Varje led har en karta att skriva ut."
+
+#: build/blocks/experiment/index.js:42
+msgid "Get the free guide"
+msgstr "Hämta guiden gratis"
+
+#: build/blocks/experiment/index.js:42
+msgid "Plan my walk"
+msgstr "Planera min promenad"
+
+#: build/blocks/experiment/index.js:42
+msgid "Pick a trail by distance, elevation or travel time."
+msgstr "Välj led efter längd, höjdskillnad eller restid."
+
+#: build/blocks/experiment/index.js:42
+msgid "Find a trail"
+msgstr "Hitta en led"
+
+#: build/blocks/experiment/index.js:42
+msgid "Billed annually at $60. Cancel before renewal."
+msgstr "60 dollar per år. Avsluta före förnyelsen."
+
+#: build/blocks/experiment/index.js:42
+msgid "One new guide each month"
+msgstr "En ny guide varje månad"
+
+#: build/blocks/experiment/index.js:42
+msgid "Printable trail maps"
+msgstr "Ledkartor för utskrift"
+
+#: build/blocks/experiment/index.js:42
+msgid "Access to the archive"
+msgstr "Tillgång till arkivet"
+
+#: build/blocks/experiment/index.js:42
+msgid "Choose the annual pass"
+msgstr "Välj årskort"
+
+#: build/blocks/experiment/index.js:42
+msgid "Browse the latest arrivals and choose your first pair."
+msgstr "Se nyheterna och välj ditt första par."
+
+#: build/blocks/experiment/index.js:43
+#. translators: %s: variant label
+msgid "Add content for Variant %s"
+msgstr "Lägg till innehåll för variant %s"
+
+#: build/blocks/experiment/index.js:44
+#. translators: 1: fallback variant key, 2: comma-separated missing variant keys
+msgid ""
+"Saved content was missing Variant %2$s. The editor rebuilt the expected "
+"slots, and front-end output would fall back to Variant %1$s until you save "
+"this repaired block."
+msgstr ""
+"Den saknade varianten %2$s har återställts. Variant %1$s visas tills du "
+"sparar."
+
+#: build/blocks/experiment/index.js:45
+#. translators: %s: fallback variant key
+msgid ""
+"Saved content was out of sync with the expected variant structure. The "
+"editor rebuilt the slots, and front-end output would currently fall back to "
+"Variant %s until you save the repaired block."
+msgstr "Strukturen har reparerats. Variant %s visas tills du sparar."
+
+#: build/blocks/experiment/index.js:45
+msgid ""
+"Saved content did not contain a renderable variant block. The editor "
+"rebuilt the expected slots; save the post to restore front-end output."
+msgstr ""
+"Ingen variant kunde visas. Spara inlägget för att visa de återställda "
+"varianterna."
+
+#: build/blocks/experiment/index.js:45
+msgid "Unable to load stats."
+msgstr "Kunde inte läsa in statistik."
+
+#: build/blocks/experiment/index.js:46
+#. translators: 1: query key, 2: experiment id
+msgid "Preview hints: ?%1$s=b or ?abtest=%2$s:b"
+msgstr "Förhandsvisa med ?%1$s=b eller ?abtest=%2$s:b"
+
+#: build/blocks/experiment/index.js:46
+msgid "No tracked events yet"
+msgstr "Inga registrerade händelser"
+
+#: build/blocks/experiment/index.js:46
+#: build/blocks/experiment/index.js:55
+msgid "Winner preview"
+msgstr "Förhandsvisa vinnare"
+
+#: build/blocks/experiment/index.js:46
+#: build/blocks/experiment/index.js:55
+msgid "Traffic mode"
+msgstr "Trafikläge"
+
+#: build/blocks/experiment/index.js:46
+msgid "Winner preview (no resolved winner yet)"
+msgstr "Förhandsvisa vinnare (inte avgjort)"
+
+#: build/blocks/experiment/index.js:47
+msgid "Remember across this experiment"
+msgstr "Kom ihåg för hela testet"
+
+#: build/blocks/experiment/index.js:47
+msgid "Remember for this block"
+msgstr "Kom ihåg för detta block"
+
+#: build/blocks/experiment/index.js:47
+msgid "Recalculate on each page load"
+msgstr "Beräkna vid varje sidladdning"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Shared page cache"
+msgstr "Delad sidcache"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Keep all variants in HTML"
+msgstr "Behåll alla varianter i HTML"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Only render chosen variant"
+msgstr "Visa bara vald variant"
+
+#: build/blocks/experiment/index.js:47
+msgid "Could not find the active variant to use as the structure source."
+msgstr "Hittade ingen aktiv variant att använda som mall."
+
+#: build/blocks/experiment/index.js:48
+#. translators: %s: missing variant labels
+msgid "Could not sync structure because %s is missing from the editor tree."
+msgstr "Kunde inte synka eftersom %s saknas i redigeraren."
+
+#: build/blocks/experiment/index.js:49
+#. translators: %s: target variants
+msgid "Synced structure to %s."
+msgstr "Strukturen har synkats med %s."
+
+#: build/blocks/experiment/index.js:49
+msgid "No structural differences found."
+msgstr "Inga skillnader i struktur."
+
+#: build/blocks/experiment/index.js:49
+msgid "Remove Variant C?"
+msgstr "Ta bort variant C?"
+
+#: build/blocks/experiment/index.js:49
+msgid ""
+"This removes the blocks inside C. Existing analytics will stay in the "
+"database."
+msgstr "Blocken i C tas bort. Tidigare statistik finns kvar i databasen."
+
+#: build/blocks/experiment/index.js:49
+msgid "Keep C"
+msgstr "Behåll C"
+
+#: build/blocks/experiment/index.js:49
+#: build/blocks/experiment/index.js:51
+msgid "Remove C"
+msgstr "Ta bort C"
+
+#: build/blocks/experiment/index.js:50
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:63
+#. translators: %s: variant key
+msgid "Edit Variant %s"
+msgstr "Redigera variant %s"
+
+#: build/blocks/experiment/index.js:51
+msgid "Preview traffic mode"
+msgstr "Förhandsvisa trafikläge"
+
+#: build/blocks/experiment/index.js:51
+msgid "Traffic"
+msgstr "Trafik"
+
+#: build/blocks/experiment/index.js:51
+msgid "Preview winner mode"
+msgstr "Förhandsvisa vinnarläge"
+
+#: build/blocks/experiment/index.js:51
+msgid "Toggle assignment label"
+msgstr "Visa eller dölj tilldelningsetiketten"
+
+#: build/blocks/experiment/index.js:51
+msgid "Assignment"
+msgstr "Tilldelning"
+
+#: build/blocks/experiment/index.js:51
+msgid "Toggle primary CTA"
+msgstr "Växla primär CTA"
+
+#: build/blocks/experiment/index.js:51
+msgid "Open quick summary and actions"
+msgstr "Öppna översikt och åtgärder"
+
+#: build/blocks/experiment/index.js:51
+msgid "More"
+msgstr "Mer"
+
+#: build/blocks/experiment/index.js:51
+msgid "Actions"
+msgstr "Åtgärder"
+
+#: build/blocks/experiment/index.js:51
+msgid "Add C"
+msgstr "Lägg till C"
+
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:55
+msgid "Refresh stats"
+msgstr "Uppdatera statistik"
+
+#: build/blocks/experiment/index.js:51
+msgid "Starter templates"
+msgstr "Startmallar"
+
+#: build/blocks/experiment/index.js:51
+msgid "Variant tools"
+msgstr "Variantverktyg"
+
+#: build/blocks/experiment/index.js:52
+#. translators: %s: variant key
+msgid "Copy active variant to %s"
+msgstr "Kopiera aktiv variant till %s"
+
+#: build/blocks/experiment/index.js:52
+msgid "Swap A and B"
+msgstr "Byt plats på A och B"
+
+#: build/blocks/experiment/index.js:52
+msgid "Quick summary"
+msgstr "Översikt"
+
+#: build/blocks/experiment/index.js:52
+msgid "Experiment label"
+msgstr "Testnamn"
+
+#: build/blocks/experiment/index.js:52
+#: build/blocks/experiment/index.js:56
+msgid "Experiment ID"
+msgstr "Test-ID"
+
+#: build/blocks/experiment/index.js:52
+msgid "Sticky behavior"
+msgstr "Sparad tilldelning"
+
+#: build/blocks/experiment/index.js:52
+#: build/blocks/experiment/index.js:63
+msgid "Front-end output"
+msgstr "Visning på webbplatsen"
+
+#: build/blocks/experiment/index.js:52
+msgid "Open diagnostics"
+msgstr "Öppna diagnostik"
+
+#: build/blocks/experiment/index.js:52
+msgid "General"
+msgstr "Allmänt"
+
+#: build/blocks/experiment/index.js:52
+msgid "Readable name shown in the editor and Diagnostics."
+msgstr "Namnet som visas i redigeraren och diagnostiken."
+
+#: build/blocks/experiment/index.js:52
+msgid "Variant count"
+msgstr "Antal varianter"
+
+#: build/blocks/experiment/index.js:52
+msgid "A/B"
+msgstr "A/B"
+
+#: build/blocks/experiment/index.js:52
+msgid "A/B/C"
+msgstr "A/B/C"
+
+#: build/blocks/experiment/index.js:52
+msgid "Experiment checks"
+msgstr "Kontrollera experimentet"
+
+#: build/blocks/experiment/index.js:52
+msgid "No setup issues found."
+msgstr "Inga problem med inställningarna hittades."
+
+#: build/blocks/experiment/index.js:52
+msgid "Exclude this page from shared caches before testing."
+msgstr "Undanta sidan från delade cacheminnen före testet."
+
+#: build/blocks/experiment/index.js:52
+msgid "Winning Rules"
+msgstr "Vinnarregler"
+
+#: build/blocks/experiment/index.js:52
+msgid "Winner mode"
+msgstr "Val av vinnare"
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"Each variant must meet all minimums. Overlapping intervals keep the test "
+"running. Unlock to keep splitting traffic."
+msgstr ""
+"Alla varianter måste nå alla minimivärden. Testet fortsätter om intervallen "
+"överlappar. Stäng av låsningen för att fortsätta fördela trafiken."
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum impressions per variant"
+msgstr "Minsta antal visningar per variant"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum conversions per variant"
+msgstr "Minsta antal konverteringar per variant"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum clicks per variant"
+msgstr "Minsta antal klick per variant"
+
+#: build/blocks/experiment/index.js:52
+msgid "Evaluation window (days)"
+msgstr "Mätperiod i dagar"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum active days per variant (UTC)"
+msgstr "Minsta antal aktiva dagar per variant (UTC)"
+
+#: build/blocks/experiment/index.js:52
+msgid "Lock winner after selection"
+msgstr "Lås vinnaren efter valet"
+
+#: build/blocks/experiment/index.js:52
+msgid "Unable to reevaluate the automatic winner."
+msgstr "Kunde inte utvärdera det automatiska valet på nytt."
+
+#: build/blocks/experiment/index.js:52
+msgid "Reevaluating…"
+msgstr "Utvärderar…"
+
+#: build/blocks/experiment/index.js:52
+msgid "Reevaluate now"
+msgstr "Utvärdera igen"
+
+#: build/blocks/experiment/index.js:52
+msgid "Use candidate as manual winner"
+msgstr "Välj kandidaten manuellt"
+
+#: build/blocks/experiment/index.js:52
+msgid "Return to automatic winner"
+msgstr "Återgå till automatiskt val"
+
+#: build/blocks/experiment/index.js:52
+msgid "Tracking"
+msgstr "Spårning"
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"An impression needs half the visible area for one second. An earlier CTA "
+"click also counts as an impression."
+msgstr ""
+"En visning räknas när hälften av ytan som ryms på skärmen syns i en sekund. "
+"Ett tidigare klick på uppmaningen räknas också som en visning."
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"Clicks record the first primary CTA click per page. Mark a CTA from the "
+"editor when a button or link block is selected. Custom HTML can still use "
+"data-abtest-cta manually. Without an explicit marker, links and buttons "
+"fall back automatically."
+msgstr ""
+"Det första klicket på primär CTA per sida räknas. Markera en knapp eller "
+"länk i redigeraren eller använd data-abtest-cta i anpassad HTML. Utan "
+"markering räknas länkar och knappar."
+
+#: build/blocks/experiment/index.js:53
+#. translators: 1: block label, 2: variant key
+msgid "Current selection: %1$s in Variant %2$s."
+msgstr "Valt · %1$s i variant %2$s."
+
+#: build/blocks/experiment/index.js:53
+msgid ""
+"Select a button or link block inside a variant to mark it as the primary "
+"CTA."
+msgstr "Välj en knapp eller länk i varianten och markera den som primär CTA."
+
+#: build/blocks/experiment/index.js:53
+msgid "Track impressions"
+msgstr "Räkna visningar"
+
+#: build/blocks/experiment/index.js:53
+msgid "Track clicks"
+msgstr "Räkna klick"
+
+#: build/blocks/experiment/index.js:53
+msgid "Share aggregate stats with visitors"
+msgstr "Dela summerad statistik med besökare"
+
+#: build/blocks/experiment/index.js:53
+msgid ""
+"Include block and experiment totals in public event responses and enabled "
+"analytics layers."
+msgstr ""
+"Ta med summor för block och test i offentliga händelsesvar och aktiva "
+"analyslager."
+
+#: build/blocks/experiment/index.js:53
+msgid "Dispatch browser events"
+msgstr "Skicka webbläsarhändelser"
+
+#: build/blocks/experiment/index.js:53
+msgid "Push to window.kexpLayer"
+msgstr "Skicka till window.kexpLayer"
+
+#: build/blocks/experiment/index.js:53
+msgid "Push to window.dataLayer"
+msgstr "Skicka till window.dataLayer"
+
+#: build/blocks/experiment/index.js:53
+msgid "Emit Clarity hook"
+msgstr "Anropa Clarity-hook"
+
+#: build/blocks/experiment/index.js:53
+msgid "Diagnostics"
+msgstr "Diagnostik"
+
+#: build/blocks/experiment/index.js:53
+msgid "This block"
+msgstr "Detta block"
+
+#: build/blocks/experiment/index.js:53
+msgid "This experiment"
+msgstr "Detta test"
+
+#: build/blocks/experiment/index.js:53
+msgid "Automatic winner"
+msgstr "Automatisk vinnare"
+
+#: build/blocks/experiment/index.js:53
+msgid "Mode"
+msgstr "Läge"
+
+#: build/blocks/experiment/index.js:53
+msgid "Reason"
+msgstr "Orsak"
+
+#: build/blocks/experiment/index.js:53
+msgid "Current winner"
+msgstr "Nuvarande vinnare"
+
+#: build/blocks/experiment/index.js:53
+msgid "Last reevaluated"
+msgstr "Senaste utvärdering"
+
+#: build/blocks/experiment/index.js:54
+msgid "Eligible"
+msgstr "Godkänd"
+
+#: build/blocks/experiment/index.js:54
+msgid "Waiting"
+msgstr "Väntar"
+
+#: build/blocks/experiment/index.js:55
+#. translators: 1: impressions current, 2: impressions required, 3: clicks current, 4: clicks required, 5: ctr percentage
+msgid "Impressions %1$d / %2$d, clicks %3$d / %4$d, CTR %5$s"
+msgstr "Visningar %1$d / %2$d, klick %3$d / %4$d, CTR %5$s"
+
+#: build/blocks/experiment/index.js:55
+msgid "Current state"
+msgstr "Aktuellt läge"
+
+#: build/blocks/experiment/index.js:55
+msgid "Preview mode"
+msgstr "Förhandsvisningsläge"
+
+#: build/blocks/experiment/index.js:55
+msgid "Assignment source"
+msgstr "Källa till tilldelning"
+
+#: build/blocks/experiment/index.js:55
+msgid "Winner state"
+msgstr "Vinnarstatus"
+
+#: build/blocks/experiment/index.js:55
+msgid "Last stats update"
+msgstr "Statistik uppdaterad"
+
+#: build/blocks/experiment/index.js:55
+msgid "Winner preview is active, but no resolved winner is available yet."
+msgstr "Förhandsvisningen är aktiv men ingen vinnare är utsedd."
+
+#: build/blocks/experiment/index.js:55
+msgid ""
+"No tracked events yet. Once front-end impressions or clicks are counted, "
+"stats will appear here."
+msgstr ""
+"Inga händelser än. Statistiken visas när webbplatsen registrerar visningar "
+"eller klick."
+
+#: build/blocks/experiment/index.js:55
+msgid "Notes"
+msgstr "Anteckningar"
+
+#: build/blocks/experiment/index.js:55
+msgid "Preview"
+msgstr "Förhandsvisning"
+
+#: build/blocks/experiment/index.js:55
+msgid ""
+"Traffic mode edits one variant at a time. Winner preview lets you inspect "
+"the resolved winner without changing saved settings."
+msgstr ""
+"I trafikläge redigerar du en variant i taget. Förhandsvisa vinnaren utan "
+"att ändra sparade inställningar."
+
+#: build/blocks/experiment/index.js:55
+msgid "Open the published version in a new tab without recording this experiment."
+msgstr "Öppna den publicerade sidan på en ny flik utan att räkna besöket i testet."
+
+#: build/blocks/experiment/index.js:56
+#. translators: %s is the variant letter.
+msgid "Preview %s"
+msgstr "Förhandsvisa %s"
+
+#: build/blocks/experiment/index.js:56
+msgid "Winner preview has no resolved variant to show yet."
+msgstr "Ingen vinnare att visa ännu."
+
+#: build/blocks/experiment/index.js:56
+msgid "Experiment Identity"
+msgstr "Testets identitet"
+
+#: build/blocks/experiment/index.js:56
+msgid "Done editing ID"
+msgstr "Klar med ID"
+
+#: build/blocks/experiment/index.js:56
+msgid "Edit Experiment ID"
+msgstr "Redigera test-ID"
+
+#: build/blocks/experiment/index.js:56
+msgid "Copied"
+msgstr "Kopierat"
+
+#: build/blocks/experiment/index.js:56
+msgid "Copy ID"
+msgstr "Kopiera ID"
+
+#: build/blocks/experiment/index.js:56
+msgid "Could not copy the Experiment ID. Try selecting the value manually."
+msgstr "Kunde inte kopiera ID. Markera värdet manuellt."
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Use lowercase letters, numbers, underscores or hyphens. A new ID starts "
+"fresh block counters."
+msgstr ""
+"Använd små bokstäver, siffror, understreck eller bindestreck. Ett nytt ID "
+"startar nya blockräknare."
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Changing the Experiment ID after stats exist will split future tracking "
+"into a new experiment history. Only change it when you intentionally want a "
+"different grouping key."
+msgstr ""
+"Byter du ID när data redan finns får nya händelser en separat historik. "
+"Ändra bara för att byta gruppering."
+
+#: build/blocks/experiment/index.js:56
+msgid "Preview query key"
+msgstr "Parameter för förhandsvisning"
+
+#: build/blocks/experiment/index.js:56
+msgid "Supports both ?your_key=b and ?abtest=experimentId:b."
+msgstr "Stöder ?your_key=b och ?abtest=experimentId:b."
+
+#: build/blocks/experiment/index.js:56
+msgid "Sticky assignment"
+msgstr "Fast tilldelning"
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Keeps the assigned variant stable for the current browser using a "
+"first-party cookie."
+msgstr "En förstapartskaka kommer ihåg varianten i den här webbläsaren."
+
+#: build/blocks/experiment/index.js:56
+msgid "Weighted random is recalculated on every page load."
+msgstr "Vid varje sidladdning lottas varianten utifrån andelarna."
+
+#: build/blocks/experiment/index.js:56
+msgid "Sticky scope"
+msgstr "Omfattning"
+
+#: build/blocks/experiment/index.js:56
+msgid "Page block"
+msgstr "Sidblock"
+
+#: build/blocks/experiment/index.js:56
+msgid "Shared experiment"
+msgstr "Delat test"
+
+#: build/blocks/experiment/index.js:56
+msgid "Shares one sticky assignment across every page using the same Experiment ID."
+msgstr "Visa samma variant på alla sidor med samma test-ID."
+
+#: build/blocks/experiment/index.js:56
+msgid "Keeps sticky assignment scoped to this page and block instance only."
+msgstr "Spara endast tilldelningen för detta block på denna sida."
+
+#: build/blocks/experiment/index.js:56
+msgid "Experiment lifecycle"
+msgstr "Testhantering"
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Start a fresh experiment without deleting prior stats. The current content "
+"stays in place while new IDs begin a new history."
+msgstr "Starta en ny historik med nya ID:n. Behåll innehåll och tidigare statistik."
+
+#: build/blocks/experiment/index.js:56
+msgid "Start new experiment"
+msgstr "Starta nytt test"
+
+#: build/blocks/experiment/index.js:56
+msgid "Use current winner as new baseline"
+msgstr "Använd vinnaren som ny mall"
+
+#: build/blocks/experiment/index.js:57
+#. translators: %s: variant key
+msgid "Current resolved winner: Variant %s."
+msgstr "Variant %s är nuvarande vinnare."
+
+#: build/blocks/experiment/index.js:57
+msgid ""
+"Use current winner as new baseline becomes available after a manual or "
+"automatic winner resolves."
+msgstr "Använd vinnaren som mall efter manuellt eller automatiskt val."
+
+#: build/blocks/experiment/index.js:57
+msgid "Variant structure"
+msgstr "Variantstruktur"
+
+#: build/blocks/experiment/index.js:58
+#. translators: %s: variant key
+msgid ""
+"Variant %s is the current structure source. Matching blocks keep their "
+"target content when the block type and order line up."
+msgstr "Variant %s är mall. Målblockens innehåll bevaras om typ och ordning stämmer."
+
+#: build/blocks/experiment/index.js:59
+msgid "matches"
+msgstr "matchar"
+
+#: build/blocks/experiment/index.js:59
+msgid "differs"
+msgstr "skiljer sig"
+
+#: build/blocks/experiment/index.js:59
+msgid ""
+"Missing blocks are filled from the active variant structure, and extra "
+"blocks are removed from the target variants."
+msgstr ""
+"Saknade block kopieras från den aktiva varianten. Extra block i "
+"målvarianterna tas bort."
+
+#: build/blocks/experiment/index.js:59
+msgid "Sync structure from active variant"
+msgstr "Synka med aktiv struktur"
+
+#: build/blocks/experiment/index.js:59
+msgid "Compare variants"
+msgstr "Jämför varianter"
+
+#: build/blocks/experiment/index.js:60
+#. translators: %s: active variant key
+msgid "Comparing every variant against the active structure in Variant %s."
+msgstr "Jämför alla med strukturen i variant %s."
+
+#: build/blocks/experiment/index.js:60
+msgid "All compared variants match the active baseline."
+msgstr "Alla varianter matchar den aktiva mallen."
+
+#: build/blocks/experiment/index.js:60
+msgid "Open Variant structure"
+msgstr "Öppna variantstruktur"
+
+#: build/blocks/experiment/index.js:61
+msgid "Active baseline"
+msgstr "Aktiv mall"
+
+#: build/blocks/experiment/index.js:61
+msgid "Matches active baseline"
+msgstr "Matchar aktiv mall"
+
+#: build/blocks/experiment/index.js:62
+#. translators: %s: baseline field summary
+msgid "Baseline: %s"
+msgstr "Mall · %s"
+
+#: build/blocks/experiment/index.js:63
+msgid "Sync structure now"
+msgstr "Synka struktur nu"
+
+#: build/blocks/experiment/index.js:63
+msgid "Front-end Output"
+msgstr "Visning på webbplatsen"
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"All versions are public. JavaScript requests a fresh assignment. Without "
+"it, visitors see A."
+msgstr ""
+"Alla versioner är offentliga. JavaScript begär en ny tilldelning. Utan "
+"JavaScript visas A."
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"Compatibility mode. Keep every variant in the HTML with inactive versions "
+"hidden."
+msgstr "Kompatibilitetsläge. Behåll alla varianter i HTML och dölj de inaktiva."
+
+#: build/blocks/experiment/index.js:63
+msgid "Recommended. Only the chosen variant is rendered into the front-end HTML."
+msgstr "Rekommenderas. Endast den valda varianten tas med i HTML."
+
+#: build/blocks/experiment/index.js:63
+msgid "Labels & Hints"
+msgstr "Etiketter och tips"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show assignment label"
+msgstr "Visa tilldelningsetikett"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show the same assignment label in the editor preview and on the front end."
+msgstr "Visa samma etikett i förhandsvisningen och på webbplatsen."
+
+#: build/blocks/experiment/index.js:63
+msgid "Show assignment note in diagnostics"
+msgstr "Visa tilldelningen i diagnostiken"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show winner note in diagnostics"
+msgstr "Visa vinnaren i diagnostiken"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show query preview hints"
+msgstr "Visa exempel på förhandsvisningsparametrar"
+
+#: build/blocks/experiment/index.js:63
+msgid "Hide results"
+msgstr "Dölj resultat"
+
+#: build/blocks/experiment/index.js:63
+msgid "View results"
+msgstr "Visa resultat"
+
+#: build/blocks/experiment/index.js:63
+msgid "Sync now"
+msgstr "Synka nu"
+
+#: build/blocks/experiment/index.js:63
+msgid "Winner preview has no resolved variant yet."
+msgstr "Ingen vinnare att visa ännu."
+
+#: build/blocks/experiment/index.js:63
+msgid "Quick-start templates"
+msgstr "Snabbstartsmallar"
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"Choose a layout for all variants or add blocks below. Change one thing at a "
+"time, then replace the sample button links."
+msgstr ""
+"Välj en layout för alla varianter eller lägg till block nedan. Ändra en sak "
+"i taget och byt ut exempellänkarna."
+
+#: build/blocks/experiment/block.json
+msgctxt "block title"
+msgid "A/B Test"
+msgstr "A/B-test"
+
+#: build/blocks/variant/block.json
+msgctxt "block title"
+msgid "Variant"
+msgstr "Variant"
+
+#: build/blocks/experiment/block.json
+msgctxt "block description"
+msgid ""
+"Compare two or three versions of a headline, button or section and measure "
+"clicks."
+msgstr "Jämför två eller tre rubriker, knappar eller avsnitt och mät klick."
+
+#: build/blocks/variant/block.json
+msgctxt "block description"
+msgid "Internal variant block for the A/B Test block."
+msgstr "Internt variantblock för A/B-testet."
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "ab test"
+msgstr "A/B-test"
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "experiment"
+msgstr "experiment"
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "split test"
+msgstr "delat test"

@@ -1,0 +1,1884 @@
+# Copyright (C) 2026 imjlk
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WPTypia A/B Test Block 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wptypia-ab-test-block\n"
+"Last-Translator: WPTypia A/B Test Block (AI-assisted draft)\n"
+"Language-Team: ko_KR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-21T14:38:01+00:00\n"
+"PO-Revision-Date: 2026-12-21 14:40+0000\n"
+"X-Generator: WPTypia A/B Test Block\n"
+"X-Domain: wptypia-ab-test-block\n"
+"Language: ko_KR\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: wptypia-ab-test-block.php
+#. Plugin Name of the plugin
+msgid "WPTypia A/B Test Block"
+msgstr "WPTypia A/B Test Block"
+
+#: wptypia-ab-test-block.php
+#. Description of the plugin
+msgid ""
+"Compare two or three versions of a headline, button or section. See clicks "
+"and choose a winner in the block editor."
+msgstr "제목, 버튼, 섹션을 두세 가지로 나눠 실험하세요. 블록 편집기에서 클릭 수를 비교하고 가장 나은 안을 선택할 수 있습니다."
+
+#: wptypia-ab-test-block.php
+#. Author of the plugin
+msgid "imjlk"
+msgstr "imjlk"
+
+#: wptypia-ab-test-block.php:83
+msgid "Newsletter button copy"
+msgstr "뉴스레터 버튼 문구"
+
+#: wptypia-ab-test-block.php:85
+#: build/blocks/experiment/index.js:42
+msgid "What’s for dinner this week?"
+msgstr "이번 주 저녁은 뭘 먹을까요?"
+
+#: wptypia-ab-test-block.php:86
+#: build/blocks/experiment/index.js:42
+msgid ""
+"Every Sunday, get one seasonal recipe and a short shopping list in your "
+"inbox."
+msgstr "일요일마다 제철 요리 레시피 한 가지와 간단한 장보기 목록을 이메일로 보내 드려요."
+
+#: wptypia-ab-test-block.php:88
+#: build/blocks/experiment/index.js:42
+msgid "Subscribe free"
+msgstr "무료 구독하기"
+
+#: wptypia-ab-test-block.php:89
+#: build/blocks/experiment/index.js:42
+msgid "Send me the recipes"
+msgstr "매주 레시피 받기"
+
+#: includes/assignment.php:58
+#: includes/rest.php:131
+msgid "This experiment is no longer available."
+msgstr "더 이상 사용할 수 없는 실험입니다."
+
+#: includes/delivery.php:243
+#: build/blocks/experiment/index.js:1
+msgid "traffic split"
+msgstr "방문자 배분"
+
+#: includes/delivery.php:247
+#: build/blocks/experiment/index.js:1
+msgid "preview override"
+msgstr "미리보기 지정"
+
+#: includes/delivery.php:250
+#: build/blocks/experiment/index.js:1
+msgid "locked winner"
+msgstr "승자 고정"
+
+#: includes/delivery.php:253
+#: build/blocks/experiment/index.js:1
+#: build/blocks/experiment/index.js:28
+msgid "manual winner"
+msgstr "수동 선택"
+
+#: includes/delivery.php:256
+#: build/blocks/experiment/index.js:1
+msgid "automatic winner"
+msgstr "자동 선택"
+
+#: includes/delivery.php:259
+#: build/blocks/experiment/index.js:1
+msgid "sticky assignment"
+msgstr "배정 유지"
+
+#: includes/delivery.php:265
+#: build/blocks/experiment/index.js:47
+#. translators: 1: experiment ID, 2: variant letter, 3: how this version was selected.
+msgid "%1$s: Variant %2$s (%3$s)"
+msgstr "%1$s · %2$s안 (%3$s)"
+
+#: includes/delivery.php:289
+msgid "No renderable variants were found for this experiment block."
+msgstr "이 실험 블록에 표시할 수 있는 안이 없습니다."
+
+#: includes/delivery.php:297
+#. translators: 1: requested variant letter, 2: available variant letter.
+msgid "Requested Variant %1$s could not be rendered. Showing Variant %2$s instead."
+msgstr "%1$s안을 표시할 수 없어 %2$s안을 표시합니다."
+
+#: includes/rest.php:66
+msgid "Missing REST schema."
+msgstr "REST 스키마가 없습니다."
+
+#: includes/rest.php:205
+msgid "Save the experiment before evaluating it."
+msgstr "실험을 저장한 뒤 평가하세요."
+
+#: includes/rest.php:212
+#: build/blocks/experiment/index.js:52
+msgid "Save your updated rules before evaluating them."
+msgstr "변경한 규칙을 저장한 뒤 평가하세요."
+
+#: includes/stats.php:103
+msgid "Failed to record the event."
+msgstr "이벤트를 기록하지 못했습니다."
+
+#: build/blocks/experiment/index.js:1
+msgid "Restore experiment"
+msgstr "실험 복원"
+
+#: build/blocks/experiment/index.js:1
+msgid "Cannot restore here. Check block permissions and content."
+msgstr "여기서는 복원할 수 없습니다. 블록 권한과 내용을 확인하세요."
+
+#: build/blocks/experiment/index.js:1
+msgid "Replace the unchanged winner with the paused experiment? Save to confirm."
+msgstr "내용이 그대로인 승자 블록을 일시정지된 원래 실험으로 바꿀까요? 저장하면 반영됩니다."
+
+#: build/blocks/experiment/index.js:1
+msgid ""
+"The winner changed or is not unique. Append a paused copy without replacing "
+"content?"
+msgstr "승자 내용이 바뀌었거나 같은 내용이 여러 곳에 있습니다. 현재 내용을 유지하고 글 끝에 일시정지된 사본을 추가할까요?"
+
+#: build/blocks/experiment/index.js:1
+#: build/blocks/experiment/index.js:11
+msgid "Cancel"
+msgstr "취소"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:8
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:21
+#: build/blocks/experiment/index.js:41
+#: build/blocks/experiment/index.js:42
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:59
+#: build/blocks/experiment/index.js:61
+#. translators: %s: variant key
+msgid "Variant %s"
+msgstr "%s안"
+
+#: build/blocks/experiment/index.js:2
+msgid "Paid orders"
+msgstr "결제 완료 주문"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "WooCommerce product ID"
+msgstr "WooCommerce 상품 ID"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "Variant"
+msgstr "실험안"
+
+#: build/blocks/experiment/index.js:2
+msgid "Purchase rate"
+msgstr "구매율"
+
+#: build/blocks/experiment/index.js:2
+msgid "Net product sales"
+msgstr "상품 순매출"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "CTR"
+msgstr "CTR"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:54
+msgid "Impressions"
+msgstr "노출 수"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "Clicks"
+msgstr "클릭 수"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:54
+msgid "Conversions"
+msgstr "전환 수"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "Conversion rate"
+msgstr "전환율"
+
+#: build/blocks/experiment/index.js:2
+msgid "Daily results (UTC)"
+msgstr "일별 결과(UTC)"
+
+#: build/blocks/experiment/index.js:2
+msgid "Daily data"
+msgstr "일별 데이터"
+
+#: build/blocks/experiment/index.js:3
+#. translators: %s: variant key
+msgid "Manual winner is in use: Variant %s"
+msgstr "수동으로 선택한 %s안 사용 중"
+
+#: build/blocks/experiment/index.js:4
+#. translators: %s: variant key
+msgid "Winner locked to Variant %s"
+msgstr "%s안으로 승자 고정"
+
+#: build/blocks/experiment/index.js:5
+#: build/blocks/experiment/index.js:10
+#. translators: %s: variant key
+msgid "Automatic winner candidate: Variant %s"
+msgstr "자동 승자 후보 · %s안"
+
+#: build/blocks/experiment/index.js:5
+msgid "Automatic winner is off"
+msgstr "자동 선택 꺼짐"
+
+#: build/blocks/experiment/index.js:5
+#: build/blocks/experiment/index.js:11
+msgid "Traffic split mismatch. New automatic decisions are on hold."
+msgstr "배정 비율이 예상과 달라 새 자동 판정을 보류합니다."
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversion rate intervals overlap. Keep testing."
+msgstr "전환율 구간이 겹칩니다. 실험을 계속하세요."
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversions exceed impressions. Check tracking."
+msgstr "전환 수가 노출 수보다 많습니다. 추적 설정을 확인하세요."
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversion rates are tied."
+msgstr "전환율이 같습니다."
+
+#: build/blocks/experiment/index.js:5
+msgid "Manual winner is in use"
+msgstr "수동 승자 사용 중"
+
+#: build/blocks/experiment/index.js:5
+msgid "A locked winner is already set"
+msgstr "승자가 이미 고정됨"
+
+#: build/blocks/experiment/index.js:5
+msgid "An automatic winner candidate is ready"
+msgstr "자동 승자 후보가 있음"
+
+#: build/blocks/experiment/index.js:5
+msgid "More active days needed"
+msgstr "노출된 날짜가 더 필요합니다"
+
+#: build/blocks/experiment/index.js:5
+msgid "CTR intervals overlap. Keep testing."
+msgstr "클릭률 구간이 겹칩니다. 실험을 계속하세요."
+
+#: build/blocks/experiment/index.js:5
+msgid "Clicks exceed impressions. Check tracking before deciding."
+msgstr "클릭 수가 노출 수보다 많습니다. 판정 전에 추적 설정을 확인하세요."
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: minimum data not met"
+msgstr "최소 기준 미달로 승자 미정"
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: tied CTR"
+msgstr "클릭률이 같아 승자 미정"
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: not enough data"
+msgstr "데이터 부족으로 승자 미정"
+
+#: build/blocks/experiment/index.js:6
+#. translators: %s: date and time
+msgid "Updated %s"
+msgstr "%s 업데이트"
+
+#: build/blocks/experiment/index.js:6
+msgid "No saved events yet"
+msgstr "저장된 이벤트 없음"
+
+#: build/blocks/experiment/index.js:7
+#. translators: 1: post count, 2: block instance count
+msgid "%1$d posts · %2$d block instances"
+msgstr "글 %1$d개 · 블록 %2$d개"
+
+#: build/blocks/experiment/index.js:9
+#. translators: 1: impression count, 2: click count, 3: ctr percentage
+msgid "%1$d impressions · %2$d clicks · %3$s CTR"
+msgstr "노출 %1$d회 · 클릭 %2$d회 · 클릭률 %3$s"
+
+#: build/blocks/experiment/index.js:10
+#: build/blocks/experiment/index.js:12
+msgid "Check the block settings."
+msgstr "블록 설정을 확인하세요."
+
+#: build/blocks/experiment/index.js:11
+#. translators: %d is the number of days in the reporting window.
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] "최근 %d일"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:55
+msgid "Refreshing…"
+msgstr "새로고침 중…"
+
+#: build/blocks/experiment/index.js:11
+msgid "Refresh results"
+msgstr "결과 새로고침"
+
+#: build/blocks/experiment/index.js:11
+msgid "Click-through rate"
+msgstr "클릭률"
+
+#: build/blocks/experiment/index.js:11
+msgid "Lift vs A"
+msgstr "A 대비 증감률"
+
+#: build/blocks/experiment/index.js:11
+msgid "Conversion goal"
+msgstr "전환 목표"
+
+#: build/blocks/experiment/index.js:11
+msgid "Traffic check (SRM)"
+msgstr "배정 비율 점검(SRM)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Collecting data"
+msgstr "데이터 수집 중"
+
+#: build/blocks/experiment/index.js:11
+msgid "No mismatch detected"
+msgstr "배정 불균형이 감지되지 않았습니다"
+
+#: build/blocks/experiment/index.js:11
+msgid "New random impressions only"
+msgstr "새로 무작위 배정된 노출만 집계"
+
+#: build/blocks/experiment/index.js:11
+msgid "Expected"
+msgstr "기대 노출 수"
+
+#: build/blocks/experiment/index.js:11
+msgid "Observed"
+msgstr "실제 노출 수"
+
+#: build/blocks/experiment/index.js:11
+msgid "Active days"
+msgstr "노출 일수"
+
+#: build/blocks/experiment/index.js:11
+msgid "Conversion rate intervals (95%)"
+msgstr "전환율 구간(95%)"
+
+#: build/blocks/experiment/index.js:11
+msgid "95% CTR intervals"
+msgstr "클릭률 95% 신뢰구간"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Approximate Wilson ranges adjusted for all variants in this report. Repeat "
+"visits and repeated checks can affect reliability."
+msgstr "이 보고서의 모든 실험안을 고려해 조정한 윌슨 근사 구간입니다. 재방문과 반복 검토는 신뢰도에 영향을 줄 수 있습니다."
+
+#: build/blocks/experiment/index.js:11
+msgid "Publish the page to collect results. Preview links are excluded."
+msgstr "페이지를 공개하면 집계가 시작됩니다. 미리보기 링크는 제외됩니다."
+
+#: build/blocks/experiment/index.js:11
+msgid "Mobile and tablet"
+msgstr "모바일 및 태블릿"
+
+#: build/blocks/experiment/index.js:11
+msgid "Desktop"
+msgstr "데스크톱"
+
+#: build/blocks/experiment/index.js:11
+msgid "Signed in"
+msgstr "로그인한 방문자"
+
+#: build/blocks/experiment/index.js:11
+msgid "Signed out"
+msgstr "로그인하지 않은 방문자"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+msgid "A/B experiments"
+msgstr "A/B 실험"
+
+#: build/blocks/experiment/index.js:11
+msgid "All"
+msgstr "전체"
+
+#: build/blocks/experiment/index.js:11
+msgid "Running"
+msgstr "진행 중"
+
+#: build/blocks/experiment/index.js:11
+msgid "Scheduled"
+msgstr "예약됨"
+
+#: build/blocks/experiment/index.js:11
+msgid "Paused"
+msgstr "일시정지"
+
+#: build/blocks/experiment/index.js:11
+msgid "Ended"
+msgstr "종료됨"
+
+#: build/blocks/experiment/index.js:11
+msgid "Unpublished"
+msgstr "미발행"
+
+#: build/blocks/experiment/index.js:11
+msgid "History"
+msgstr "이력"
+
+#: build/blocks/experiment/index.js:11
+msgid "Search experiments"
+msgstr "실험 검색"
+
+#: build/blocks/experiment/index.js:11
+msgid "Status"
+msgstr "상태"
+
+#: build/blocks/experiment/index.js:11
+msgid "Export CSV"
+msgstr "CSV 내보내기"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:12
+msgid "WordPress returned an invalid report. Refresh the page and try again."
+msgstr "워드프레스에서 올바른 보고서를 받지 못했습니다. 페이지를 새로고침한 뒤 다시 시도하세요."
+
+#: build/blocks/experiment/index.js:11
+msgid "No experiments found."
+msgstr "일치하는 실험이 없습니다."
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+msgid "Experiment"
+msgstr "실험"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:51
+msgid "Winner"
+msgstr "승자"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "Winner metric"
+msgstr "승자 선정 지표"
+
+#: build/blocks/experiment/index.js:11
+msgid "Audience"
+msgstr "실험 대상"
+
+#: build/blocks/experiment/index.js:11
+msgid "All time"
+msgstr "전체 기간"
+
+#: build/blocks/experiment/index.js:11
+msgid "Previous"
+msgstr "이전"
+
+#: build/blocks/experiment/index.js:11
+msgid "Next"
+msgstr "다음"
+
+#: build/blocks/experiment/index.js:11
+msgid "Block"
+msgstr "블록"
+
+#: build/blocks/experiment/index.js:11
+msgid "Button CTA"
+msgstr "버튼 CTA"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML CTA"
+msgstr "사용자 정의 HTML CTA"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+msgid "Primary CTA"
+msgstr "주요 CTA"
+
+#: build/blocks/experiment/index.js:11
+msgid "Link CTA"
+msgstr "링크 CTA"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML link"
+msgstr "사용자 정의 HTML 링크"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML button"
+msgstr "사용자 정의 HTML 버튼"
+
+#: build/blocks/experiment/index.js:11
+msgid "Create A/B Test"
+msgstr "A/B 테스트 만들기"
+
+#: build/blocks/experiment/index.js:11
+msgid "Apply winner"
+msgstr "승자 적용"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Only the selected blocks will remain. Save the post to archive this "
+"experiment."
+msgstr "선택한 안의 블록만 남습니다. 글을 저장하면 실험이 이력에 보관됩니다."
+
+#: build/blocks/experiment/index.js:11
+msgid "Sample size planner"
+msgstr "필요 표본 수 계산기"
+
+#: build/blocks/experiment/index.js:11
+msgid "Baseline (%)"
+msgstr "기준 비율(%)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Target (%)"
+msgstr "목표 비율(%)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Impressions per day"
+msgstr "하루 노출 수"
+
+#: build/blocks/experiment/index.js:11
+msgid "Estimated end (UTC)"
+msgstr "예상 종료일(UTC)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Allow more time in the schedule or evaluation window."
+msgstr "실험 일정이나 평가 기간을 늘려 주세요."
+
+#: build/blocks/experiment/index.js:11
+msgid "Use two different rates between 0 and 100 and give every variant traffic."
+msgstr "0보다 크고 100보다 작은 두 비율을 다르게 입력하고 모든 안에 방문자를 배정하세요."
+
+#: build/blocks/experiment/index.js:11
+msgid "Fresh run estimate. Power 80%, confidence 95%. A winner may take longer."
+msgstr "새 실험 기준 추정치입니다. 검정력 80%, 신뢰수준 95%를 적용합니다. 승자 결정에는 더 오래 걸릴 수 있습니다."
+
+#: build/blocks/experiment/index.js:11
+msgid "Device"
+msgstr "기기"
+
+#: build/blocks/experiment/index.js:11
+msgid "Login status"
+msgstr "로그인 상태"
+
+#: build/blocks/experiment/index.js:11
+msgid "Referring domain"
+msgstr "유입 도메인"
+
+#: build/blocks/experiment/index.js:11
+msgid "Test audience"
+msgstr "실험 대상 확인"
+
+#: build/blocks/experiment/index.js:11
+msgid "Excluded. A without tracking."
+msgstr "대상 제외. 집계 없이 A안을 표시합니다."
+
+#: build/blocks/experiment/index.js:11
+msgid "Matches the audience."
+msgstr "실험 대상에 해당합니다."
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"All filters must match. Other visitors see A without tracking. Changing "
+"filters starts a new experiment."
+msgstr "모든 조건을 충족해야 참여합니다. 그 외 방문자에게는 A를 보여 주고 집계에서 제외합니다. 조건을 바꾸면 새 실험이 시작됩니다."
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Changing the product starts a new experiment. A one-hour cookie links "
+"impressions to checkout."
+msgstr "상품을 바꾸면 새 실험이 시작됩니다. 노출과 주문을 연결하는 쿠키는 1시간 동안 유지됩니다."
+
+#: build/blocks/experiment/index.js:11
+msgid "Schedule and goals"
+msgstr "일정과 목표"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Outside the schedule, tracking stops. Paused tests show A. Ended tests show "
+"the saved winner or A."
+msgstr "예약 기간 밖에는 집계하지 않습니다. 일시정지하면 A안을, 종료하면 저장한 승자나 A안을 보여 줍니다."
+
+#: build/blocks/experiment/index.js:11
+msgid "Start (UTC)"
+msgstr "시작 (UTC)"
+
+#: build/blocks/experiment/index.js:11
+msgid "End (UTC)"
+msgstr "종료 (UTC)"
+
+#: build/blocks/experiment/index.js:11
+msgid "End must be after start. Tracking is paused."
+msgstr "종료 시각이 시작 시각보다 늦어야 합니다. 집계를 일시정지했습니다."
+
+#: build/blocks/experiment/index.js:11
+msgid "Use a–z, 0–9, - or _. Changing the goal starts a new experiment."
+msgstr "a–z, 0–9, - 또는 _를 사용하세요. 목표를 바꾸면 새 실험이 시작됩니다."
+
+#: build/blocks/experiment/index.js:11
+msgid "Add this CSS class to a block on the confirmation page on this site."
+msgstr "이 사이트의 완료 페이지에서 블록에 이 CSS 클래스를 추가하세요."
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:52
+msgid "Enable impression tracking to measure conversions."
+msgstr "전환을 측정하려면 노출 추적을 켜세요."
+
+#: build/blocks/experiment/index.js:11
+msgid "Traffic Allocation"
+msgstr "방문자 배분"
+
+#: build/blocks/experiment/index.js:12
+#. translators: %s is a variant letter.
+msgid "Weight %s (%%)"
+msgstr "%s안 비율 (%%)"
+
+#: build/blocks/experiment/index.js:12
+msgid "Change one percentage and the other shares adjust to keep the total at 100%."
+msgstr "한 비율을 바꾸면 합계가 100%가 되도록 나머지 비율을 조정합니다."
+
+#: build/blocks/experiment/index.js:12
+msgid "Equalize weights"
+msgstr "균등 배분"
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit a variant"
+msgstr "실험안 편집"
+
+#: build/blocks/experiment/index.js:12
+msgid "Traffic allocation weights must sum to 100."
+msgstr "방문자 배분율의 합계는 100이어야 합니다."
+
+#: build/blocks/experiment/index.js:12
+msgid "Manual winner must match one of the active variants."
+msgstr "현재 실험안 중 하나를 수동 승자로 선택하세요."
+
+#: build/blocks/experiment/index.js:12
+msgid "Preview query key is required."
+msgstr "미리보기 쿼리 키를 입력하세요."
+
+#: build/blocks/experiment/index.js:12
+msgid "Block instance ID must be at least 8 characters."
+msgstr "블록 인스턴스 ID는 8자 이상이어야 합니다."
+
+#: build/blocks/experiment/index.js:12
+msgid "Check the reporting period and minimum counts."
+msgstr "집계 기간과 최소 노출·클릭 수를 확인하세요."
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s: CTA label
+msgid "Primary CTA: %s"
+msgstr "주요 CTA · %s"
+
+#: build/blocks/experiment/index.js:13
+msgid "Selected"
+msgstr "선택됨"
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s: CTA label
+msgid "Fallback CTA: %s"
+msgstr "대체 CTA · %s"
+
+#: build/blocks/experiment/index.js:14
+#: build/blocks/experiment/index.js:33
+msgid "No CTA detected yet"
+msgstr "CTA가 감지되지 않음"
+
+#: build/blocks/experiment/index.js:14
+msgid "Structure differs"
+msgstr "구조 다름"
+
+#: build/blocks/experiment/index.js:14
+msgid "CTA differs"
+msgstr "CTA 다름"
+
+#: build/blocks/experiment/index.js:14
+msgid "Weight differs"
+msgstr "배분율 다름"
+
+#: build/blocks/experiment/index.js:15
+#. translators: %s: missing baseline block labels
+msgid "Added from baseline: %s"
+msgstr "기준안에서 추가됨 · %s"
+
+#: build/blocks/experiment/index.js:16
+#. translators: 1: target variant key, 2: extra block labels
+msgid "Only in Variant %1$s: %2$s"
+msgstr "%1$s안에만 있음 · %2$s"
+
+#: build/blocks/experiment/index.js:17
+#. translators: %s: desired order summary
+msgid "Order differs: %s"
+msgstr "순서 다름 · %s"
+
+#: build/blocks/experiment/index.js:18
+#. translators: 1: block label, 2: nested summary
+msgid "Nested structure differs in %1$s: %2$s"
+msgstr "%1$s의 하위 구조 다름 · %2$s"
+
+#: build/blocks/experiment/index.js:18
+msgid "No nested baseline blocks"
+msgstr "기준안에 하위 블록 없음"
+
+#: build/blocks/experiment/index.js:18
+msgid "Structure differs from the active baseline."
+msgstr "현재 기준안과 구조가 다릅니다."
+
+#: build/blocks/experiment/index.js:18
+msgid "No blocks yet"
+msgstr "블록 없음"
+
+#: build/blocks/experiment/index.js:18
+msgid "Shown in winner preview"
+msgstr "승자 미리보기에 표시됨"
+
+#: build/blocks/experiment/index.js:18
+#: build/blocks/experiment/index.js:52
+msgid "Manual winner"
+msgstr "수동 승자"
+
+#: build/blocks/experiment/index.js:18
+msgid "Automatic candidate"
+msgstr "자동 후보"
+
+#: build/blocks/experiment/index.js:18
+msgid "Locked winner"
+msgstr "고정 승자"
+
+#: build/blocks/experiment/index.js:19
+#. translators: 1: first variant label, 2: second variant label
+msgid "%1$s and %2$s"
+msgstr "%1$s 및 %2$s"
+
+#: build/blocks/experiment/index.js:20
+#. translators: 1: comma-separated variant labels, 2: final variant label
+msgid "%1$s, and %2$s"
+msgstr "%1$s 및 %2$s"
+
+#: build/blocks/experiment/index.js:22
+#. translators: 1: first variant key, 2: second variant key
+msgid "Variants %1$s and %2$s"
+msgstr "%1$s안 및 %2$s안"
+
+#: build/blocks/experiment/index.js:23
+#. translators: 1: comma-separated variant keys, 2: final variant key
+msgid "Variants %1$s, and %2$s"
+msgstr "%1$s안 및 %2$s안"
+
+#: build/blocks/experiment/index.js:24
+#. translators: 1: drifted variant key, 2: source variant key
+msgid "Variant %1$s differs from the active structure in Variant %2$s."
+msgstr "%1$s안의 구조가 현재 기준인 %2$s안과 다릅니다."
+
+#: build/blocks/experiment/index.js:25
+#. translators: 1: drifted variants summary, 2: source variant key
+msgid "%1$s differ from the active structure in Variant %2$s."
+msgstr "%1$s의 구조가 현재 기준인 %2$s안과 다릅니다."
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:52
+msgid "Remove primary CTA"
+msgstr "주요 CTA 해제"
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:52
+msgid "Mark as primary CTA"
+msgstr "주요 CTA로 지정"
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:31
+msgid "Selected block"
+msgstr "선택한 블록"
+
+#: build/blocks/experiment/index.js:26
+#. translators: 1: active variant key, 2: weight summary
+msgid "Editing Variant %1$s in traffic mode. Delivery: %2$s."
+msgstr "배분 모드에서 %1$s안 편집 중. 배분 비율은 %2$s입니다."
+
+#: build/blocks/experiment/index.js:27
+#. translators: %s: variant key
+msgid "Winner preview is showing Variant %s."
+msgstr "승자 미리보기에 %s안이 표시됩니다."
+
+#: build/blocks/experiment/index.js:28
+#. translators: %s: winner reason summary
+msgid "Winner preview is enabled, but %s."
+msgstr "승자 미리보기 사용 중. %s."
+
+#: build/blocks/experiment/index.js:28
+msgid "automatic winner candidate"
+msgstr "자동 승자 후보"
+
+#: build/blocks/experiment/index.js:28
+msgid "locked automatic winner"
+msgstr "자동 승자 고정"
+
+#: build/blocks/experiment/index.js:29
+#. translators: 1: variant key, 2: preview source
+msgid "Previewing Variant %1$s from %2$s."
+msgstr "%2$s에 따라 %1$s안 미리보기 중."
+
+#: build/blocks/experiment/index.js:30
+#. translators: %s: winner reason summary
+msgid "Winner preview is active. %s."
+msgstr "승자 미리보기 사용 중. %s."
+
+#: build/blocks/experiment/index.js:31
+#. translators: %s: variant key
+msgid "Previewing Variant %s in traffic mode."
+msgstr "배분 모드에서 %s안 미리보기 중."
+
+#: build/blocks/experiment/index.js:31
+msgid "Manual winner preview"
+msgstr "수동 승자 미리보기"
+
+#: build/blocks/experiment/index.js:31
+msgid "Locked automatic winner"
+msgstr "자동 승자 고정"
+
+#: build/blocks/experiment/index.js:31
+msgid "Automatic winner candidate"
+msgstr "자동 승자 후보"
+
+#: build/blocks/experiment/index.js:31
+msgid "Sticky assignment for this experiment"
+msgstr "이 실험에서 배정 유지"
+
+#: build/blocks/experiment/index.js:31
+msgid "Sticky assignment for this block"
+msgstr "이 블록에서 배정 유지"
+
+#: build/blocks/experiment/index.js:32
+#. translators: 1: drifted variant key, 2: source variant key
+msgid "Variant %1$s differs from Variant %2$s."
+msgstr "%1$s안이 %2$s안과 다릅니다."
+
+#: build/blocks/experiment/index.js:33
+#. translators: 1: drifted variants summary, 2: source variant key
+msgid "%1$s differ from Variant %2$s."
+msgstr "%1$s의 구성이 %2$s안과 다릅니다."
+
+#: build/blocks/experiment/index.js:33
+msgid "All variants match the active structure."
+msgstr "모든 안이 현재 구조와 일치합니다."
+
+#: build/blocks/experiment/index.js:33
+msgid "Newsletter signup"
+msgstr "뉴스레터 구독"
+
+#: build/blocks/experiment/index.js:33
+msgid "Test different button labels on the same newsletter invitation."
+msgstr "같은 뉴스레터에서 구독 버튼 문구만 바꿔 보세요."
+
+#: build/blocks/experiment/index.js:33
+msgid "Heading, body copy, and one primary CTA."
+msgstr "제목, 본문, 주요 CTA 하나로 구성됩니다."
+
+#: build/blocks/experiment/index.js:33
+msgid "Headline + body + button"
+msgstr "제목 + 본문 + 버튼"
+
+#: build/blocks/experiment/index.js:33
+msgid "Hero-style message with supporting copy and one CTA."
+msgstr "첫 화면에 핵심 메시지, 부가 설명, CTA 하나를 표시합니다."
+
+#: build/blocks/experiment/index.js:33
+msgid "Hero CTA"
+msgstr "메인 영역 CTA"
+
+#: build/blocks/experiment/index.js:33
+msgid "Offer framing with pricing bullets and one CTA."
+msgstr "가격 혜택 목록과 CTA 하나로 제안을 비교합니다."
+
+#: build/blocks/experiment/index.js:33
+msgid "Pricing / offer framing"
+msgstr "가격 및 혜택"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:42
+msgid "Book a demo"
+msgstr "데모 예약하기"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:42
+msgid "Download the guide"
+msgstr "가이드 다운로드"
+
+#: build/blocks/experiment/index.js:33
+msgid "Structure"
+msgstr "구조"
+
+#: build/blocks/experiment/index.js:33
+msgid "CTA"
+msgstr "CTA"
+
+#: build/blocks/experiment/index.js:33
+msgid "Weight"
+msgstr "배분율"
+
+#: build/blocks/experiment/index.js:33
+msgid "Relevance"
+msgstr "관련성"
+
+#: build/blocks/experiment/index.js:33
+msgid "No special state"
+msgstr "특이 사항 없음"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:52
+msgid "Turn on both clicks and impressions in Tracking to evaluate automatically."
+msgstr "자동 평가를 사용하려면 추적에서 클릭과 노출을 모두 켜세요."
+
+#: build/blocks/experiment/index.js:33
+msgid "No traffic allocated"
+msgstr "배정된 트래픽 없음"
+
+#: build/blocks/experiment/index.js:33
+msgid "Check empty or sample links."
+msgstr "비어 있거나 예시로 남은 링크를 확인하세요."
+
+#: build/blocks/experiment/index.js:34
+#. translators: 1: variant key, 2: CTA label
+msgid "Primary CTA selected in Variant %1$s: %2$s."
+msgstr "%1$s안의 주요 CTA · %2$s"
+
+#: build/blocks/experiment/index.js:34
+msgid "Selected CTA"
+msgstr "선택한 CTA"
+
+#: build/blocks/experiment/index.js:35
+#. translators: 1: variant key, 2: fallback CTA label
+msgid "No explicit CTA in Variant %1$s. Fallback tracking is active for %2$s."
+msgstr "%1$s안에 지정한 CTA가 없어 %2$s의 클릭을 집계합니다."
+
+#: build/blocks/experiment/index.js:36
+#. translators: %s: variant key
+msgid "No explicit CTA in Variant %s, and no fallback link or button is ready yet."
+msgstr "%s안에 지정한 CTA나 대체할 링크 또는 버튼이 없습니다."
+
+#: build/blocks/experiment/index.js:37
+#. translators: %s: variant key
+msgid "Click tracking is off for Variant %s."
+msgstr "%s안의 클릭 추적이 꺼져 있습니다."
+
+#: build/blocks/experiment/index.js:38
+#. translators: %s: variant key
+msgid "Variant %s CTA: Primary CTA selected"
+msgstr "%s안 · 주요 CTA 선택됨"
+
+#: build/blocks/experiment/index.js:39
+#. translators: %s: variant key
+msgid "Variant %s CTA: Fallback tracking is active"
+msgstr "%s안 · 대체 CTA 추적 중"
+
+#: build/blocks/experiment/index.js:40
+#. translators: %s: variant key
+msgid "Variant %s CTA: No CTA detected yet"
+msgstr "%s안 · CTA 미감지"
+
+#: build/blocks/experiment/index.js:40
+msgid "Click tracking is off"
+msgstr "클릭 추적 꺼짐"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Manual"
+msgstr "수동"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Automatic"
+msgstr "자동"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Off"
+msgstr "끄기"
+
+#: build/blocks/experiment/index.js:42
+msgid "None yet"
+msgstr "미정"
+
+#: build/blocks/experiment/index.js:42
+msgid "Not reevaluated yet"
+msgstr "아직 재평가하지 않음"
+
+#: build/blocks/experiment/index.js:42
+msgid "Get the Sunday letter"
+msgstr "일요일 편지 받기"
+
+#: build/blocks/experiment/index.js:42
+msgid "Free shipping on your first order"
+msgstr "첫 주문은 무료 배송"
+
+#: build/blocks/experiment/index.js:42
+msgid "Checkout in one fast step"
+msgstr "한 번에 빠르게 결제하세요"
+
+#: build/blocks/experiment/index.js:42
+msgid "Limited-time bonus for new customers"
+msgstr "신규 고객을 위한 기간 한정 혜택"
+
+#: build/blocks/experiment/index.js:42
+msgid "Explore free shipping"
+msgstr "무료 배송 알아보기"
+
+#: build/blocks/experiment/index.js:42
+msgid "See one-click checkout"
+msgstr "원클릭 결제 보기"
+
+#: build/blocks/experiment/index.js:42
+msgid "Unlock this week’s bonus"
+msgstr "이번 주 혜택 받기"
+
+#: build/blocks/experiment/index.js:42
+msgid "Find your next weekend walk"
+msgstr "다음 주말에 걸을 길을 찾아보세요"
+
+#: build/blocks/experiment/index.js:42
+msgid "A quiet trail is closer than you think"
+msgstr "조용한 산책길이 생각보다 가까이 있어요"
+
+#: build/blocks/experiment/index.js:42
+msgid "Where will you walk this Saturday?"
+msgstr "이번 토요일에는 어디를 걸을까요?"
+
+#: build/blocks/experiment/index.js:42
+msgid "A year of field guides for $60"
+msgstr "60달러로 1년 내내 만나는 산책 가이드"
+
+#: build/blocks/experiment/index.js:42
+msgid "Get every field guide for $5 a month"
+msgstr "한 달에 5달러로 모든 가이드 읽기"
+
+#: build/blocks/experiment/index.js:42
+msgid "Twelve new field guides, one annual pass"
+msgstr "연간 이용권 하나로 새 가이드 12편을 만나세요"
+
+#: build/blocks/experiment/index.js:42
+msgid "See how it works"
+msgstr "사용법을 확인하세요"
+
+#: build/blocks/experiment/index.js:42
+msgid "Bring a question to a free 15-minute demo."
+msgstr "15분 무료 데모에서 궁금한 점을 물어보세요."
+
+#: build/blocks/experiment/index.js:42
+msgid "Choose a time"
+msgstr "시간 선택하기"
+
+#: build/blocks/experiment/index.js:42
+msgid "Reserve my spot"
+msgstr "내 자리 예약하기"
+
+#: build/blocks/experiment/index.js:42
+msgid "Every route includes a printable map."
+msgstr "모든 코스에 인쇄용 지도가 포함됩니다."
+
+#: build/blocks/experiment/index.js:42
+msgid "Get the free guide"
+msgstr "무료 가이드 받기"
+
+#: build/blocks/experiment/index.js:42
+msgid "Plan my walk"
+msgstr "내 산책 계획하기"
+
+#: build/blocks/experiment/index.js:42
+msgid "Pick a trail by distance, elevation or travel time."
+msgstr "거리, 고도, 소요 시간으로 산책길을 고르세요."
+
+#: build/blocks/experiment/index.js:42
+msgid "Find a trail"
+msgstr "산책길 찾기"
+
+#: build/blocks/experiment/index.js:42
+msgid "Billed annually at $60. Cancel before renewal."
+msgstr "매년 60달러가 청구됩니다. 갱신 전에 해지할 수 있습니다."
+
+#: build/blocks/experiment/index.js:42
+msgid "One new guide each month"
+msgstr "매달 새 가이드 한 편"
+
+#: build/blocks/experiment/index.js:42
+msgid "Printable trail maps"
+msgstr "인쇄용 산책 지도"
+
+#: build/blocks/experiment/index.js:42
+msgid "Access to the archive"
+msgstr "지난 가이드 열람"
+
+#: build/blocks/experiment/index.js:42
+msgid "Choose the annual pass"
+msgstr "연간 이용권 선택"
+
+#: build/blocks/experiment/index.js:42
+msgid "Browse the latest arrivals and choose your first pair."
+msgstr "신상품을 둘러보고 첫 신발을 골라보세요."
+
+#: build/blocks/experiment/index.js:43
+#. translators: %s: variant label
+msgid "Add content for Variant %s"
+msgstr "%s안에 콘텐츠 추가"
+
+#: build/blocks/experiment/index.js:44
+#. translators: 1: fallback variant key, 2: comma-separated missing variant keys
+msgid ""
+"Saved content was missing Variant %2$s. The editor rebuilt the expected "
+"slots, and front-end output would fall back to Variant %1$s until you save "
+"this repaired block."
+msgstr "누락된 %2$s안을 복구했습니다. 저장하기 전에는 사이트에 %1$s안이 표시됩니다."
+
+#: build/blocks/experiment/index.js:45
+#. translators: %s: fallback variant key
+msgid ""
+"Saved content was out of sync with the expected variant structure. The "
+"editor rebuilt the slots, and front-end output would currently fall back to "
+"Variant %s until you save the repaired block."
+msgstr "저장된 실험안의 구조를 복구했습니다. 저장하기 전에는 사이트에 %s안이 표시됩니다."
+
+#: build/blocks/experiment/index.js:45
+msgid ""
+"Saved content did not contain a renderable variant block. The editor "
+"rebuilt the expected slots; save the post to restore front-end output."
+msgstr "표시 가능한 안이 없어 다시 만들었습니다. 글을 저장하면 사이트에 표시됩니다."
+
+#: build/blocks/experiment/index.js:45
+msgid "Unable to load stats."
+msgstr "통계를 불러오지 못했습니다."
+
+#: build/blocks/experiment/index.js:46
+#. translators: 1: query key, 2: experiment id
+msgid "Preview hints: ?%1$s=b or ?abtest=%2$s:b"
+msgstr "미리보기 예시 · ?%1$s=b 또는 ?abtest=%2$s:b"
+
+#: build/blocks/experiment/index.js:46
+msgid "No tracked events yet"
+msgstr "아직 기록된 이벤트 없음"
+
+#: build/blocks/experiment/index.js:46
+#: build/blocks/experiment/index.js:55
+msgid "Winner preview"
+msgstr "승자 미리보기"
+
+#: build/blocks/experiment/index.js:46
+#: build/blocks/experiment/index.js:55
+msgid "Traffic mode"
+msgstr "배분 모드"
+
+#: build/blocks/experiment/index.js:46
+msgid "Winner preview (no resolved winner yet)"
+msgstr "승자 미리보기(승자 미정)"
+
+#: build/blocks/experiment/index.js:47
+msgid "Remember across this experiment"
+msgstr "이 실험 전체에서 기억"
+
+#: build/blocks/experiment/index.js:47
+msgid "Remember for this block"
+msgstr "이 블록에서 기억"
+
+#: build/blocks/experiment/index.js:47
+msgid "Recalculate on each page load"
+msgstr "페이지를 열 때마다 다시 배정"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Shared page cache"
+msgstr "공유 페이지 캐시"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Keep all variants in HTML"
+msgstr "HTML에 모든 안 유지"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Only render chosen variant"
+msgstr "선택한 안만 표시"
+
+#: build/blocks/experiment/index.js:47
+msgid "Could not find the active variant to use as the structure source."
+msgstr "구조의 기준으로 삼을 현재 안을 찾지 못했습니다."
+
+#: build/blocks/experiment/index.js:48
+#. translators: %s: missing variant labels
+msgid "Could not sync structure because %s is missing from the editor tree."
+msgstr "편집기에 %s 항목이 없어 구조를 맞추지 못했습니다."
+
+#: build/blocks/experiment/index.js:49
+#. translators: %s: target variants
+msgid "Synced structure to %s."
+msgstr "%s 구조를 맞췄습니다."
+
+#: build/blocks/experiment/index.js:49
+msgid "No structural differences found."
+msgstr "구조 차이가 없습니다."
+
+#: build/blocks/experiment/index.js:49
+msgid "Remove Variant C?"
+msgstr "C안을 삭제할까요?"
+
+#: build/blocks/experiment/index.js:49
+msgid ""
+"This removes the blocks inside C. Existing analytics will stay in the "
+"database."
+msgstr "C안의 블록이 삭제됩니다. 기존 통계는 데이터베이스에 남습니다."
+
+#: build/blocks/experiment/index.js:49
+msgid "Keep C"
+msgstr "C안 유지"
+
+#: build/blocks/experiment/index.js:49
+#: build/blocks/experiment/index.js:51
+msgid "Remove C"
+msgstr "C안 삭제"
+
+#: build/blocks/experiment/index.js:50
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:63
+#. translators: %s: variant key
+msgid "Edit Variant %s"
+msgstr "%s안 편집"
+
+#: build/blocks/experiment/index.js:51
+msgid "Preview traffic mode"
+msgstr "배분 모드 미리보기"
+
+#: build/blocks/experiment/index.js:51
+msgid "Traffic"
+msgstr "배분"
+
+#: build/blocks/experiment/index.js:51
+msgid "Preview winner mode"
+msgstr "승자 모드 미리보기"
+
+#: build/blocks/experiment/index.js:51
+msgid "Toggle assignment label"
+msgstr "배정 표시 전환"
+
+#: build/blocks/experiment/index.js:51
+msgid "Assignment"
+msgstr "배정"
+
+#: build/blocks/experiment/index.js:51
+msgid "Toggle primary CTA"
+msgstr "주요 CTA 전환"
+
+#: build/blocks/experiment/index.js:51
+msgid "Open quick summary and actions"
+msgstr "요약 및 작업 열기"
+
+#: build/blocks/experiment/index.js:51
+msgid "More"
+msgstr "더 보기"
+
+#: build/blocks/experiment/index.js:51
+msgid "Actions"
+msgstr "작업"
+
+#: build/blocks/experiment/index.js:51
+msgid "Add C"
+msgstr "C안 추가"
+
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:55
+msgid "Refresh stats"
+msgstr "통계 새로고침"
+
+#: build/blocks/experiment/index.js:51
+msgid "Starter templates"
+msgstr "시작 템플릿"
+
+#: build/blocks/experiment/index.js:51
+msgid "Variant tools"
+msgstr "실험안 도구"
+
+#: build/blocks/experiment/index.js:52
+#. translators: %s: variant key
+msgid "Copy active variant to %s"
+msgstr "현재 안을 %s에 복사"
+
+#: build/blocks/experiment/index.js:52
+msgid "Swap A and B"
+msgstr "A안과 B안 바꾸기"
+
+#: build/blocks/experiment/index.js:52
+msgid "Quick summary"
+msgstr "요약"
+
+#: build/blocks/experiment/index.js:52
+msgid "Experiment label"
+msgstr "실험 이름"
+
+#: build/blocks/experiment/index.js:52
+#: build/blocks/experiment/index.js:56
+msgid "Experiment ID"
+msgstr "실험 ID"
+
+#: build/blocks/experiment/index.js:52
+msgid "Sticky behavior"
+msgstr "배정 유지 방식"
+
+#: build/blocks/experiment/index.js:52
+#: build/blocks/experiment/index.js:63
+msgid "Front-end output"
+msgstr "사이트 표시 방식"
+
+#: build/blocks/experiment/index.js:52
+msgid "Open diagnostics"
+msgstr "진단 열기"
+
+#: build/blocks/experiment/index.js:52
+msgid "General"
+msgstr "일반"
+
+#: build/blocks/experiment/index.js:52
+msgid "Readable name shown in the editor and Diagnostics."
+msgstr "편집기와 진단 화면에 표시할 이름입니다."
+
+#: build/blocks/experiment/index.js:52
+msgid "Variant count"
+msgstr "실험안 수"
+
+#: build/blocks/experiment/index.js:52
+msgid "A/B"
+msgstr "A/B"
+
+#: build/blocks/experiment/index.js:52
+msgid "A/B/C"
+msgstr "A/B/C"
+
+#: build/blocks/experiment/index.js:52
+msgid "Experiment checks"
+msgstr "실험 점검"
+
+#: build/blocks/experiment/index.js:52
+msgid "No setup issues found."
+msgstr "설정에서 문제를 발견하지 못했습니다."
+
+#: build/blocks/experiment/index.js:52
+msgid "Exclude this page from shared caches before testing."
+msgstr "실험 전에 이 페이지를 공유 캐시에서 제외하세요."
+
+#: build/blocks/experiment/index.js:52
+msgid "Winning Rules"
+msgstr "승자 선정 규칙"
+
+#: build/blocks/experiment/index.js:52
+msgid "Winner mode"
+msgstr "승자 선정 방식"
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"Each variant must meet all minimums. Overlapping intervals keep the test "
+"running. Unlock to keep splitting traffic."
+msgstr "모든 안이 최소 기준을 충족해야 합니다. 구간이 겹치면 실험이 계속됩니다. 트래픽 배분을 유지하려면 승자 잠금을 끄세요."
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum impressions per variant"
+msgstr "안별 최소 노출 수"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum conversions per variant"
+msgstr "안별 최소 전환 수"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum clicks per variant"
+msgstr "안별 최소 클릭 수"
+
+#: build/blocks/experiment/index.js:52
+msgid "Evaluation window (days)"
+msgstr "평가 기간(일)"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum active days per variant (UTC)"
+msgstr "실험안별 최소 노출 일수(UTC)"
+
+#: build/blocks/experiment/index.js:52
+msgid "Lock winner after selection"
+msgstr "선정 후 승자 고정"
+
+#: build/blocks/experiment/index.js:52
+msgid "Unable to reevaluate the automatic winner."
+msgstr "자동 승자를 재평가하지 못했습니다."
+
+#: build/blocks/experiment/index.js:52
+msgid "Reevaluating…"
+msgstr "재평가 중…"
+
+#: build/blocks/experiment/index.js:52
+msgid "Reevaluate now"
+msgstr "지금 재평가"
+
+#: build/blocks/experiment/index.js:52
+msgid "Use candidate as manual winner"
+msgstr "후보를 수동 승자로 지정"
+
+#: build/blocks/experiment/index.js:52
+msgid "Return to automatic winner"
+msgstr "자동 선택으로 돌아가기"
+
+#: build/blocks/experiment/index.js:52
+msgid "Tracking"
+msgstr "추적"
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"An impression needs half the visible area for one second. An earlier CTA "
+"click also counts as an impression."
+msgstr "화면에 들어오는 영역의 절반이 1초 동안 보이면 노출로 기록합니다. 그 전에 CTA를 클릭해도 노출로 기록합니다."
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"Clicks record the first primary CTA click per page. Mark a CTA from the "
+"editor when a button or link block is selected. Custom HTML can still use "
+"data-abtest-cta manually. Without an explicit marker, links and buttons "
+"fall back automatically."
+msgstr ""
+"페이지에서 주요 CTA를 처음 클릭할 때만 기록합니다. 버튼이나 링크 블록을 선택해 CTA를 지정하세요. 사용자 정의 HTML에는 "
+"data-abtest-cta를 넣을 수 있습니다. 지정하지 않으면 링크와 버튼을 추적합니다."
+
+#: build/blocks/experiment/index.js:53
+#. translators: 1: block label, 2: variant key
+msgid "Current selection: %1$s in Variant %2$s."
+msgstr "현재 선택 · %2$s안의 %1$s"
+
+#: build/blocks/experiment/index.js:53
+msgid ""
+"Select a button or link block inside a variant to mark it as the primary "
+"CTA."
+msgstr "실험안에서 버튼이나 링크 블록을 선택해 주요 CTA로 지정하세요."
+
+#: build/blocks/experiment/index.js:53
+msgid "Track impressions"
+msgstr "노출 추적"
+
+#: build/blocks/experiment/index.js:53
+msgid "Track clicks"
+msgstr "클릭 추적"
+
+#: build/blocks/experiment/index.js:53
+msgid "Share aggregate stats with visitors"
+msgstr "방문자에게 집계 통계 공개"
+
+#: build/blocks/experiment/index.js:53
+msgid ""
+"Include block and experiment totals in public event responses and enabled "
+"analytics layers."
+msgstr "공개 이벤트 응답과 활성화된 분석 도구에 블록 및 실험 합계를 포함합니다."
+
+#: build/blocks/experiment/index.js:53
+msgid "Dispatch browser events"
+msgstr "브라우저 이벤트 전송"
+
+#: build/blocks/experiment/index.js:53
+msgid "Push to window.kexpLayer"
+msgstr "window.kexpLayer에 전송"
+
+#: build/blocks/experiment/index.js:53
+msgid "Push to window.dataLayer"
+msgstr "window.dataLayer에 전송"
+
+#: build/blocks/experiment/index.js:53
+msgid "Emit Clarity hook"
+msgstr "Clarity 훅 실행"
+
+#: build/blocks/experiment/index.js:53
+msgid "Diagnostics"
+msgstr "진단"
+
+#: build/blocks/experiment/index.js:53
+msgid "This block"
+msgstr "이 블록"
+
+#: build/blocks/experiment/index.js:53
+msgid "This experiment"
+msgstr "이 실험"
+
+#: build/blocks/experiment/index.js:53
+msgid "Automatic winner"
+msgstr "자동 승자"
+
+#: build/blocks/experiment/index.js:53
+msgid "Mode"
+msgstr "방식"
+
+#: build/blocks/experiment/index.js:53
+msgid "Reason"
+msgstr "사유"
+
+#: build/blocks/experiment/index.js:53
+msgid "Current winner"
+msgstr "현재 승자"
+
+#: build/blocks/experiment/index.js:53
+msgid "Last reevaluated"
+msgstr "마지막 재평가"
+
+#: build/blocks/experiment/index.js:54
+msgid "Eligible"
+msgstr "기준 충족"
+
+#: build/blocks/experiment/index.js:54
+msgid "Waiting"
+msgstr "대기 중"
+
+#: build/blocks/experiment/index.js:55
+#. translators: 1: impressions current, 2: impressions required, 3: clicks current, 4: clicks required, 5: ctr percentage
+msgid "Impressions %1$d / %2$d, clicks %3$d / %4$d, CTR %5$s"
+msgstr "노출 %1$d / %2$d, 클릭 %3$d / %4$d, 클릭률 %5$s"
+
+#: build/blocks/experiment/index.js:55
+msgid "Current state"
+msgstr "현재 상태"
+
+#: build/blocks/experiment/index.js:55
+msgid "Preview mode"
+msgstr "미리보기 모드"
+
+#: build/blocks/experiment/index.js:55
+msgid "Assignment source"
+msgstr "배정 근거"
+
+#: build/blocks/experiment/index.js:55
+msgid "Winner state"
+msgstr "승자 상태"
+
+#: build/blocks/experiment/index.js:55
+msgid "Last stats update"
+msgstr "마지막 통계 업데이트"
+
+#: build/blocks/experiment/index.js:55
+msgid "Winner preview is active, but no resolved winner is available yet."
+msgstr "승자 미리보기가 켜져 있지만 아직 승자가 없습니다."
+
+#: build/blocks/experiment/index.js:55
+msgid ""
+"No tracked events yet. Once front-end impressions or clicks are counted, "
+"stats will appear here."
+msgstr "기록된 이벤트가 없습니다. 사이트에서 노출이나 클릭이 집계되면 여기에 표시됩니다."
+
+#: build/blocks/experiment/index.js:55
+msgid "Notes"
+msgstr "참고"
+
+#: build/blocks/experiment/index.js:55
+msgid "Preview"
+msgstr "미리보기"
+
+#: build/blocks/experiment/index.js:55
+msgid ""
+"Traffic mode edits one variant at a time. Winner preview lets you inspect "
+"the resolved winner without changing saved settings."
+msgstr "배분 모드에서는 한 번에 한 안을 편집합니다. 승자 미리보기에서는 설정을 바꾸지 않고 승자를 확인합니다."
+
+#: build/blocks/experiment/index.js:55
+msgid "Open the published version in a new tab without recording this experiment."
+msgstr "이 실험의 집계에서 제외하고 공개 페이지를 새 탭에서 엽니다."
+
+#: build/blocks/experiment/index.js:56
+#. translators: %s is the variant letter.
+msgid "Preview %s"
+msgstr "%s안 미리보기"
+
+#: build/blocks/experiment/index.js:56
+msgid "Winner preview has no resolved variant to show yet."
+msgstr "미리 볼 승자가 없습니다."
+
+#: build/blocks/experiment/index.js:56
+msgid "Experiment Identity"
+msgstr "실험 식별 정보"
+
+#: build/blocks/experiment/index.js:56
+msgid "Done editing ID"
+msgstr "ID 편집 완료"
+
+#: build/blocks/experiment/index.js:56
+msgid "Edit Experiment ID"
+msgstr "실험 ID 편집"
+
+#: build/blocks/experiment/index.js:56
+msgid "Copied"
+msgstr "복사됨"
+
+#: build/blocks/experiment/index.js:56
+msgid "Copy ID"
+msgstr "ID 복사"
+
+#: build/blocks/experiment/index.js:56
+msgid "Could not copy the Experiment ID. Try selecting the value manually."
+msgstr "실험 ID를 복사하지 못했습니다. 직접 선택해 복사하세요."
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Use lowercase letters, numbers, underscores or hyphens. A new ID starts "
+"fresh block counters."
+msgstr "영문 소문자, 숫자, 밑줄, 하이픈을 사용하세요. ID를 바꾸면 블록 집계가 새로 시작됩니다."
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Changing the Experiment ID after stats exist will split future tracking "
+"into a new experiment history. Only change it when you intentionally want a "
+"different grouping key."
+msgstr "통계가 쌓인 뒤 실험 ID를 바꾸면 이후 기록이 별도 실험에 쌓입니다. 집계를 분리할 때만 바꾸세요."
+
+#: build/blocks/experiment/index.js:56
+msgid "Preview query key"
+msgstr "미리보기 쿼리 키"
+
+#: build/blocks/experiment/index.js:56
+msgid "Supports both ?your_key=b and ?abtest=experimentId:b."
+msgstr "?your_key=b 및 ?abtest=experimentId:b 형식을 지원합니다."
+
+#: build/blocks/experiment/index.js:56
+msgid "Sticky assignment"
+msgstr "배정 유지"
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Keeps the assigned variant stable for the current browser using a "
+"first-party cookie."
+msgstr "자사 쿠키를 사용해 현재 브라우저에 계속 같은 안을 표시합니다."
+
+#: build/blocks/experiment/index.js:56
+msgid "Weighted random is recalculated on every page load."
+msgstr "페이지를 열 때마다 설정한 비율에 따라 무작위로 배정합니다."
+
+#: build/blocks/experiment/index.js:56
+msgid "Sticky scope"
+msgstr "배정 유지 범위"
+
+#: build/blocks/experiment/index.js:56
+msgid "Page block"
+msgstr "페이지의 블록"
+
+#: build/blocks/experiment/index.js:56
+msgid "Shared experiment"
+msgstr "공유 실험"
+
+#: build/blocks/experiment/index.js:56
+msgid "Shares one sticky assignment across every page using the same Experiment ID."
+msgstr "실험 ID가 같은 모든 페이지에 동일한 안을 표시합니다."
+
+#: build/blocks/experiment/index.js:56
+msgid "Keeps sticky assignment scoped to this page and block instance only."
+msgstr "이 페이지의 이 블록에서만 배정을 유지합니다."
+
+#: build/blocks/experiment/index.js:56
+msgid "Experiment lifecycle"
+msgstr "실험 관리"
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Start a fresh experiment without deleting prior stats. The current content "
+"stays in place while new IDs begin a new history."
+msgstr "기존 통계와 콘텐츠를 유지하면서 새 ID로 실험 기록을 시작합니다."
+
+#: build/blocks/experiment/index.js:56
+msgid "Start new experiment"
+msgstr "새 실험 시작"
+
+#: build/blocks/experiment/index.js:56
+msgid "Use current winner as new baseline"
+msgstr "현재 승자를 새 기준안으로 사용"
+
+#: build/blocks/experiment/index.js:57
+#. translators: %s: variant key
+msgid "Current resolved winner: Variant %s."
+msgstr "현재 승자는 %s안입니다."
+
+#: build/blocks/experiment/index.js:57
+msgid ""
+"Use current winner as new baseline becomes available after a manual or "
+"automatic winner resolves."
+msgstr "승자가 수동 또는 자동으로 결정되면 새 기준안으로 사용할 수 있습니다."
+
+#: build/blocks/experiment/index.js:57
+msgid "Variant structure"
+msgstr "실험안 구조"
+
+#: build/blocks/experiment/index.js:58
+#. translators: %s: variant key
+msgid ""
+"Variant %s is the current structure source. Matching blocks keep their "
+"target content when the block type and order line up."
+msgstr "%s안이 구조의 기준입니다. 블록 유형과 순서가 일치하면 대상 블록의 내용을 유지합니다."
+
+#: build/blocks/experiment/index.js:59
+msgid "matches"
+msgstr "일치"
+
+#: build/blocks/experiment/index.js:59
+msgid "differs"
+msgstr "다름"
+
+#: build/blocks/experiment/index.js:59
+msgid ""
+"Missing blocks are filled from the active variant structure, and extra "
+"blocks are removed from the target variants."
+msgstr "누락된 블록은 현재 안에서 복사합니다. 대상 안의 추가 블록은 삭제됩니다."
+
+#: build/blocks/experiment/index.js:59
+msgid "Sync structure from active variant"
+msgstr "현재 안에 구조 맞추기"
+
+#: build/blocks/experiment/index.js:59
+msgid "Compare variants"
+msgstr "실험안 비교"
+
+#: build/blocks/experiment/index.js:60
+#. translators: %s: active variant key
+msgid "Comparing every variant against the active structure in Variant %s."
+msgstr "모든 안을 현재 기준인 %s안의 구조와 비교합니다."
+
+#: build/blocks/experiment/index.js:60
+msgid "All compared variants match the active baseline."
+msgstr "모든 안이 현재 기준안과 일치합니다."
+
+#: build/blocks/experiment/index.js:60
+msgid "Open Variant structure"
+msgstr "실험안 구조 열기"
+
+#: build/blocks/experiment/index.js:61
+msgid "Active baseline"
+msgstr "현재 기준안"
+
+#: build/blocks/experiment/index.js:61
+msgid "Matches active baseline"
+msgstr "현재 기준안과 일치"
+
+#: build/blocks/experiment/index.js:62
+#. translators: %s: baseline field summary
+msgid "Baseline: %s"
+msgstr "기준안 · %s"
+
+#: build/blocks/experiment/index.js:63
+msgid "Sync structure now"
+msgstr "지금 구조 맞추기"
+
+#: build/blocks/experiment/index.js:63
+msgid "Front-end Output"
+msgstr "사이트 표시 방식"
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"All versions are public. JavaScript requests a fresh assignment. Without "
+"it, visitors see A."
+msgstr "모든 안이 HTML에 공개됩니다. 자바스크립트로 방문자마다 새로 배정하며, 작동하지 않으면 A안을 보여 줍니다."
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"Compatibility mode. Keep every variant in the HTML with inactive versions "
+"hidden."
+msgstr "호환 모드입니다. 모든 안을 HTML에 두고 나머지 안을 숨깁니다."
+
+#: build/blocks/experiment/index.js:63
+msgid "Recommended. Only the chosen variant is rendered into the front-end HTML."
+msgstr "권장합니다. 선택한 안만 사이트 HTML에 포함합니다."
+
+#: build/blocks/experiment/index.js:63
+msgid "Labels & Hints"
+msgstr "표시 및 도움말"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show assignment label"
+msgstr "배정 정보 표시"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show the same assignment label in the editor preview and on the front end."
+msgstr "편집기 미리보기와 사이트에 같은 배정 정보를 표시합니다."
+
+#: build/blocks/experiment/index.js:63
+msgid "Show assignment note in diagnostics"
+msgstr "진단에 배정 정보 표시"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show winner note in diagnostics"
+msgstr "진단에 승자 정보 표시"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show query preview hints"
+msgstr "미리보기 쿼리 예시 표시"
+
+#: build/blocks/experiment/index.js:63
+msgid "Hide results"
+msgstr "결과 숨기기"
+
+#: build/blocks/experiment/index.js:63
+msgid "View results"
+msgstr "결과 보기"
+
+#: build/blocks/experiment/index.js:63
+msgid "Sync now"
+msgstr "지금 동기화"
+
+#: build/blocks/experiment/index.js:63
+msgid "Winner preview has no resolved variant yet."
+msgstr "미리 볼 승자가 없습니다."
+
+#: build/blocks/experiment/index.js:63
+msgid "Quick-start templates"
+msgstr "빠른 시작 템플릿"
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"Choose a layout for all variants or add blocks below. Change one thing at a "
+"time, then replace the sample button links."
+msgstr "모든 안에 적용할 레이아웃을 선택하거나 아래에 블록을 추가하세요. 한 번에 한 요소만 바꾸고 예시 버튼 링크를 교체하세요."
+
+#: build/blocks/experiment/block.json
+msgctxt "block title"
+msgid "A/B Test"
+msgstr "A/B 테스트"
+
+#: build/blocks/variant/block.json
+msgctxt "block title"
+msgid "Variant"
+msgstr "실험안"
+
+#: build/blocks/experiment/block.json
+msgctxt "block description"
+msgid ""
+"Compare two or three versions of a headline, button or section and measure "
+"clicks."
+msgstr "제목, 버튼, 섹션을 두세 가지로 나누어 클릭 수를 비교합니다."
+
+#: build/blocks/variant/block.json
+msgctxt "block description"
+msgid "Internal variant block for the A/B Test block."
+msgstr "A/B 테스트 안에서 각 실험안을 담는 블록입니다."
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "ab test"
+msgstr "A/B 테스트"
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "experiment"
+msgstr "실험"
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "split test"
+msgstr "분할 테스트"

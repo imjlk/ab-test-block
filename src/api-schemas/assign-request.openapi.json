@@ -1,0 +1,63 @@
+{
+	"components": {
+		"schemas": {
+			"AbTestAssignRequest": {
+				"additionalProperties": false,
+				"properties": {
+					"postId": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 1,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					},
+					"blockInstanceId": {
+						"type": "string",
+						"minLength": 8,
+						"maxLength": 64
+					},
+					"experimentId": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 191
+					},
+					"revision": {
+						"type": "string",
+						"minLength": 16,
+						"maxLength": 16
+					},
+					"preview": {
+						"enum": [
+							"a",
+							"b",
+							"c"
+						],
+						"type": "string"
+					},
+					"utmSource": {
+						"type": "string",
+						"maxLength": 80
+					},
+					"referrerHost": {
+						"type": "string",
+						"maxLength": 253
+					}
+				},
+				"required": [
+					"postId",
+					"blockInstanceId",
+					"experimentId",
+					"revision"
+				],
+				"title": "AbTestAssignRequest",
+				"type": "object"
+			}
+		}
+	},
+	"info": {
+		"title": "AbTestAssignRequest",
+		"version": "1.0.0"
+	},
+	"openapi": "3.1.0",
+	"paths": {}
+}

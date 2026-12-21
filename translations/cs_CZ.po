@@ -1,0 +1,1938 @@
+# Copyright (C) 2026 imjlk
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WPTypia A/B Test Block 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wptypia-ab-test-block\n"
+"Last-Translator: WPTypia A/B Test Block (AI-assisted draft)\n"
+"Language-Team: cs_CZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-21T14:38:01+00:00\n"
+"PO-Revision-Date: 2026-12-21 14:40+0000\n"
+"X-Generator: WPTypia A/B Test Block\n"
+"X-Domain: wptypia-ab-test-block\n"
+"Language: cs_CZ\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n >= 2 && n <= 4) ? 1 : "
+"2);\n"
+
+#: wptypia-ab-test-block.php
+#. Plugin Name of the plugin
+msgid "WPTypia A/B Test Block"
+msgstr "WPTypia A/B Test Block"
+
+#: wptypia-ab-test-block.php
+#. Description of the plugin
+msgid ""
+"Compare two or three versions of a headline, button or section. See clicks "
+"and choose a winner in the block editor."
+msgstr ""
+"Porovnejte dvě nebo tři verze nadpisu, tlačítka nebo sekce. V editoru bloků "
+"zobrazíte počty kliknutí a vyberete vítěze."
+
+#: wptypia-ab-test-block.php
+#. Author of the plugin
+msgid "imjlk"
+msgstr "imjlk"
+
+#: wptypia-ab-test-block.php:83
+msgid "Newsletter button copy"
+msgstr "Text tlačítka newsletteru"
+
+#: wptypia-ab-test-block.php:85
+#: build/blocks/experiment/index.js:42
+msgid "What’s for dinner this week?"
+msgstr "Co bude tento týden k večeři?"
+
+#: wptypia-ab-test-block.php:86
+#: build/blocks/experiment/index.js:42
+msgid ""
+"Every Sunday, get one seasonal recipe and a short shopping list in your "
+"inbox."
+msgstr "Každou neděli vám e-mailem pošleme sezónní recept a krátký nákupní seznam."
+
+#: wptypia-ab-test-block.php:88
+#: build/blocks/experiment/index.js:42
+msgid "Subscribe free"
+msgstr "Odebírat zdarma"
+
+#: wptypia-ab-test-block.php:89
+#: build/blocks/experiment/index.js:42
+msgid "Send me the recipes"
+msgstr "Posílejte mi recepty"
+
+#: includes/assignment.php:58
+#: includes/rest.php:131
+msgid "This experiment is no longer available."
+msgstr "Tento test již není k dispozici."
+
+#: includes/delivery.php:243
+#: build/blocks/experiment/index.js:1
+msgid "traffic split"
+msgstr "rozdělení návštěv"
+
+#: includes/delivery.php:247
+#: build/blocks/experiment/index.js:1
+msgid "preview override"
+msgstr "vynucený náhled"
+
+#: includes/delivery.php:250
+#: build/blocks/experiment/index.js:1
+msgid "locked winner"
+msgstr "uzamčený vítěz"
+
+#: includes/delivery.php:253
+#: build/blocks/experiment/index.js:1
+#: build/blocks/experiment/index.js:28
+msgid "manual winner"
+msgstr "ruční volba"
+
+#: includes/delivery.php:256
+#: build/blocks/experiment/index.js:1
+msgid "automatic winner"
+msgstr "automatická volba"
+
+#: includes/delivery.php:259
+#: build/blocks/experiment/index.js:1
+msgid "sticky assignment"
+msgstr "pevné přiřazení"
+
+#: includes/delivery.php:265
+#: build/blocks/experiment/index.js:47
+#. translators: 1: experiment ID, 2: variant letter, 3: how this version was selected.
+msgid "%1$s: Variant %2$s (%3$s)"
+msgstr "%1$s · Varianta %2$s (%3$s)"
+
+#: includes/delivery.php:289
+msgid "No renderable variants were found for this experiment block."
+msgstr "Žádnou variantu testu nelze zobrazit."
+
+#: includes/delivery.php:297
+#. translators: 1: requested variant letter, 2: available variant letter.
+msgid "Requested Variant %1$s could not be rendered. Showing Variant %2$s instead."
+msgstr "Variantu %1$s nelze zobrazit. Zobrazuje se varianta %2$s."
+
+#: includes/rest.php:66
+msgid "Missing REST schema."
+msgstr "Chybí schéma REST."
+
+#: includes/rest.php:205
+msgid "Save the experiment before evaluating it."
+msgstr "Před vyhodnocením test uložte."
+
+#: includes/rest.php:212
+#: build/blocks/experiment/index.js:52
+msgid "Save your updated rules before evaluating them."
+msgstr "Nejprve uložte změněná pravidla."
+
+#: includes/stats.php:103
+msgid "Failed to record the event."
+msgstr "Událost nelze zaznamenat."
+
+#: build/blocks/experiment/index.js:1
+msgid "Restore experiment"
+msgstr "Obnovit experiment"
+
+#: build/blocks/experiment/index.js:1
+msgid "Cannot restore here. Check block permissions and content."
+msgstr "Zde nelze obnovit experiment. Zkontrolujte oprávnění bloku a obsah."
+
+#: build/blocks/experiment/index.js:1
+msgid "Replace the unchanged winner with the paused experiment? Save to confirm."
+msgstr ""
+"Nahradit nezměněnou vítěznou variantu pozastaveným experimentem? Potvrďte "
+"uložením."
+
+#: build/blocks/experiment/index.js:1
+msgid ""
+"The winner changed or is not unique. Append a paused copy without replacing "
+"content?"
+msgstr ""
+"Vítězná varianta se změnila nebo má více shod. Přidat na konec pozastavenou "
+"kopii a zachovat obsah?"
+
+#: build/blocks/experiment/index.js:1
+#: build/blocks/experiment/index.js:11
+msgid "Cancel"
+msgstr "Zrušit"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:8
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:21
+#: build/blocks/experiment/index.js:41
+#: build/blocks/experiment/index.js:42
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:59
+#: build/blocks/experiment/index.js:61
+#. translators: %s: variant key
+msgid "Variant %s"
+msgstr "Varianta %s"
+
+#: build/blocks/experiment/index.js:2
+msgid "Paid orders"
+msgstr "Zaplacené objednávky"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "WooCommerce product ID"
+msgstr "ID produktu WooCommerce"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "Variant"
+msgstr "Varianta"
+
+#: build/blocks/experiment/index.js:2
+msgid "Purchase rate"
+msgstr "Míra nákupů"
+
+#: build/blocks/experiment/index.js:2
+msgid "Net product sales"
+msgstr "Čisté tržby za produkt"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "CTR"
+msgstr "CTR"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:54
+msgid "Impressions"
+msgstr "Zobrazení"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "Clicks"
+msgstr "Kliknutí"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:54
+msgid "Conversions"
+msgstr "Konverze"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "Conversion rate"
+msgstr "Konverzní poměr"
+
+#: build/blocks/experiment/index.js:2
+msgid "Daily results (UTC)"
+msgstr "Denní výsledky (UTC)"
+
+#: build/blocks/experiment/index.js:2
+msgid "Daily data"
+msgstr "Denní data"
+
+#: build/blocks/experiment/index.js:3
+#. translators: %s: variant key
+msgid "Manual winner is in use: Variant %s"
+msgstr "Ručně vybrána varianta %s"
+
+#: build/blocks/experiment/index.js:4
+#. translators: %s: variant key
+msgid "Winner locked to Variant %s"
+msgstr "Varianta %s je uzamčena jako vítěz"
+
+#: build/blocks/experiment/index.js:5
+#: build/blocks/experiment/index.js:10
+#. translators: %s: variant key
+msgid "Automatic winner candidate: Variant %s"
+msgstr "Automatický návrh · Varianta %s"
+
+#: build/blocks/experiment/index.js:5
+msgid "Automatic winner is off"
+msgstr "Automatická volba vypnuta"
+
+#: build/blocks/experiment/index.js:5
+#: build/blocks/experiment/index.js:11
+msgid "Traffic split mismatch. New automatic decisions are on hold."
+msgstr ""
+"Rozdělení návštěvnosti neodpovídá plánu. Nová automatická rozhodnutí jsou "
+"pozastavena."
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversion rate intervals overlap. Keep testing."
+msgstr "Intervaly míry konverze se překrývají. Pokračujte v testování."
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversions exceed impressions. Check tracking."
+msgstr "Počet konverzí převyšuje počet zobrazení. Zkontrolujte měření."
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversion rates are tied."
+msgstr "Míry konverze jsou shodné."
+
+#: build/blocks/experiment/index.js:5
+msgid "Manual winner is in use"
+msgstr "Používá se ruční volba"
+
+#: build/blocks/experiment/index.js:5
+msgid "A locked winner is already set"
+msgstr "Vítěz je již uzamčen"
+
+#: build/blocks/experiment/index.js:5
+msgid "An automatic winner candidate is ready"
+msgstr "Je k dispozici automatický návrh"
+
+#: build/blocks/experiment/index.js:5
+msgid "More active days needed"
+msgstr "Je potřeba více aktivních dní"
+
+#: build/blocks/experiment/index.js:5
+msgid "CTR intervals overlap. Keep testing."
+msgstr "Intervaly CTR se překrývají. Pokračujte v testu."
+
+#: build/blocks/experiment/index.js:5
+msgid "Clicks exceed impressions. Check tracking before deciding."
+msgstr ""
+"Počet kliknutí převyšuje počet zobrazení. Před rozhodnutím zkontrolujte "
+"měření."
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: minimum data not met"
+msgstr "Minima zatím nebyla dosažena"
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: tied CTR"
+msgstr "Stejná míra prokliku"
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: not enough data"
+msgstr "Zatím chybí data pro rozhodnutí"
+
+#: build/blocks/experiment/index.js:6
+#. translators: %s: date and time
+msgid "Updated %s"
+msgstr "Aktualizováno %s"
+
+#: build/blocks/experiment/index.js:6
+msgid "No saved events yet"
+msgstr "Žádné uložené události"
+
+#: build/blocks/experiment/index.js:7
+#. translators: 1: post count, 2: block instance count
+msgid "%1$d posts · %2$d block instances"
+msgstr "Příspěvky %1$d · Instance bloků %2$d"
+
+#: build/blocks/experiment/index.js:9
+#. translators: 1: impression count, 2: click count, 3: ctr percentage
+msgid "%1$d impressions · %2$d clicks · %3$s CTR"
+msgstr "Zobrazení %1$d · Kliknutí %2$d · CTR %3$s"
+
+#: build/blocks/experiment/index.js:10
+#: build/blocks/experiment/index.js:12
+msgid "Check the block settings."
+msgstr "Zkontrolujte nastavení bloku."
+
+#: build/blocks/experiment/index.js:11
+#. translators: %d is the number of days in the reporting window.
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] "Poslední %d den"
+msgstr[1] "Poslední %d dny"
+msgstr[2] "Poslední %d dní"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:55
+msgid "Refreshing…"
+msgstr "Aktualizace…"
+
+#: build/blocks/experiment/index.js:11
+msgid "Refresh results"
+msgstr "Obnovit výsledky"
+
+#: build/blocks/experiment/index.js:11
+msgid "Click-through rate"
+msgstr "Míra prokliku"
+
+#: build/blocks/experiment/index.js:11
+msgid "Lift vs A"
+msgstr "Změna oproti A"
+
+#: build/blocks/experiment/index.js:11
+msgid "Conversion goal"
+msgstr "Cíl konverze"
+
+#: build/blocks/experiment/index.js:11
+msgid "Traffic check (SRM)"
+msgstr "Kontrola rozdělení (SRM)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Collecting data"
+msgstr "Sběr dat"
+
+#: build/blocks/experiment/index.js:11
+msgid "No mismatch detected"
+msgstr "Nebyla zjištěna odchylka"
+
+#: build/blocks/experiment/index.js:11
+msgid "New random impressions only"
+msgstr "Jen zobrazení s novým náhodným přiřazením"
+
+#: build/blocks/experiment/index.js:11
+msgid "Expected"
+msgstr "Očekáváno"
+
+#: build/blocks/experiment/index.js:11
+msgid "Observed"
+msgstr "Zjištěno"
+
+#: build/blocks/experiment/index.js:11
+msgid "Active days"
+msgstr "Aktivní dny"
+
+#: build/blocks/experiment/index.js:11
+msgid "Conversion rate intervals (95%)"
+msgstr "Intervaly míry konverze (95 %)"
+
+#: build/blocks/experiment/index.js:11
+msgid "95% CTR intervals"
+msgstr "95% intervaly CTR"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Approximate Wilson ranges adjusted for all variants in this report. Repeat "
+"visits and repeated checks can affect reliability."
+msgstr ""
+"Přibližné Wilsonovy intervaly upravené pro všechny varianty v tomto "
+"přehledu. Opakované návštěvy a kontroly mohou ovlivnit spolehlivost."
+
+#: build/blocks/experiment/index.js:11
+msgid "Publish the page to collect results. Preview links are excluded."
+msgstr "Pro sběr dat stránku publikujte. Náhledy se nepočítají."
+
+#: build/blocks/experiment/index.js:11
+msgid "Mobile and tablet"
+msgstr "Mobil a tablet"
+
+#: build/blocks/experiment/index.js:11
+msgid "Desktop"
+msgstr "Počítač"
+
+#: build/blocks/experiment/index.js:11
+msgid "Signed in"
+msgstr "Přihlášení"
+
+#: build/blocks/experiment/index.js:11
+msgid "Signed out"
+msgstr "Nepřihlášení"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+msgid "A/B experiments"
+msgstr "A/B testy"
+
+#: build/blocks/experiment/index.js:11
+msgid "All"
+msgstr "Všechny"
+
+#: build/blocks/experiment/index.js:11
+msgid "Running"
+msgstr "Probíhá"
+
+#: build/blocks/experiment/index.js:11
+msgid "Scheduled"
+msgstr "Naplánováno"
+
+#: build/blocks/experiment/index.js:11
+msgid "Paused"
+msgstr "Pozastaveno"
+
+#: build/blocks/experiment/index.js:11
+msgid "Ended"
+msgstr "Ukončeno"
+
+#: build/blocks/experiment/index.js:11
+msgid "Unpublished"
+msgstr "Nepublikováno"
+
+#: build/blocks/experiment/index.js:11
+msgid "History"
+msgstr "Historie"
+
+#: build/blocks/experiment/index.js:11
+msgid "Search experiments"
+msgstr "Hledat testy"
+
+#: build/blocks/experiment/index.js:11
+msgid "Status"
+msgstr "Stav"
+
+#: build/blocks/experiment/index.js:11
+msgid "Export CSV"
+msgstr "Exportovat CSV"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:12
+msgid "WordPress returned an invalid report. Refresh the page and try again."
+msgstr "WordPress vrátil neplatný přehled. Obnovte stránku a zkuste to znovu."
+
+#: build/blocks/experiment/index.js:11
+msgid "No experiments found."
+msgstr "Žádné testy nenalezeny."
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+msgid "Experiment"
+msgstr "Test"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:51
+msgid "Winner"
+msgstr "Vítěz"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "Winner metric"
+msgstr "Metrika pro výběr vítěze"
+
+#: build/blocks/experiment/index.js:11
+msgid "Audience"
+msgstr "Cílová skupina"
+
+#: build/blocks/experiment/index.js:11
+msgid "All time"
+msgstr "Celé období"
+
+#: build/blocks/experiment/index.js:11
+msgid "Previous"
+msgstr "Předchozí"
+
+#: build/blocks/experiment/index.js:11
+msgid "Next"
+msgstr "Další"
+
+#: build/blocks/experiment/index.js:11
+msgid "Block"
+msgstr "Blok"
+
+#: build/blocks/experiment/index.js:11
+msgid "Button CTA"
+msgstr "Tlačítko CTA"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML CTA"
+msgstr "CTA ve vlastním HTML"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+msgid "Primary CTA"
+msgstr "Hlavní CTA"
+
+#: build/blocks/experiment/index.js:11
+msgid "Link CTA"
+msgstr "Odkaz CTA"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML link"
+msgstr "Odkaz ve vlastním HTML"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML button"
+msgstr "Tlačítko ve vlastním HTML"
+
+#: build/blocks/experiment/index.js:11
+msgid "Create A/B Test"
+msgstr "Vytvořit A/B test"
+
+#: build/blocks/experiment/index.js:11
+msgid "Apply winner"
+msgstr "Použít vítěze"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Only the selected blocks will remain. Save the post to archive this "
+"experiment."
+msgstr "Zůstanou jen vybrané bloky. Uložením příspěvku test archivujete."
+
+#: build/blocks/experiment/index.js:11
+msgid "Sample size planner"
+msgstr "Výpočet velikosti vzorku"
+
+#: build/blocks/experiment/index.js:11
+msgid "Baseline (%)"
+msgstr "Výchozí míra (%)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Target (%)"
+msgstr "Cílová míra (%)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Impressions per day"
+msgstr "Zobrazení za den"
+
+#: build/blocks/experiment/index.js:11
+msgid "Estimated end (UTC)"
+msgstr "Odhadovaný konec (UTC)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Allow more time in the schedule or evaluation window."
+msgstr "Prodlužte test nebo období vyhodnocení."
+
+#: build/blocks/experiment/index.js:11
+msgid "Use two different rates between 0 and 100 and give every variant traffic."
+msgstr "Zadejte dvě různé míry mezi 0 a 100 a přidělte návštěvnost každé variantě."
+
+#: build/blocks/experiment/index.js:11
+msgid "Fresh run estimate. Power 80%, confidence 95%. A winner may take longer."
+msgstr ""
+"Odhad pro nový test se silou 80 % a spolehlivostí 95 %. Výběr vítěze může "
+"trvat déle."
+
+#: build/blocks/experiment/index.js:11
+msgid "Device"
+msgstr "Zařízení"
+
+#: build/blocks/experiment/index.js:11
+msgid "Login status"
+msgstr "Stav přihlášení"
+
+#: build/blocks/experiment/index.js:11
+msgid "Referring domain"
+msgstr "Odkazující doména"
+
+#: build/blocks/experiment/index.js:11
+msgid "Test audience"
+msgstr "Otestovat cílovou skupinu"
+
+#: build/blocks/experiment/index.js:11
+msgid "Excluded. A without tracking."
+msgstr "Mimo skupinu. A se zobrazí bez měření."
+
+#: build/blocks/experiment/index.js:11
+msgid "Matches the audience."
+msgstr "Odpovídá cílové skupině."
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"All filters must match. Other visitors see A without tracking. Changing "
+"filters starts a new experiment."
+msgstr ""
+"Všechny filtry musí souhlasit. Ostatním návštěvníkům se zobrazí A bez "
+"měření. Změna filtrů spustí nový experiment."
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Changing the product starts a new experiment. A one-hour cookie links "
+"impressions to checkout."
+msgstr ""
+"Změna produktu spustí nový experiment. Soubor cookie s hodinovou platností "
+"propojí zobrazení s objednávkou."
+
+#: build/blocks/experiment/index.js:11
+msgid "Schedule and goals"
+msgstr "Plán a cíle"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Outside the schedule, tracking stops. Paused tests show A. Ended tests show "
+"the saved winner or A."
+msgstr ""
+"Mimo plán se měření zastaví. Při pozastavení se zobrazí A, po skončení "
+"uložený vítěz nebo A."
+
+#: build/blocks/experiment/index.js:11
+msgid "Start (UTC)"
+msgstr "Začátek (UTC)"
+
+#: build/blocks/experiment/index.js:11
+msgid "End (UTC)"
+msgstr "Konec (UTC)"
+
+#: build/blocks/experiment/index.js:11
+msgid "End must be after start. Tracking is paused."
+msgstr "Konec musí být po začátku. Měření je pozastaveno."
+
+#: build/blocks/experiment/index.js:11
+msgid "Use a–z, 0–9, - or _. Changing the goal starts a new experiment."
+msgstr "Použijte a–z, 0–9, - nebo _. Změna cíle spustí nový experiment."
+
+#: build/blocks/experiment/index.js:11
+msgid "Add this CSS class to a block on the confirmation page on this site."
+msgstr "Přidejte tuto třídu CSS k bloku na potvrzovací stránce tohoto webu."
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:52
+msgid "Enable impression tracking to measure conversions."
+msgstr "Pro měření konverzí zapněte sledování zobrazení."
+
+#: build/blocks/experiment/index.js:11
+msgid "Traffic Allocation"
+msgstr "Rozdělení návštěv"
+
+#: build/blocks/experiment/index.js:12
+#. translators: %s is a variant letter.
+msgid "Weight %s (%%)"
+msgstr "Podíl %s (%%)"
+
+#: build/blocks/experiment/index.js:12
+msgid "Change one percentage and the other shares adjust to keep the total at 100%."
+msgstr "Po změně jednoho podílu se ostatní upraví tak, aby součet zůstal 100 %."
+
+#: build/blocks/experiment/index.js:12
+msgid "Equalize weights"
+msgstr "Rozdělit rovnoměrně"
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit a variant"
+msgstr "Upravit variantu"
+
+#: build/blocks/experiment/index.js:12
+msgid "Traffic allocation weights must sum to 100."
+msgstr "Součet podílů musí být 100."
+
+#: build/blocks/experiment/index.js:12
+msgid "Manual winner must match one of the active variants."
+msgstr "Vyberte ručně jednu z aktivních variant."
+
+#: build/blocks/experiment/index.js:12
+msgid "Preview query key is required."
+msgstr "Zadejte parametr náhledu."
+
+#: build/blocks/experiment/index.js:12
+msgid "Block instance ID must be at least 8 characters."
+msgstr "ID instance bloku musí mít alespoň 8 znaků."
+
+#: build/blocks/experiment/index.js:12
+msgid "Check the reporting period and minimum counts."
+msgstr "Zkontrolujte období přehledu a minimální počet zobrazení a kliknutí."
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s: CTA label
+msgid "Primary CTA: %s"
+msgstr "Hlavní CTA · %s"
+
+#: build/blocks/experiment/index.js:13
+msgid "Selected"
+msgstr "Vybráno"
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s: CTA label
+msgid "Fallback CTA: %s"
+msgstr "Náhradní CTA · %s"
+
+#: build/blocks/experiment/index.js:14
+#: build/blocks/experiment/index.js:33
+msgid "No CTA detected yet"
+msgstr "CTA nenalezeno"
+
+#: build/blocks/experiment/index.js:14
+msgid "Structure differs"
+msgstr "Jiná struktura"
+
+#: build/blocks/experiment/index.js:14
+msgid "CTA differs"
+msgstr "Jiné CTA"
+
+#: build/blocks/experiment/index.js:14
+msgid "Weight differs"
+msgstr "Jiný podíl"
+
+#: build/blocks/experiment/index.js:15
+#. translators: %s: missing baseline block labels
+msgid "Added from baseline: %s"
+msgstr "Doplněno ze vzoru · %s"
+
+#: build/blocks/experiment/index.js:16
+#. translators: 1: target variant key, 2: extra block labels
+msgid "Only in Variant %1$s: %2$s"
+msgstr "Jen ve variantě %1$s · %2$s"
+
+#: build/blocks/experiment/index.js:17
+#. translators: %s: desired order summary
+msgid "Order differs: %s"
+msgstr "Jiné pořadí · %s"
+
+#: build/blocks/experiment/index.js:18
+#. translators: 1: block label, 2: nested summary
+msgid "Nested structure differs in %1$s: %2$s"
+msgstr "Jiné vnoření v %1$s · %2$s"
+
+#: build/blocks/experiment/index.js:18
+msgid "No nested baseline blocks"
+msgstr "Vzor nemá vnořené bloky"
+
+#: build/blocks/experiment/index.js:18
+msgid "Structure differs from the active baseline."
+msgstr "Struktura se liší od aktivního vzoru."
+
+#: build/blocks/experiment/index.js:18
+msgid "No blocks yet"
+msgstr "Zatím žádné bloky"
+
+#: build/blocks/experiment/index.js:18
+msgid "Shown in winner preview"
+msgstr "V náhledu vítěze"
+
+#: build/blocks/experiment/index.js:18
+#: build/blocks/experiment/index.js:52
+msgid "Manual winner"
+msgstr "Ručně vybraný vítěz"
+
+#: build/blocks/experiment/index.js:18
+msgid "Automatic candidate"
+msgstr "Automatický návrh"
+
+#: build/blocks/experiment/index.js:18
+msgid "Locked winner"
+msgstr "Uzamčený vítěz"
+
+#: build/blocks/experiment/index.js:19
+#. translators: 1: first variant label, 2: second variant label
+msgid "%1$s and %2$s"
+msgstr "%1$s a %2$s"
+
+#: build/blocks/experiment/index.js:20
+#. translators: 1: comma-separated variant labels, 2: final variant label
+msgid "%1$s, and %2$s"
+msgstr "%1$s a %2$s"
+
+#: build/blocks/experiment/index.js:22
+#. translators: 1: first variant key, 2: second variant key
+msgid "Variants %1$s and %2$s"
+msgstr "Varianty %1$s a %2$s"
+
+#: build/blocks/experiment/index.js:23
+#. translators: 1: comma-separated variant keys, 2: final variant key
+msgid "Variants %1$s, and %2$s"
+msgstr "Varianty %1$s a %2$s"
+
+#: build/blocks/experiment/index.js:24
+#. translators: 1: drifted variant key, 2: source variant key
+msgid "Variant %1$s differs from the active structure in Variant %2$s."
+msgstr "Varianta %1$s má jinou strukturu než aktivní varianta %2$s."
+
+#: build/blocks/experiment/index.js:25
+#. translators: 1: drifted variants summary, 2: source variant key
+msgid "%1$s differ from the active structure in Variant %2$s."
+msgstr "%1$s mají jinou strukturu než aktivní varianta %2$s."
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:52
+msgid "Remove primary CTA"
+msgstr "Zrušit označení hlavního CTA"
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:52
+msgid "Mark as primary CTA"
+msgstr "Označit jako hlavní CTA"
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:31
+msgid "Selected block"
+msgstr "Vybraný blok"
+
+#: build/blocks/experiment/index.js:26
+#. translators: 1: active variant key, 2: weight summary
+msgid "Editing Variant %1$s in traffic mode. Delivery: %2$s."
+msgstr "Úpravy varianty %1$s v režimu návštěv. Rozdělení · %2$s."
+
+#: build/blocks/experiment/index.js:27
+#. translators: %s: variant key
+msgid "Winner preview is showing Variant %s."
+msgstr "V náhledu vítěze je varianta %s."
+
+#: build/blocks/experiment/index.js:28
+#. translators: %s: winner reason summary
+msgid "Winner preview is enabled, but %s."
+msgstr "Náhled vítěze je zapnutý. %s."
+
+#: build/blocks/experiment/index.js:28
+msgid "automatic winner candidate"
+msgstr "Automatický návrh vítěze"
+
+#: build/blocks/experiment/index.js:28
+msgid "locked automatic winner"
+msgstr "Uzamčený automatický vítěz"
+
+#: build/blocks/experiment/index.js:29
+#. translators: 1: variant key, 2: preview source
+msgid "Previewing Variant %1$s from %2$s."
+msgstr "Náhled varianty %1$s (%2$s)."
+
+#: build/blocks/experiment/index.js:30
+#. translators: %s: winner reason summary
+msgid "Winner preview is active. %s."
+msgstr "Náhled vítěze je aktivní. %s."
+
+#: build/blocks/experiment/index.js:31
+#. translators: %s: variant key
+msgid "Previewing Variant %s in traffic mode."
+msgstr "Náhled varianty %s v režimu návštěv."
+
+#: build/blocks/experiment/index.js:31
+msgid "Manual winner preview"
+msgstr "Náhled ručně vybraného vítěze"
+
+#: build/blocks/experiment/index.js:31
+msgid "Locked automatic winner"
+msgstr "Uzamčený automatický vítěz"
+
+#: build/blocks/experiment/index.js:31
+msgid "Automatic winner candidate"
+msgstr "Automatický návrh vítěze"
+
+#: build/blocks/experiment/index.js:31
+msgid "Sticky assignment for this experiment"
+msgstr "Pevné přiřazení pro tento test"
+
+#: build/blocks/experiment/index.js:31
+msgid "Sticky assignment for this block"
+msgstr "Pevné přiřazení pro tento blok"
+
+#: build/blocks/experiment/index.js:32
+#. translators: 1: drifted variant key, 2: source variant key
+msgid "Variant %1$s differs from Variant %2$s."
+msgstr "Varianta %1$s se liší od varianty %2$s."
+
+#: build/blocks/experiment/index.js:33
+#. translators: 1: drifted variants summary, 2: source variant key
+msgid "%1$s differ from Variant %2$s."
+msgstr "%1$s se liší od varianty %2$s."
+
+#: build/blocks/experiment/index.js:33
+msgid "All variants match the active structure."
+msgstr "Všechny varianty mají shodnou strukturu."
+
+#: build/blocks/experiment/index.js:33
+msgid "Newsletter signup"
+msgstr "Odběr newsletteru"
+
+#: build/blocks/experiment/index.js:33
+msgid "Test different button labels on the same newsletter invitation."
+msgstr "Porovnejte různé texty tlačítka u stejné výzvy."
+
+#: build/blocks/experiment/index.js:33
+msgid "Heading, body copy, and one primary CTA."
+msgstr "Nadpis, text a hlavní výzva k akci."
+
+#: build/blocks/experiment/index.js:33
+msgid "Headline + body + button"
+msgstr "Nadpis + text + tlačítko"
+
+#: build/blocks/experiment/index.js:33
+msgid "Hero-style message with supporting copy and one CTA."
+msgstr "Výrazný úvod, doprovodný text a jedna výzva."
+
+#: build/blocks/experiment/index.js:33
+msgid "Hero CTA"
+msgstr "Úvodní CTA"
+
+#: build/blocks/experiment/index.js:33
+msgid "Offer framing with pricing bullets and one CTA."
+msgstr "Cena, seznam výhod a jedna výzva."
+
+#: build/blocks/experiment/index.js:33
+msgid "Pricing / offer framing"
+msgstr "Cena a nabídka"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:42
+msgid "Book a demo"
+msgstr "Rezervovat ukázku"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:42
+msgid "Download the guide"
+msgstr "Stáhnout průvodce"
+
+#: build/blocks/experiment/index.js:33
+msgid "Structure"
+msgstr "Struktura"
+
+#: build/blocks/experiment/index.js:33
+msgid "CTA"
+msgstr "CTA"
+
+#: build/blocks/experiment/index.js:33
+msgid "Weight"
+msgstr "Podíl"
+
+#: build/blocks/experiment/index.js:33
+msgid "Relevance"
+msgstr "Význam"
+
+#: build/blocks/experiment/index.js:33
+msgid "No special state"
+msgstr "Bez zvláštního stavu"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:52
+msgid "Turn on both clicks and impressions in Tracking to evaluate automatically."
+msgstr "Pro automatické hodnocení zapněte měření kliknutí i zobrazení."
+
+#: build/blocks/experiment/index.js:33
+msgid "No traffic allocated"
+msgstr "Nebyla přidělena žádná návštěvnost"
+
+#: build/blocks/experiment/index.js:33
+msgid "Check empty or sample links."
+msgstr "Zkontrolujte prázdné nebo ukázkové odkazy."
+
+#: build/blocks/experiment/index.js:34
+#. translators: 1: variant key, 2: CTA label
+msgid "Primary CTA selected in Variant %1$s: %2$s."
+msgstr "Hlavní CTA ve variantě %1$s · %2$s."
+
+#: build/blocks/experiment/index.js:34
+msgid "Selected CTA"
+msgstr "Vybrané CTA"
+
+#: build/blocks/experiment/index.js:35
+#. translators: 1: variant key, 2: fallback CTA label
+msgid "No explicit CTA in Variant %1$s. Fallback tracking is active for %2$s."
+msgstr "Varianta %1$s nemá určené CTA. Měří se %2$s."
+
+#: build/blocks/experiment/index.js:36
+#. translators: %s: variant key
+msgid "No explicit CTA in Variant %s, and no fallback link or button is ready yet."
+msgstr "Varianta %s nemá CTA ani náhradní odkaz či tlačítko."
+
+#: build/blocks/experiment/index.js:37
+#. translators: %s: variant key
+msgid "Click tracking is off for Variant %s."
+msgstr "Měření kliknutí ve variantě %s je vypnuté."
+
+#: build/blocks/experiment/index.js:38
+#. translators: %s: variant key
+msgid "Variant %s CTA: Primary CTA selected"
+msgstr "Varianta %s · Hlavní CTA vybráno"
+
+#: build/blocks/experiment/index.js:39
+#. translators: %s: variant key
+msgid "Variant %s CTA: Fallback tracking is active"
+msgstr "Varianta %s · Náhradní měření"
+
+#: build/blocks/experiment/index.js:40
+#. translators: %s: variant key
+msgid "Variant %s CTA: No CTA detected yet"
+msgstr "Varianta %s · Bez CTA"
+
+#: build/blocks/experiment/index.js:40
+msgid "Click tracking is off"
+msgstr "Měření kliknutí vypnuto"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Manual"
+msgstr "Ručně"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Automatic"
+msgstr "Automaticky"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Off"
+msgstr "Vypnuto"
+
+#: build/blocks/experiment/index.js:42
+msgid "None yet"
+msgstr "Zatím žádný"
+
+#: build/blocks/experiment/index.js:42
+msgid "Not reevaluated yet"
+msgstr "Zatím bez přehodnocení"
+
+#: build/blocks/experiment/index.js:42
+msgid "Get the Sunday letter"
+msgstr "Odebírat nedělní dopis"
+
+#: build/blocks/experiment/index.js:42
+msgid "Free shipping on your first order"
+msgstr "První objednávka s dopravou zdarma"
+
+#: build/blocks/experiment/index.js:42
+msgid "Checkout in one fast step"
+msgstr "Zaplaťte v jediném kroku"
+
+#: build/blocks/experiment/index.js:42
+msgid "Limited-time bonus for new customers"
+msgstr "Časově omezený bonus pro nové zákazníky"
+
+#: build/blocks/experiment/index.js:42
+msgid "Explore free shipping"
+msgstr "Více o dopravě zdarma"
+
+#: build/blocks/experiment/index.js:42
+msgid "See one-click checkout"
+msgstr "Platba jedním kliknutím"
+
+#: build/blocks/experiment/index.js:42
+msgid "Unlock this week’s bonus"
+msgstr "Získat bonus týdne"
+
+#: build/blocks/experiment/index.js:42
+msgid "Find your next weekend walk"
+msgstr "Najděte trasu na víkend"
+
+#: build/blocks/experiment/index.js:42
+msgid "A quiet trail is closer than you think"
+msgstr "Klidná stezka je blíž, než si myslíte"
+
+#: build/blocks/experiment/index.js:42
+msgid "Where will you walk this Saturday?"
+msgstr "Kam vyrazíte v sobotu?"
+
+#: build/blocks/experiment/index.js:42
+msgid "A year of field guides for $60"
+msgstr "Rok s průvodci za 60 dolarů"
+
+#: build/blocks/experiment/index.js:42
+msgid "Get every field guide for $5 a month"
+msgstr "Všichni průvodci za 5 dolarů měsíčně"
+
+#: build/blocks/experiment/index.js:42
+msgid "Twelve new field guides, one annual pass"
+msgstr "Dvanáct nových průvodců v jednom ročním předplatném"
+
+#: build/blocks/experiment/index.js:42
+msgid "See how it works"
+msgstr "Podívejte se, jak to funguje"
+
+#: build/blocks/experiment/index.js:42
+msgid "Bring a question to a free 15-minute demo."
+msgstr "Ptejte se při bezplatné 15minutové ukázce."
+
+#: build/blocks/experiment/index.js:42
+msgid "Choose a time"
+msgstr "Vybrat čas"
+
+#: build/blocks/experiment/index.js:42
+msgid "Reserve my spot"
+msgstr "Rezervovat si místo"
+
+#: build/blocks/experiment/index.js:42
+msgid "Every route includes a printable map."
+msgstr "Ke každé trase je mapa k vytištění."
+
+#: build/blocks/experiment/index.js:42
+msgid "Get the free guide"
+msgstr "Získat průvodce zdarma"
+
+#: build/blocks/experiment/index.js:42
+msgid "Plan my walk"
+msgstr "Naplánovat procházku"
+
+#: build/blocks/experiment/index.js:42
+msgid "Pick a trail by distance, elevation or travel time."
+msgstr "Vyberte trasu podle délky, převýšení nebo doby cesty."
+
+#: build/blocks/experiment/index.js:42
+msgid "Find a trail"
+msgstr "Najít trasu"
+
+#: build/blocks/experiment/index.js:42
+msgid "Billed annually at $60. Cancel before renewal."
+msgstr "Platba 60 dolarů ročně. Zrušit lze před obnovením."
+
+#: build/blocks/experiment/index.js:42
+msgid "One new guide each month"
+msgstr "Každý měsíc nový průvodce"
+
+#: build/blocks/experiment/index.js:42
+msgid "Printable trail maps"
+msgstr "Mapy tras k vytištění"
+
+#: build/blocks/experiment/index.js:42
+msgid "Access to the archive"
+msgstr "Přístup k archivu"
+
+#: build/blocks/experiment/index.js:42
+msgid "Choose the annual pass"
+msgstr "Vybrat roční předplatné"
+
+#: build/blocks/experiment/index.js:42
+msgid "Browse the latest arrivals and choose your first pair."
+msgstr "Prohlédněte si novinky a vyberte si první pár."
+
+#: build/blocks/experiment/index.js:43
+#. translators: %s: variant label
+msgid "Add content for Variant %s"
+msgstr "Přidejte obsah varianty %s"
+
+#: build/blocks/experiment/index.js:44
+#. translators: 1: fallback variant key, 2: comma-separated missing variant keys
+msgid ""
+"Saved content was missing Variant %2$s. The editor rebuilt the expected "
+"slots, and front-end output would fall back to Variant %1$s until you save "
+"this repaired block."
+msgstr ""
+"Chybějící varianta %2$s byla obnovena. Do uložení se bude zobrazovat "
+"varianta %1$s."
+
+#: build/blocks/experiment/index.js:45
+#. translators: %s: fallback variant key
+msgid ""
+"Saved content was out of sync with the expected variant structure. The "
+"editor rebuilt the slots, and front-end output would currently fall back to "
+"Variant %s until you save the repaired block."
+msgstr "Struktura byla opravena. Do uložení se bude zobrazovat varianta %s."
+
+#: build/blocks/experiment/index.js:45
+msgid ""
+"Saved content did not contain a renderable variant block. The editor "
+"rebuilt the expected slots; save the post to restore front-end output."
+msgstr ""
+"Nebylo možné zobrazit žádnou variantu. Uložte příspěvek, aby se obnovené "
+"varianty zobrazily."
+
+#: build/blocks/experiment/index.js:45
+msgid "Unable to load stats."
+msgstr "Statistiky nelze načíst."
+
+#: build/blocks/experiment/index.js:46
+#. translators: 1: query key, 2: experiment id
+msgid "Preview hints: ?%1$s=b or ?abtest=%2$s:b"
+msgstr "Náhled pomocí ?%1$s=b nebo ?abtest=%2$s:b"
+
+#: build/blocks/experiment/index.js:46
+msgid "No tracked events yet"
+msgstr "Žádné zaznamenané události"
+
+#: build/blocks/experiment/index.js:46
+#: build/blocks/experiment/index.js:55
+msgid "Winner preview"
+msgstr "Náhled vítěze"
+
+#: build/blocks/experiment/index.js:46
+#: build/blocks/experiment/index.js:55
+msgid "Traffic mode"
+msgstr "Režim návštěv"
+
+#: build/blocks/experiment/index.js:46
+msgid "Winner preview (no resolved winner yet)"
+msgstr "Náhled vítěze (nerozhodnuto)"
+
+#: build/blocks/experiment/index.js:47
+msgid "Remember across this experiment"
+msgstr "Pamatovat pro celý test"
+
+#: build/blocks/experiment/index.js:47
+msgid "Remember for this block"
+msgstr "Pamatovat pro tento blok"
+
+#: build/blocks/experiment/index.js:47
+msgid "Recalculate on each page load"
+msgstr "Přepočítat při každém načtení"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Shared page cache"
+msgstr "Sdílená mezipaměť stránek"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Keep all variants in HTML"
+msgstr "Ponechat všechny varianty v HTML"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Only render chosen variant"
+msgstr "Vykreslit jen vybranou variantu"
+
+#: build/blocks/experiment/index.js:47
+msgid "Could not find the active variant to use as the structure source."
+msgstr "Chybí aktivní varianta pro zdroj struktury."
+
+#: build/blocks/experiment/index.js:48
+#. translators: %s: missing variant labels
+msgid "Could not sync structure because %s is missing from the editor tree."
+msgstr "Synchronizace selhala, v editoru chybí %s."
+
+#: build/blocks/experiment/index.js:49
+#. translators: %s: target variants
+msgid "Synced structure to %s."
+msgstr "Struktura synchronizována s %s."
+
+#: build/blocks/experiment/index.js:49
+msgid "No structural differences found."
+msgstr "Struktura se neliší."
+
+#: build/blocks/experiment/index.js:49
+msgid "Remove Variant C?"
+msgstr "Odebrat variantu C?"
+
+#: build/blocks/experiment/index.js:49
+msgid ""
+"This removes the blocks inside C. Existing analytics will stay in the "
+"database."
+msgstr "Bloky v C budou odebrány. Statistiky zůstanou v databázi."
+
+#: build/blocks/experiment/index.js:49
+msgid "Keep C"
+msgstr "Ponechat C"
+
+#: build/blocks/experiment/index.js:49
+#: build/blocks/experiment/index.js:51
+msgid "Remove C"
+msgstr "Odebrat C"
+
+#: build/blocks/experiment/index.js:50
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:63
+#. translators: %s: variant key
+msgid "Edit Variant %s"
+msgstr "Upravit variantu %s"
+
+#: build/blocks/experiment/index.js:51
+msgid "Preview traffic mode"
+msgstr "Náhled režimu návštěv"
+
+#: build/blocks/experiment/index.js:51
+msgid "Traffic"
+msgstr "Návštěvy"
+
+#: build/blocks/experiment/index.js:51
+msgid "Preview winner mode"
+msgstr "Náhled režimu vítěze"
+
+#: build/blocks/experiment/index.js:51
+msgid "Toggle assignment label"
+msgstr "Přepnout štítek přiřazení"
+
+#: build/blocks/experiment/index.js:51
+msgid "Assignment"
+msgstr "Přiřazení"
+
+#: build/blocks/experiment/index.js:51
+msgid "Toggle primary CTA"
+msgstr "Přepnout hlavní CTA"
+
+#: build/blocks/experiment/index.js:51
+msgid "Open quick summary and actions"
+msgstr "Otevřít přehled a akce"
+
+#: build/blocks/experiment/index.js:51
+msgid "More"
+msgstr "Více"
+
+#: build/blocks/experiment/index.js:51
+msgid "Actions"
+msgstr "Akce"
+
+#: build/blocks/experiment/index.js:51
+msgid "Add C"
+msgstr "Přidat C"
+
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:55
+msgid "Refresh stats"
+msgstr "Obnovit statistiky"
+
+#: build/blocks/experiment/index.js:51
+msgid "Starter templates"
+msgstr "Výchozí šablony"
+
+#: build/blocks/experiment/index.js:51
+msgid "Variant tools"
+msgstr "Nástroje variant"
+
+#: build/blocks/experiment/index.js:52
+#. translators: %s: variant key
+msgid "Copy active variant to %s"
+msgstr "Kopírovat aktivní variantu do %s"
+
+#: build/blocks/experiment/index.js:52
+msgid "Swap A and B"
+msgstr "Prohodit A a B"
+
+#: build/blocks/experiment/index.js:52
+msgid "Quick summary"
+msgstr "Přehled"
+
+#: build/blocks/experiment/index.js:52
+msgid "Experiment label"
+msgstr "Název testu"
+
+#: build/blocks/experiment/index.js:52
+#: build/blocks/experiment/index.js:56
+msgid "Experiment ID"
+msgstr "ID testu"
+
+#: build/blocks/experiment/index.js:52
+msgid "Sticky behavior"
+msgstr "Zapamatování"
+
+#: build/blocks/experiment/index.js:52
+#: build/blocks/experiment/index.js:63
+msgid "Front-end output"
+msgstr "Výstup na webu"
+
+#: build/blocks/experiment/index.js:52
+msgid "Open diagnostics"
+msgstr "Otevřít diagnostiku"
+
+#: build/blocks/experiment/index.js:52
+msgid "General"
+msgstr "Obecné"
+
+#: build/blocks/experiment/index.js:52
+msgid "Readable name shown in the editor and Diagnostics."
+msgstr "Název viditelný v editoru a diagnostice."
+
+#: build/blocks/experiment/index.js:52
+msgid "Variant count"
+msgstr "Počet variant"
+
+#: build/blocks/experiment/index.js:52
+msgid "A/B"
+msgstr "A/B"
+
+#: build/blocks/experiment/index.js:52
+msgid "A/B/C"
+msgstr "A/B/C"
+
+#: build/blocks/experiment/index.js:52
+msgid "Experiment checks"
+msgstr "Kontrola experimentu"
+
+#: build/blocks/experiment/index.js:52
+msgid "No setup issues found."
+msgstr "V nastavení nebyly nalezeny žádné problémy."
+
+#: build/blocks/experiment/index.js:52
+msgid "Exclude this page from shared caches before testing."
+msgstr "Před testem vyjměte tuto stránku ze sdílené mezipaměti."
+
+#: build/blocks/experiment/index.js:52
+msgid "Winning Rules"
+msgstr "Pravidla výběru"
+
+#: build/blocks/experiment/index.js:52
+msgid "Winner mode"
+msgstr "Výběr vítěze"
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"Each variant must meet all minimums. Overlapping intervals keep the test "
+"running. Unlock to keep splitting traffic."
+msgstr ""
+"Každá varianta musí splnit všechny minimální požadavky. Při překryvu "
+"intervalů test pokračuje. Pro další rozdělování návštěvnosti vypněte "
+"uzamčení."
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum impressions per variant"
+msgstr "Minimum zobrazení na variantu"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum conversions per variant"
+msgstr "Minimální počet konverzí na variantu"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum clicks per variant"
+msgstr "Minimum kliknutí na variantu"
+
+#: build/blocks/experiment/index.js:52
+msgid "Evaluation window (days)"
+msgstr "Hodnocené období ve dnech"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum active days per variant (UTC)"
+msgstr "Minimum aktivních dní na variantu (UTC)"
+
+#: build/blocks/experiment/index.js:52
+msgid "Lock winner after selection"
+msgstr "Uzamknout vítěze po výběru"
+
+#: build/blocks/experiment/index.js:52
+msgid "Unable to reevaluate the automatic winner."
+msgstr "Nelze přehodnotit automatického vítěze."
+
+#: build/blocks/experiment/index.js:52
+msgid "Reevaluating…"
+msgstr "Vyhodnocování…"
+
+#: build/blocks/experiment/index.js:52
+msgid "Reevaluate now"
+msgstr "Vyhodnotit znovu"
+
+#: build/blocks/experiment/index.js:52
+msgid "Use candidate as manual winner"
+msgstr "Vybrat kandidáta ručně"
+
+#: build/blocks/experiment/index.js:52
+msgid "Return to automatic winner"
+msgstr "Zpět k automatické volbě"
+
+#: build/blocks/experiment/index.js:52
+msgid "Tracking"
+msgstr "Měření"
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"An impression needs half the visible area for one second. An earlier CTA "
+"click also counts as an impression."
+msgstr ""
+"Zobrazení se započítá, když je po dobu jedné sekundy vidět polovina plochy, "
+"která se vejde na obrazovku. Dřívější kliknutí na výzvu k akci se také "
+"počítá jako zobrazení."
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"Clicks record the first primary CTA click per page. Mark a CTA from the "
+"editor when a button or link block is selected. Custom HTML can still use "
+"data-abtest-cta manually. Without an explicit marker, links and buttons "
+"fall back automatically."
+msgstr ""
+"Počítá se první kliknutí na hlavní CTA na stránce. Označte tlačítko či "
+"odkaz v editoru nebo přidejte data-abtest-cta do vlastního HTML. Bez "
+"označení se měří odkazy a tlačítka."
+
+#: build/blocks/experiment/index.js:53
+#. translators: 1: block label, 2: variant key
+msgid "Current selection: %1$s in Variant %2$s."
+msgstr "Vybráno %1$s ve variantě %2$s."
+
+#: build/blocks/experiment/index.js:53
+msgid ""
+"Select a button or link block inside a variant to mark it as the primary "
+"CTA."
+msgstr "Ve variantě vyberte tlačítko nebo odkaz a označte jej jako hlavní CTA."
+
+#: build/blocks/experiment/index.js:53
+msgid "Track impressions"
+msgstr "Měřit zobrazení"
+
+#: build/blocks/experiment/index.js:53
+msgid "Track clicks"
+msgstr "Měřit kliknutí"
+
+#: build/blocks/experiment/index.js:53
+msgid "Share aggregate stats with visitors"
+msgstr "Sdílet souhrnné údaje s návštěvníky"
+
+#: build/blocks/experiment/index.js:53
+msgid ""
+"Include block and experiment totals in public event responses and enabled "
+"analytics layers."
+msgstr ""
+"Zahrnout součty bloku a testu do veřejných odpovědí na události a aktivních "
+"analytických vrstev."
+
+#: build/blocks/experiment/index.js:53
+msgid "Dispatch browser events"
+msgstr "Odesílat události prohlížeče"
+
+#: build/blocks/experiment/index.js:53
+msgid "Push to window.kexpLayer"
+msgstr "Odeslat do window.kexpLayer"
+
+#: build/blocks/experiment/index.js:53
+msgid "Push to window.dataLayer"
+msgstr "Odeslat do window.dataLayer"
+
+#: build/blocks/experiment/index.js:53
+msgid "Emit Clarity hook"
+msgstr "Spustit akci Clarity"
+
+#: build/blocks/experiment/index.js:53
+msgid "Diagnostics"
+msgstr "Diagnostika"
+
+#: build/blocks/experiment/index.js:53
+msgid "This block"
+msgstr "Tento blok"
+
+#: build/blocks/experiment/index.js:53
+msgid "This experiment"
+msgstr "Tento test"
+
+#: build/blocks/experiment/index.js:53
+msgid "Automatic winner"
+msgstr "Automatický vítěz"
+
+#: build/blocks/experiment/index.js:53
+msgid "Mode"
+msgstr "Režim"
+
+#: build/blocks/experiment/index.js:53
+msgid "Reason"
+msgstr "Důvod"
+
+#: build/blocks/experiment/index.js:53
+msgid "Current winner"
+msgstr "Aktuální vítěz"
+
+#: build/blocks/experiment/index.js:53
+msgid "Last reevaluated"
+msgstr "Poslední vyhodnocení"
+
+#: build/blocks/experiment/index.js:54
+msgid "Eligible"
+msgstr "Splněno"
+
+#: build/blocks/experiment/index.js:54
+msgid "Waiting"
+msgstr "Čeká"
+
+#: build/blocks/experiment/index.js:55
+#. translators: 1: impressions current, 2: impressions required, 3: clicks current, 4: clicks required, 5: ctr percentage
+msgid "Impressions %1$d / %2$d, clicks %3$d / %4$d, CTR %5$s"
+msgstr "Zobrazení %1$d / %2$d, kliknutí %3$d / %4$d, CTR %5$s"
+
+#: build/blocks/experiment/index.js:55
+msgid "Current state"
+msgstr "Aktuální stav"
+
+#: build/blocks/experiment/index.js:55
+msgid "Preview mode"
+msgstr "Režim náhledu"
+
+#: build/blocks/experiment/index.js:55
+msgid "Assignment source"
+msgstr "Zdroj přiřazení"
+
+#: build/blocks/experiment/index.js:55
+msgid "Winner state"
+msgstr "Stav vítěze"
+
+#: build/blocks/experiment/index.js:55
+msgid "Last stats update"
+msgstr "Poslední aktualizace"
+
+#: build/blocks/experiment/index.js:55
+msgid "Winner preview is active, but no resolved winner is available yet."
+msgstr "Náhled je aktivní, ale vítěz zatím není znám."
+
+#: build/blocks/experiment/index.js:55
+msgid ""
+"No tracked events yet. Once front-end impressions or clicks are counted, "
+"stats will appear here."
+msgstr ""
+"Zatím žádné události. Statistiky se objeví po prvním zobrazení či kliknutí "
+"na webu."
+
+#: build/blocks/experiment/index.js:55
+msgid "Notes"
+msgstr "Poznámky"
+
+#: build/blocks/experiment/index.js:55
+msgid "Preview"
+msgstr "Náhled"
+
+#: build/blocks/experiment/index.js:55
+msgid ""
+"Traffic mode edits one variant at a time. Winner preview lets you inspect "
+"the resolved winner without changing saved settings."
+msgstr ""
+"V režimu návštěv upravujete vždy jednu variantu. Náhled vítěze nemění "
+"uložená nastavení."
+
+#: build/blocks/experiment/index.js:55
+msgid "Open the published version in a new tab without recording this experiment."
+msgstr "Otevřít publikovanou stránku na nové kartě bez započtení návštěvy do testu."
+
+#: build/blocks/experiment/index.js:56
+#. translators: %s is the variant letter.
+msgid "Preview %s"
+msgstr "Náhled %s"
+
+#: build/blocks/experiment/index.js:56
+msgid "Winner preview has no resolved variant to show yet."
+msgstr "Zatím není vítěz k zobrazení."
+
+#: build/blocks/experiment/index.js:56
+msgid "Experiment Identity"
+msgstr "Identita testu"
+
+#: build/blocks/experiment/index.js:56
+msgid "Done editing ID"
+msgstr "Dokončit úpravy ID"
+
+#: build/blocks/experiment/index.js:56
+msgid "Edit Experiment ID"
+msgstr "Upravit ID testu"
+
+#: build/blocks/experiment/index.js:56
+msgid "Copied"
+msgstr "Zkopírováno"
+
+#: build/blocks/experiment/index.js:56
+msgid "Copy ID"
+msgstr "Kopírovat ID"
+
+#: build/blocks/experiment/index.js:56
+msgid "Could not copy the Experiment ID. Try selecting the value manually."
+msgstr "ID nelze zkopírovat. Vyberte hodnotu ručně."
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Use lowercase letters, numbers, underscores or hyphens. A new ID starts "
+"fresh block counters."
+msgstr ""
+"Použijte malá písmena, číslice, podtržítka nebo spojovníky. Nové ID zahájí "
+"nové počítání."
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Changing the Experiment ID after stats exist will split future tracking "
+"into a new experiment history. Only change it when you intentionally want a "
+"different grouping key."
+msgstr ""
+"Změnou ID po sběru dat oddělíte další měření do nové historie. Měňte jej "
+"jen pro jiné seskupení."
+
+#: build/blocks/experiment/index.js:56
+msgid "Preview query key"
+msgstr "Parametr náhledu"
+
+#: build/blocks/experiment/index.js:56
+msgid "Supports both ?your_key=b and ?abtest=experimentId:b."
+msgstr "Podporuje ?your_key=b i ?abtest=experimentId:b."
+
+#: build/blocks/experiment/index.js:56
+msgid "Sticky assignment"
+msgstr "Pevné přiřazení"
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Keeps the assigned variant stable for the current browser using a "
+"first-party cookie."
+msgstr "Vlastní cookie webu si zapamatuje variantu pro tento prohlížeč."
+
+#: build/blocks/experiment/index.js:56
+msgid "Weighted random is recalculated on every page load."
+msgstr "Při každém načtení se znovu losuje podle podílů."
+
+#: build/blocks/experiment/index.js:56
+msgid "Sticky scope"
+msgstr "Rozsah přiřazení"
+
+#: build/blocks/experiment/index.js:56
+msgid "Page block"
+msgstr "Blok stránky"
+
+#: build/blocks/experiment/index.js:56
+msgid "Shared experiment"
+msgstr "Sdílený test"
+
+#: build/blocks/experiment/index.js:56
+msgid "Shares one sticky assignment across every page using the same Experiment ID."
+msgstr "Stejná varianta na všech stránkách se stejným ID testu."
+
+#: build/blocks/experiment/index.js:56
+msgid "Keeps sticky assignment scoped to this page and block instance only."
+msgstr "Zapamatovat přiřazení pouze pro tento blok na této stránce."
+
+#: build/blocks/experiment/index.js:56
+msgid "Experiment lifecycle"
+msgstr "Správa testu"
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Start a fresh experiment without deleting prior stats. The current content "
+"stays in place while new IDs begin a new history."
+msgstr ""
+"Začněte novou historii s novými ID. Obsah i starší statistiky zůstanou "
+"zachovány."
+
+#: build/blocks/experiment/index.js:56
+msgid "Start new experiment"
+msgstr "Spustit nový test"
+
+#: build/blocks/experiment/index.js:56
+msgid "Use current winner as new baseline"
+msgstr "Použít vítěze jako nový vzor"
+
+#: build/blocks/experiment/index.js:57
+#. translators: %s: variant key
+msgid "Current resolved winner: Variant %s."
+msgstr "Vítězí varianta %s."
+
+#: build/blocks/experiment/index.js:57
+msgid ""
+"Use current winner as new baseline becomes available after a manual or "
+"automatic winner resolves."
+msgstr "Po ručním či automatickém výběru lze vítěze použít jako vzor."
+
+#: build/blocks/experiment/index.js:57
+msgid "Variant structure"
+msgstr "Struktura variant"
+
+#: build/blocks/experiment/index.js:58
+#. translators: %s: variant key
+msgid ""
+"Variant %s is the current structure source. Matching blocks keep their "
+"target content when the block type and order line up."
+msgstr ""
+"Vzorem je varianta %s. Při shodě typu a pořadí bloků se cílový obsah "
+"zachová."
+
+#: build/blocks/experiment/index.js:59
+msgid "matches"
+msgstr "shoduje se"
+
+#: build/blocks/experiment/index.js:59
+msgid "differs"
+msgstr "liší se"
+
+#: build/blocks/experiment/index.js:59
+msgid ""
+"Missing blocks are filled from the active variant structure, and extra "
+"blocks are removed from the target variants."
+msgstr ""
+"Chybějící bloky se zkopírují z aktivní varianty a přebytečné bloky v cíli "
+"se odstraní."
+
+#: build/blocks/experiment/index.js:59
+msgid "Sync structure from active variant"
+msgstr "Převzít strukturu aktivní varianty"
+
+#: build/blocks/experiment/index.js:59
+msgid "Compare variants"
+msgstr "Porovnat varianty"
+
+#: build/blocks/experiment/index.js:60
+#. translators: %s: active variant key
+msgid "Comparing every variant against the active structure in Variant %s."
+msgstr "Porovnání všech variant se strukturou varianty %s."
+
+#: build/blocks/experiment/index.js:60
+msgid "All compared variants match the active baseline."
+msgstr "Všechny varianty odpovídají vzoru."
+
+#: build/blocks/experiment/index.js:60
+msgid "Open Variant structure"
+msgstr "Otevřít strukturu variant"
+
+#: build/blocks/experiment/index.js:61
+msgid "Active baseline"
+msgstr "Aktivní vzor"
+
+#: build/blocks/experiment/index.js:61
+msgid "Matches active baseline"
+msgstr "Odpovídá vzoru"
+
+#: build/blocks/experiment/index.js:62
+#. translators: %s: baseline field summary
+msgid "Baseline: %s"
+msgstr "Vzor · %s"
+
+#: build/blocks/experiment/index.js:63
+msgid "Sync structure now"
+msgstr "Synchronizovat strukturu"
+
+#: build/blocks/experiment/index.js:63
+msgid "Front-end Output"
+msgstr "Výstup na webu"
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"All versions are public. JavaScript requests a fresh assignment. Without "
+"it, visitors see A."
+msgstr ""
+"Všechny varianty jsou veřejné. JavaScript si vyžádá nové přiřazení. Bez něj "
+"se zobrazí A."
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"Compatibility mode. Keep every variant in the HTML with inactive versions "
+"hidden."
+msgstr "Režim kompatibility. Zachová všechny varianty v HTML a neaktivní skryje."
+
+#: build/blocks/experiment/index.js:63
+msgid "Recommended. Only the chosen variant is rendered into the front-end HTML."
+msgstr "Doporučeno. V HTML bude pouze vybraná varianta."
+
+#: build/blocks/experiment/index.js:63
+msgid "Labels & Hints"
+msgstr "Štítky a tipy"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show assignment label"
+msgstr "Zobrazit štítek přiřazení"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show the same assignment label in the editor preview and on the front end."
+msgstr "Stejný štítek v náhledu editoru i na webu."
+
+#: build/blocks/experiment/index.js:63
+msgid "Show assignment note in diagnostics"
+msgstr "Zobrazit přiřazení v diagnostice"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show winner note in diagnostics"
+msgstr "Zobrazit vítěze v diagnostice"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show query preview hints"
+msgstr "Zobrazit příklady parametrů náhledu"
+
+#: build/blocks/experiment/index.js:63
+msgid "Hide results"
+msgstr "Skrýt výsledky"
+
+#: build/blocks/experiment/index.js:63
+msgid "View results"
+msgstr "Zobrazit výsledky"
+
+#: build/blocks/experiment/index.js:63
+msgid "Sync now"
+msgstr "Synchronizovat"
+
+#: build/blocks/experiment/index.js:63
+msgid "Winner preview has no resolved variant yet."
+msgstr "Zatím není vítěz k zobrazení."
+
+#: build/blocks/experiment/index.js:63
+msgid "Quick-start templates"
+msgstr "Šablony pro rychlý start"
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"Choose a layout for all variants or add blocks below. Change one thing at a "
+"time, then replace the sample button links."
+msgstr ""
+"Vyberte rozvržení pro všechny varianty nebo přidejte bloky níže. Měňte "
+"jeden prvek po druhém a nahraďte ukázkové odkazy."
+
+#: build/blocks/experiment/block.json
+msgctxt "block title"
+msgid "A/B Test"
+msgstr "A/B test"
+
+#: build/blocks/variant/block.json
+msgctxt "block title"
+msgid "Variant"
+msgstr "Varianta"
+
+#: build/blocks/experiment/block.json
+msgctxt "block description"
+msgid ""
+"Compare two or three versions of a headline, button or section and measure "
+"clicks."
+msgstr "Porovnejte dvě nebo tři verze nadpisu, tlačítka či sekce a měřte kliknutí."
+
+#: build/blocks/variant/block.json
+msgctxt "block description"
+msgid "Internal variant block for the A/B Test block."
+msgstr "Vnitřní blok varianty A/B testu."
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "ab test"
+msgstr "A/B test"
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "experiment"
+msgstr "experiment"
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "split test"
+msgstr "rozdělený test"

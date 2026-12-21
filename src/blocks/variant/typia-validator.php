@@ -252,7 +252,10 @@ return new class {
 				$this->validateString($value, $attribute, $path, $errors);
 				return;
 			case 'number':
-				if (!$this->isNumber($value)) {
+				$allowsUint64String =
+					($attribute['typia']['constraints']['typeTag'] ?? null) === 'uint64' &&
+					$this->matchesUint64($value);
+				if (!$this->isNumber($value) && !$allowsUint64String) {
 					$errors[] = sprintf('%s must be number', $path);
 					return;
 				}
@@ -338,10 +341,16 @@ return new class {
 	{
 		$constraints = $attribute['typia']['constraints'] ?? [];
 
-		if (isset($constraints['minLength']) && is_int($constraints['minLength']) && strlen($value) < $constraints['minLength']) {
+		// Typia and JSON Schema measure string length in Unicode code points.
+		$length = preg_match_all('/./us', $value);
+		if ($length === false) {
+			$errors[] = sprintf('%s must be valid UTF-8', $path);
+			return;
+		}
+		if (isset($constraints['minLength']) && is_int($constraints['minLength']) && $length < $constraints['minLength']) {
 			$errors[] = sprintf('%s must be at least %d characters', $path, $constraints['minLength']);
 		}
-		if (isset($constraints['maxLength']) && is_int($constraints['maxLength']) && strlen($value) > $constraints['maxLength']) {
+		if (isset($constraints['maxLength']) && is_int($constraints['maxLength']) && $length > $constraints['maxLength']) {
 			$errors[] = sprintf('%s must be at most %d characters', $path, $constraints['maxLength']);
 		}
 		if (
@@ -464,7 +473,7 @@ return new class {
 			case 'int32':
 				return is_int($value) && $value >= -2147483648 && $value <= 2147483647;
 			case 'uint64':
-				return is_int($value) && $value >= 0;
+				return $this->matchesUint64($value);
 			case 'float':
 			case 'double':
 				return is_int($value) || is_float($value);
@@ -473,9 +482,26 @@ return new class {
 		}
 	}
 
+	private function matchesUint64($value): bool
+	{
+		if (is_int($value)) {
+			return $value >= 0;
+		}
+		if (!is_string($value) || $value === '' || !ctype_digit($value)) {
+			return false;
+		}
+		if (strlen($value) < 20) {
+			return true;
+		}
+		if (strlen($value) > 20) {
+			return false;
+		}
+		return strcmp($value, '18446744073709551615') <= 0;
+	}
+
 	private function matchesMultipleOf($value, $multipleOf): bool
 	{
-		if ($multipleOf == 0) {
+		if ($multipleOf === 0) {
 			return true;
 		}
 		if (is_int($value) && is_int($multipleOf)) {

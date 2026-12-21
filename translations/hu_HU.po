@@ -1,0 +1,1949 @@
+# Copyright (C) 2026 imjlk
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WPTypia A/B Test Block 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wptypia-ab-test-block\n"
+"Last-Translator: WPTypia A/B Test Block (AI-assisted draft)\n"
+"Language-Team: hu_HU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-21T14:38:01+00:00\n"
+"PO-Revision-Date: 2026-12-21 14:40+0000\n"
+"X-Generator: WPTypia A/B Test Block\n"
+"X-Domain: wptypia-ab-test-block\n"
+"Language: hu_HU\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#: wptypia-ab-test-block.php
+#. Plugin Name of the plugin
+msgid "WPTypia A/B Test Block"
+msgstr "WPTypia A/B Test Block"
+
+#: wptypia-ab-test-block.php
+#. Description of the plugin
+msgid ""
+"Compare two or three versions of a headline, button or section. See clicks "
+"and choose a winner in the block editor."
+msgstr ""
+"Hasonlítsa össze egy címsor, gomb vagy szakasz két vagy három változatát. A "
+"blokkszerkesztőben láthatja a kattintásokat és kiválaszthatja a nyertest."
+
+#: wptypia-ab-test-block.php
+#. Author of the plugin
+msgid "imjlk"
+msgstr "imjlk"
+
+#: wptypia-ab-test-block.php:83
+msgid "Newsletter button copy"
+msgstr "Hírlevélgomb felirata"
+
+#: wptypia-ab-test-block.php:85
+#: build/blocks/experiment/index.js:42
+msgid "What’s for dinner this week?"
+msgstr "Mi legyen a vacsora ezen a héten?"
+
+#: wptypia-ab-test-block.php:86
+#: build/blocks/experiment/index.js:42
+msgid ""
+"Every Sunday, get one seasonal recipe and a short shopping list in your "
+"inbox."
+msgstr ""
+"Minden vasárnap küldünk egy szezonális receptet és egy rövid "
+"bevásárlólistát e-mailben."
+
+#: wptypia-ab-test-block.php:88
+#: build/blocks/experiment/index.js:42
+msgid "Subscribe free"
+msgstr "Ingyenes feliratkozás"
+
+#: wptypia-ab-test-block.php:89
+#: build/blocks/experiment/index.js:42
+msgid "Send me the recipes"
+msgstr "Kérem a recepteket"
+
+#: includes/assignment.php:58
+#: includes/rest.php:131
+msgid "This experiment is no longer available."
+msgstr "Ez a teszt már nem érhető el."
+
+#: includes/delivery.php:243
+#: build/blocks/experiment/index.js:1
+msgid "traffic split"
+msgstr "forgalomelosztás"
+
+#: includes/delivery.php:247
+#: build/blocks/experiment/index.js:1
+msgid "preview override"
+msgstr "előnézeti választás"
+
+#: includes/delivery.php:250
+#: build/blocks/experiment/index.js:1
+msgid "locked winner"
+msgstr "rögzített nyertes"
+
+#: includes/delivery.php:253
+#: build/blocks/experiment/index.js:1
+#: build/blocks/experiment/index.js:28
+msgid "manual winner"
+msgstr "kézi választás"
+
+#: includes/delivery.php:256
+#: build/blocks/experiment/index.js:1
+msgid "automatic winner"
+msgstr "automatikus választás"
+
+#: includes/delivery.php:259
+#: build/blocks/experiment/index.js:1
+msgid "sticky assignment"
+msgstr "rögzített hozzárendelés"
+
+#: includes/delivery.php:265
+#: build/blocks/experiment/index.js:47
+#. translators: 1: experiment ID, 2: variant letter, 3: how this version was selected.
+msgid "%1$s: Variant %2$s (%3$s)"
+msgstr "%1$s · %2$s változat (%3$s)"
+
+#: includes/delivery.php:289
+msgid "No renderable variants were found for this experiment block."
+msgstr "A tesztnek nincs megjeleníthető változata."
+
+#: includes/delivery.php:297
+#. translators: 1: requested variant letter, 2: available variant letter.
+msgid "Requested Variant %1$s could not be rendered. Showing Variant %2$s instead."
+msgstr "A(z) %1$s változat nem jeleníthető meg. Helyette a(z) %2$s látható."
+
+#: includes/rest.php:66
+msgid "Missing REST schema."
+msgstr "Hiányzó REST-séma."
+
+#: includes/rest.php:205
+msgid "Save the experiment before evaluating it."
+msgstr "Értékelés előtt mentse a tesztet."
+
+#: includes/rest.php:212
+#: build/blocks/experiment/index.js:52
+msgid "Save your updated rules before evaluating them."
+msgstr "Először mentse a módosított szabályokat."
+
+#: includes/stats.php:103
+msgid "Failed to record the event."
+msgstr "Az esemény rögzítése nem sikerült."
+
+#: build/blocks/experiment/index.js:1
+msgid "Restore experiment"
+msgstr "Kísérlet visszaállítása"
+
+#: build/blocks/experiment/index.js:1
+msgid "Cannot restore here. Check block permissions and content."
+msgstr ""
+"Itt nem lehet visszaállítani. Ellenőrizd a blokk jogosultságait és "
+"tartalmát."
+
+#: build/blocks/experiment/index.js:1
+msgid "Replace the unchanged winner with the paused experiment? Save to confirm."
+msgstr ""
+"Lecseréled a változatlan győztest a szüneteltetett kísérletre? A "
+"megerősítéshez mentsd el."
+
+#: build/blocks/experiment/index.js:1
+msgid ""
+"The winner changed or is not unique. Append a paused copy without replacing "
+"content?"
+msgstr ""
+"A győztes megváltozott vagy több egyezés van. Hozzáadod a végéhez a "
+"szüneteltetett másolatot a tartalom megtartásával?"
+
+#: build/blocks/experiment/index.js:1
+#: build/blocks/experiment/index.js:11
+msgid "Cancel"
+msgstr "Mégse"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:8
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:21
+#: build/blocks/experiment/index.js:41
+#: build/blocks/experiment/index.js:42
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:59
+#: build/blocks/experiment/index.js:61
+#. translators: %s: variant key
+msgid "Variant %s"
+msgstr "%s változat"
+
+#: build/blocks/experiment/index.js:2
+msgid "Paid orders"
+msgstr "Kifizetett rendelések"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "WooCommerce product ID"
+msgstr "WooCommerce-termékazonosító"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "Variant"
+msgstr "Változat"
+
+#: build/blocks/experiment/index.js:2
+msgid "Purchase rate"
+msgstr "Vásárlási arány"
+
+#: build/blocks/experiment/index.js:2
+msgid "Net product sales"
+msgstr "A termék nettó árbevétele"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "CTR"
+msgstr "CTR"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:54
+msgid "Impressions"
+msgstr "Megjelenések"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "Clicks"
+msgstr "Kattintások"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:54
+msgid "Conversions"
+msgstr "Konverziók"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "Conversion rate"
+msgstr "Konverziós arány"
+
+#: build/blocks/experiment/index.js:2
+msgid "Daily results (UTC)"
+msgstr "Napi eredmények (UTC)"
+
+#: build/blocks/experiment/index.js:2
+msgid "Daily data"
+msgstr "Napi adatok"
+
+#: build/blocks/experiment/index.js:3
+#. translators: %s: variant key
+msgid "Manual winner is in use: Variant %s"
+msgstr "Kézi választás · %s változat"
+
+#: build/blocks/experiment/index.js:4
+#. translators: %s: variant key
+msgid "Winner locked to Variant %s"
+msgstr "Rögzített nyertes · %s változat"
+
+#: build/blocks/experiment/index.js:5
+#: build/blocks/experiment/index.js:10
+#. translators: %s: variant key
+msgid "Automatic winner candidate: Variant %s"
+msgstr "Automatikus jelölt · %s változat"
+
+#: build/blocks/experiment/index.js:5
+msgid "Automatic winner is off"
+msgstr "Automatikus választás kikapcsolva"
+
+#: build/blocks/experiment/index.js:5
+#: build/blocks/experiment/index.js:11
+msgid "Traffic split mismatch. New automatic decisions are on hold."
+msgstr ""
+"A forgalom eloszlása eltér a várttól. Az új automatikus döntések "
+"szünetelnek."
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversion rate intervals overlap. Keep testing."
+msgstr "A konverziós arányok intervallumai átfedik egymást. Folytasd a tesztet."
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversions exceed impressions. Check tracking."
+msgstr "Több a konverzió, mint a megjelenés. Ellenőrizd a mérést."
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversion rates are tied."
+msgstr "A konverziós arányok azonosak."
+
+#: build/blocks/experiment/index.js:5
+msgid "Manual winner is in use"
+msgstr "Kézzel kiválasztott nyertes aktív"
+
+#: build/blocks/experiment/index.js:5
+msgid "A locked winner is already set"
+msgstr "A nyertes már rögzítve van"
+
+#: build/blocks/experiment/index.js:5
+msgid "An automatic winner candidate is ready"
+msgstr "Van automatikus jelölt"
+
+#: build/blocks/experiment/index.js:5
+msgid "More active days needed"
+msgstr "Több aktív nap szükséges"
+
+#: build/blocks/experiment/index.js:5
+msgid "CTR intervals overlap. Keep testing."
+msgstr "A CTR-intervallumok átfedik egymást. Folytassa a tesztet."
+
+#: build/blocks/experiment/index.js:5
+msgid "Clicks exceed impressions. Check tracking before deciding."
+msgstr "Több a kattintás, mint a megjelenítés. Döntés előtt ellenőrizze a követést."
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: minimum data not met"
+msgstr "A minimumok még nem teljesültek"
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: tied CTR"
+msgstr "Azonos átkattintási arány"
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: not enough data"
+msgstr "Még nincs elég adat"
+
+#: build/blocks/experiment/index.js:6
+#. translators: %s: date and time
+msgid "Updated %s"
+msgstr "Frissítve %s"
+
+#: build/blocks/experiment/index.js:6
+msgid "No saved events yet"
+msgstr "Még nincs mentett esemény"
+
+#: build/blocks/experiment/index.js:7
+#. translators: 1: post count, 2: block instance count
+msgid "%1$d posts · %2$d block instances"
+msgstr "%1$d bejegyzés · %2$d blokkpéldány"
+
+#: build/blocks/experiment/index.js:9
+#. translators: 1: impression count, 2: click count, 3: ctr percentage
+msgid "%1$d impressions · %2$d clicks · %3$s CTR"
+msgstr "%1$d megjelenés · %2$d kattintás · %3$s CTR"
+
+#: build/blocks/experiment/index.js:10
+#: build/blocks/experiment/index.js:12
+msgid "Check the block settings."
+msgstr "Ellenőrizze a blokk beállításait."
+
+#: build/blocks/experiment/index.js:11
+#. translators: %d is the number of days in the reporting window.
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] "Elmúlt %d nap"
+msgstr[1] "Elmúlt %d nap"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:55
+msgid "Refreshing…"
+msgstr "Frissítés…"
+
+#: build/blocks/experiment/index.js:11
+msgid "Refresh results"
+msgstr "Eredmények frissítése"
+
+#: build/blocks/experiment/index.js:11
+msgid "Click-through rate"
+msgstr "Átkattintási arány"
+
+#: build/blocks/experiment/index.js:11
+msgid "Lift vs A"
+msgstr "Változás az A-hoz képest"
+
+#: build/blocks/experiment/index.js:11
+msgid "Conversion goal"
+msgstr "Konverziós cél"
+
+#: build/blocks/experiment/index.js:11
+msgid "Traffic check (SRM)"
+msgstr "Forgalommegosztás ellenőrzése (SRM)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Collecting data"
+msgstr "Adatgyűjtés"
+
+#: build/blocks/experiment/index.js:11
+msgid "No mismatch detected"
+msgstr "Nincs kimutatható eltérés"
+
+#: build/blocks/experiment/index.js:11
+msgid "New random impressions only"
+msgstr "Csak új véletlenszerű hozzárendelések megjelenései"
+
+#: build/blocks/experiment/index.js:11
+msgid "Expected"
+msgstr "Várt"
+
+#: build/blocks/experiment/index.js:11
+msgid "Observed"
+msgstr "Megfigyelt"
+
+#: build/blocks/experiment/index.js:11
+msgid "Active days"
+msgstr "Aktív napok"
+
+#: build/blocks/experiment/index.js:11
+msgid "Conversion rate intervals (95%)"
+msgstr "A konverziós arány intervallumai (95%)"
+
+#: build/blocks/experiment/index.js:11
+msgid "95% CTR intervals"
+msgstr "95%-os CTR-intervallumok"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Approximate Wilson ranges adjusted for all variants in this report. Repeat "
+"visits and repeated checks can affect reliability."
+msgstr ""
+"A jelentés összes változatára korrigált közelítő Wilson-intervallumok. Az "
+"ismételt látogatások és ellenőrzések befolyásolhatják a megbízhatóságot."
+
+#: build/blocks/experiment/index.js:11
+msgid "Publish the page to collect results. Preview links are excluded."
+msgstr "Az adatgyűjtéshez tegye közzé az oldalt. Az előnézet nem számít bele."
+
+#: build/blocks/experiment/index.js:11
+msgid "Mobile and tablet"
+msgstr "Mobiltelefon és táblagép"
+
+#: build/blocks/experiment/index.js:11
+msgid "Desktop"
+msgstr "Számítógép"
+
+#: build/blocks/experiment/index.js:11
+msgid "Signed in"
+msgstr "Bejelentkezve"
+
+#: build/blocks/experiment/index.js:11
+msgid "Signed out"
+msgstr "Kijelentkezve"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+msgid "A/B experiments"
+msgstr "A/B tesztek"
+
+#: build/blocks/experiment/index.js:11
+msgid "All"
+msgstr "Összes"
+
+#: build/blocks/experiment/index.js:11
+msgid "Running"
+msgstr "Fut"
+
+#: build/blocks/experiment/index.js:11
+msgid "Scheduled"
+msgstr "Ütemezve"
+
+#: build/blocks/experiment/index.js:11
+msgid "Paused"
+msgstr "Szünetel"
+
+#: build/blocks/experiment/index.js:11
+msgid "Ended"
+msgstr "Befejezve"
+
+#: build/blocks/experiment/index.js:11
+msgid "Unpublished"
+msgstr "Nincs közzétéve"
+
+#: build/blocks/experiment/index.js:11
+msgid "History"
+msgstr "Előzmények"
+
+#: build/blocks/experiment/index.js:11
+msgid "Search experiments"
+msgstr "Tesztek keresése"
+
+#: build/blocks/experiment/index.js:11
+msgid "Status"
+msgstr "Állapot"
+
+#: build/blocks/experiment/index.js:11
+msgid "Export CSV"
+msgstr "CSV exportálása"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:12
+msgid "WordPress returned an invalid report. Refresh the page and try again."
+msgstr ""
+"A WordPress érvénytelen jelentést adott vissza. Frissítse az oldalt, majd "
+"próbálja újra."
+
+#: build/blocks/experiment/index.js:11
+msgid "No experiments found."
+msgstr "Nincs találat."
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+msgid "Experiment"
+msgstr "Teszt"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:51
+msgid "Winner"
+msgstr "Nyertes"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "Winner metric"
+msgstr "A győztest meghatározó mutató"
+
+#: build/blocks/experiment/index.js:11
+msgid "Audience"
+msgstr "Célközönség"
+
+#: build/blocks/experiment/index.js:11
+msgid "All time"
+msgstr "Teljes időszak"
+
+#: build/blocks/experiment/index.js:11
+msgid "Previous"
+msgstr "Előző"
+
+#: build/blocks/experiment/index.js:11
+msgid "Next"
+msgstr "Következő"
+
+#: build/blocks/experiment/index.js:11
+msgid "Block"
+msgstr "Blokk"
+
+#: build/blocks/experiment/index.js:11
+msgid "Button CTA"
+msgstr "CTA-gomb"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML CTA"
+msgstr "CTA egyéni HTML-ben"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+msgid "Primary CTA"
+msgstr "Fő CTA"
+
+#: build/blocks/experiment/index.js:11
+msgid "Link CTA"
+msgstr "CTA-hivatkozás"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML link"
+msgstr "Egyéni HTML-hivatkozás"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML button"
+msgstr "Egyéni HTML-gomb"
+
+#: build/blocks/experiment/index.js:11
+msgid "Create A/B Test"
+msgstr "A/B teszt létrehozása"
+
+#: build/blocks/experiment/index.js:11
+msgid "Apply winner"
+msgstr "Győztes alkalmazása"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Only the selected blocks will remain. Save the post to archive this "
+"experiment."
+msgstr ""
+"Csak a kiválasztott blokkok maradnak meg. A teszt archiválásához mentsd a "
+"bejegyzést."
+
+#: build/blocks/experiment/index.js:11
+msgid "Sample size planner"
+msgstr "Mintanagyság tervezése"
+
+#: build/blocks/experiment/index.js:11
+msgid "Baseline (%)"
+msgstr "Kiinduló arány (%)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Target (%)"
+msgstr "Célarány (%)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Impressions per day"
+msgstr "Napi megjelenések"
+
+#: build/blocks/experiment/index.js:11
+msgid "Estimated end (UTC)"
+msgstr "Várható befejezés (UTC)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Allow more time in the schedule or evaluation window."
+msgstr "Hosszabbítsd meg a kísérletet vagy az értékelési időszakot."
+
+#: build/blocks/experiment/index.js:11
+msgid "Use two different rates between 0 and 100 and give every variant traffic."
+msgstr ""
+"Adj meg két különböző arányt 0 és 100 között, és rendelj forgalmat minden "
+"változathoz."
+
+#: build/blocks/experiment/index.js:11
+msgid "Fresh run estimate. Power 80%, confidence 95%. A winner may take longer."
+msgstr ""
+"Becslés új kísérlethez 80%-os statisztikai erővel és 95%-os megbízhatósági "
+"szinttel. A döntés több időt igényelhet."
+
+#: build/blocks/experiment/index.js:11
+msgid "Device"
+msgstr "Eszköz"
+
+#: build/blocks/experiment/index.js:11
+msgid "Login status"
+msgstr "Bejelentkezési állapot"
+
+#: build/blocks/experiment/index.js:11
+msgid "Referring domain"
+msgstr "Hivatkozó domain"
+
+#: build/blocks/experiment/index.js:11
+msgid "Test audience"
+msgstr "Célközönség tesztelése"
+
+#: build/blocks/experiment/index.js:11
+msgid "Excluded. A without tracking."
+msgstr "Kizárva. Az A változat követés nélkül jelenik meg."
+
+#: build/blocks/experiment/index.js:11
+msgid "Matches the audience."
+msgstr "Megfelel a célközönségnek."
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"All filters must match. Other visitors see A without tracking. Changing "
+"filters starts a new experiment."
+msgstr ""
+"Minden szűrőnek teljesülnie kell. A többi látogató az A változatot látja "
+"követés nélkül. A szűrők módosításával új kísérlet indul."
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Changing the product starts a new experiment. A one-hour cookie links "
+"impressions to checkout."
+msgstr ""
+"A termék módosításával új kísérlet indul. Egy óráig érvényes süti kapcsolja "
+"össze a megjelenéseket a rendeléssel."
+
+#: build/blocks/experiment/index.js:11
+msgid "Schedule and goals"
+msgstr "Ütemezés és célok"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Outside the schedule, tracking stops. Paused tests show A. Ended tests show "
+"the saved winner or A."
+msgstr ""
+"Az időszakon kívül a mérés szünetel. Szünetben az A, a teszt végén a "
+"mentett győztes vagy az A jelenik meg."
+
+#: build/blocks/experiment/index.js:11
+msgid "Start (UTC)"
+msgstr "Kezdés (UTC)"
+
+#: build/blocks/experiment/index.js:11
+msgid "End (UTC)"
+msgstr "Befejezés (UTC)"
+
+#: build/blocks/experiment/index.js:11
+msgid "End must be after start. Tracking is paused."
+msgstr "A befejezésnek a kezdés utánra kell esnie. A mérés szünetel."
+
+#: build/blocks/experiment/index.js:11
+msgid "Use a–z, 0–9, - or _. Changing the goal starts a new experiment."
+msgstr ""
+"Használható karakterek: a–z, 0–9, - és _. A cél módosításával új kísérlet "
+"indul."
+
+#: build/blocks/experiment/index.js:11
+msgid "Add this CSS class to a block on the confirmation page on this site."
+msgstr "Add ezt a CSS-osztályt a webhely visszaigazoló oldalának egyik blokkjához."
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:52
+msgid "Enable impression tracking to measure conversions."
+msgstr "A konverziók méréséhez kapcsold be a megjelenítések követését."
+
+#: build/blocks/experiment/index.js:11
+msgid "Traffic Allocation"
+msgstr "Forgalomelosztás"
+
+#: build/blocks/experiment/index.js:12
+#. translators: %s is a variant letter.
+msgid "Weight %s (%%)"
+msgstr "%s aránya (%%)"
+
+#: build/blocks/experiment/index.js:12
+msgid "Change one percentage and the other shares adjust to keep the total at 100%."
+msgstr "Ha módosít egy arányt, a többi úgy igazodik, hogy az összeg 100% maradjon."
+
+#: build/blocks/experiment/index.js:12
+msgid "Equalize weights"
+msgstr "Egyenlő elosztás"
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit a variant"
+msgstr "Változat szerkesztése"
+
+#: build/blocks/experiment/index.js:12
+msgid "Traffic allocation weights must sum to 100."
+msgstr "Az arányok összege 100 legyen."
+
+#: build/blocks/experiment/index.js:12
+msgid "Manual winner must match one of the active variants."
+msgstr "Válasszon nyertest az aktív változatok közül."
+
+#: build/blocks/experiment/index.js:12
+msgid "Preview query key is required."
+msgstr "Az előnézeti paraméter kötelező."
+
+#: build/blocks/experiment/index.js:12
+msgid "Block instance ID must be at least 8 characters."
+msgstr "A blokkpéldány azonosítója legalább 8 karakter legyen."
+
+#: build/blocks/experiment/index.js:12
+msgid "Check the reporting period and minimum counts."
+msgstr ""
+"Ellenőrizze a jelentési időszakot, valamint a megjelenítések és a "
+"kattintások minimális számát."
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s: CTA label
+msgid "Primary CTA: %s"
+msgstr "Fő CTA · %s"
+
+#: build/blocks/experiment/index.js:13
+msgid "Selected"
+msgstr "Kiválasztva"
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s: CTA label
+msgid "Fallback CTA: %s"
+msgstr "Tartalék CTA · %s"
+
+#: build/blocks/experiment/index.js:14
+#: build/blocks/experiment/index.js:33
+msgid "No CTA detected yet"
+msgstr "Nincs észlelt CTA"
+
+#: build/blocks/experiment/index.js:14
+msgid "Structure differs"
+msgstr "Eltérő szerkezet"
+
+#: build/blocks/experiment/index.js:14
+msgid "CTA differs"
+msgstr "Eltérő CTA"
+
+#: build/blocks/experiment/index.js:14
+msgid "Weight differs"
+msgstr "Eltérő arány"
+
+#: build/blocks/experiment/index.js:15
+#. translators: %s: missing baseline block labels
+msgid "Added from baseline: %s"
+msgstr "Hozzáadva a mintából · %s"
+
+#: build/blocks/experiment/index.js:16
+#. translators: 1: target variant key, 2: extra block labels
+msgid "Only in Variant %1$s: %2$s"
+msgstr "Csak a(z) %1$s változatban · %2$s"
+
+#: build/blocks/experiment/index.js:17
+#. translators: %s: desired order summary
+msgid "Order differs: %s"
+msgstr "Eltérő sorrend · %s"
+
+#: build/blocks/experiment/index.js:18
+#. translators: 1: block label, 2: nested summary
+msgid "Nested structure differs in %1$s: %2$s"
+msgstr "Eltérő belső szerkezet itt: %1$s · %2$s"
+
+#: build/blocks/experiment/index.js:18
+msgid "No nested baseline blocks"
+msgstr "Nincs beágyazott blokk a mintában"
+
+#: build/blocks/experiment/index.js:18
+msgid "Structure differs from the active baseline."
+msgstr "A szerkezet eltér az aktív mintától."
+
+#: build/blocks/experiment/index.js:18
+msgid "No blocks yet"
+msgstr "Még nincs blokk"
+
+#: build/blocks/experiment/index.js:18
+msgid "Shown in winner preview"
+msgstr "A nyertes előnézetében látható"
+
+#: build/blocks/experiment/index.js:18
+#: build/blocks/experiment/index.js:52
+msgid "Manual winner"
+msgstr "Kézi nyertes"
+
+#: build/blocks/experiment/index.js:18
+msgid "Automatic candidate"
+msgstr "Automatikus jelölt"
+
+#: build/blocks/experiment/index.js:18
+msgid "Locked winner"
+msgstr "Rögzített nyertes"
+
+#: build/blocks/experiment/index.js:19
+#. translators: 1: first variant label, 2: second variant label
+msgid "%1$s and %2$s"
+msgstr "%1$s és %2$s"
+
+#: build/blocks/experiment/index.js:20
+#. translators: 1: comma-separated variant labels, 2: final variant label
+msgid "%1$s, and %2$s"
+msgstr "%1$s és %2$s"
+
+#: build/blocks/experiment/index.js:22
+#. translators: 1: first variant key, 2: second variant key
+msgid "Variants %1$s and %2$s"
+msgstr "%1$s és %2$s változat"
+
+#: build/blocks/experiment/index.js:23
+#. translators: 1: comma-separated variant keys, 2: final variant key
+msgid "Variants %1$s, and %2$s"
+msgstr "%1$s és %2$s változat"
+
+#: build/blocks/experiment/index.js:24
+#. translators: 1: drifted variant key, 2: source variant key
+msgid "Variant %1$s differs from the active structure in Variant %2$s."
+msgstr "A(z) %1$s változat szerkezete eltér az aktív %2$s változatétól."
+
+#: build/blocks/experiment/index.js:25
+#. translators: 1: drifted variants summary, 2: source variant key
+msgid "%1$s differ from the active structure in Variant %2$s."
+msgstr "%1$s szerkezete eltér az aktív %2$s változatétól."
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:52
+msgid "Remove primary CTA"
+msgstr "Fő CTA jelölésének törlése"
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:52
+msgid "Mark as primary CTA"
+msgstr "Megjelölés fő CTA-ként"
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:31
+msgid "Selected block"
+msgstr "Kijelölt blokk"
+
+#: build/blocks/experiment/index.js:26
+#. translators: 1: active variant key, 2: weight summary
+msgid "Editing Variant %1$s in traffic mode. Delivery: %2$s."
+msgstr "A(z) %1$s változat szerkesztése forgalmi módban. Elosztás · %2$s."
+
+#: build/blocks/experiment/index.js:27
+#. translators: %s: variant key
+msgid "Winner preview is showing Variant %s."
+msgstr "A nyertes előnézete a(z) %s változatot mutatja."
+
+#: build/blocks/experiment/index.js:28
+#. translators: %s: winner reason summary
+msgid "Winner preview is enabled, but %s."
+msgstr "A nyertes előnézete aktív. %s."
+
+#: build/blocks/experiment/index.js:28
+msgid "automatic winner candidate"
+msgstr "Automatikus nyertesjelölt"
+
+#: build/blocks/experiment/index.js:28
+msgid "locked automatic winner"
+msgstr "Rögzített automatikus nyertes"
+
+#: build/blocks/experiment/index.js:29
+#. translators: 1: variant key, 2: preview source
+msgid "Previewing Variant %1$s from %2$s."
+msgstr "A(z) %1$s változat előnézete (%2$s)."
+
+#: build/blocks/experiment/index.js:30
+#. translators: %s: winner reason summary
+msgid "Winner preview is active. %s."
+msgstr "A nyertes előnézete aktív. %s."
+
+#: build/blocks/experiment/index.js:31
+#. translators: %s: variant key
+msgid "Previewing Variant %s in traffic mode."
+msgstr "A(z) %s változat előnézete forgalmi módban."
+
+#: build/blocks/experiment/index.js:31
+msgid "Manual winner preview"
+msgstr "A kézi nyertes előnézete"
+
+#: build/blocks/experiment/index.js:31
+msgid "Locked automatic winner"
+msgstr "Rögzített automatikus nyertes"
+
+#: build/blocks/experiment/index.js:31
+msgid "Automatic winner candidate"
+msgstr "Automatikus nyertesjelölt"
+
+#: build/blocks/experiment/index.js:31
+msgid "Sticky assignment for this experiment"
+msgstr "Rögzített hozzárendelés a teszthez"
+
+#: build/blocks/experiment/index.js:31
+msgid "Sticky assignment for this block"
+msgstr "Rögzített hozzárendelés a blokkhoz"
+
+#: build/blocks/experiment/index.js:32
+#. translators: 1: drifted variant key, 2: source variant key
+msgid "Variant %1$s differs from Variant %2$s."
+msgstr "A(z) %1$s változat eltér a(z) %2$s változattól."
+
+#: build/blocks/experiment/index.js:33
+#. translators: 1: drifted variants summary, 2: source variant key
+msgid "%1$s differ from Variant %2$s."
+msgstr "%1$s eltér a(z) %2$s változattól."
+
+#: build/blocks/experiment/index.js:33
+msgid "All variants match the active structure."
+msgstr "Minden változat szerkezete megegyezik."
+
+#: build/blocks/experiment/index.js:33
+msgid "Newsletter signup"
+msgstr "Hírlevél-feliratkozás"
+
+#: build/blocks/experiment/index.js:33
+msgid "Test different button labels on the same newsletter invitation."
+msgstr "Próbáljon ki több gombfeliratot ugyanabban a felhívásban."
+
+#: build/blocks/experiment/index.js:33
+msgid "Heading, body copy, and one primary CTA."
+msgstr "Címsor, szöveg és egy fő felhívás."
+
+#: build/blocks/experiment/index.js:33
+msgid "Headline + body + button"
+msgstr "Címsor + szöveg + gomb"
+
+#: build/blocks/experiment/index.js:33
+msgid "Hero-style message with supporting copy and one CTA."
+msgstr "Kiemelt üzenet kiegészítő szöveggel és egy CTA-val."
+
+#: build/blocks/experiment/index.js:33
+msgid "Hero CTA"
+msgstr "Kiemelt CTA"
+
+#: build/blocks/experiment/index.js:33
+msgid "Offer framing with pricing bullets and one CTA."
+msgstr "Ár és előnyök listája egy CTA-val."
+
+#: build/blocks/experiment/index.js:33
+msgid "Pricing / offer framing"
+msgstr "Ár és ajánlat"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:42
+msgid "Book a demo"
+msgstr "Bemutató foglalása"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:42
+msgid "Download the guide"
+msgstr "Útmutató letöltése"
+
+#: build/blocks/experiment/index.js:33
+msgid "Structure"
+msgstr "Szerkezet"
+
+#: build/blocks/experiment/index.js:33
+msgid "CTA"
+msgstr "CTA"
+
+#: build/blocks/experiment/index.js:33
+msgid "Weight"
+msgstr "Arány"
+
+#: build/blocks/experiment/index.js:33
+msgid "Relevance"
+msgstr "Jelentőség"
+
+#: build/blocks/experiment/index.js:33
+msgid "No special state"
+msgstr "Nincs különleges állapot"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:52
+msgid "Turn on both clicks and impressions in Tracking to evaluate automatically."
+msgstr ""
+"Az automatikus értékeléshez kapcsolja be a kattintások és megjelenések "
+"mérését."
+
+#: build/blocks/experiment/index.js:33
+msgid "No traffic allocated"
+msgstr "Nincs forgalom hozzárendelve"
+
+#: build/blocks/experiment/index.js:33
+msgid "Check empty or sample links."
+msgstr "Ellenőrizze az üres vagy minta hivatkozásokat."
+
+#: build/blocks/experiment/index.js:34
+#. translators: 1: variant key, 2: CTA label
+msgid "Primary CTA selected in Variant %1$s: %2$s."
+msgstr "A(z) %1$s változat fő CTA-ja · %2$s."
+
+#: build/blocks/experiment/index.js:34
+msgid "Selected CTA"
+msgstr "Kijelölt CTA"
+
+#: build/blocks/experiment/index.js:35
+#. translators: 1: variant key, 2: fallback CTA label
+msgid "No explicit CTA in Variant %1$s. Fallback tracking is active for %2$s."
+msgstr "A(z) %1$s változatban nincs kijelölt CTA. A mérés erre vonatkozik · %2$s."
+
+#: build/blocks/experiment/index.js:36
+#. translators: %s: variant key
+msgid "No explicit CTA in Variant %s, and no fallback link or button is ready yet."
+msgstr "A(z) %s változatban nincs CTA, tartalék hivatkozás vagy gomb."
+
+#: build/blocks/experiment/index.js:37
+#. translators: %s: variant key
+msgid "Click tracking is off for Variant %s."
+msgstr "A kattintásmérés ki van kapcsolva a(z) %s változatban."
+
+#: build/blocks/experiment/index.js:38
+#. translators: %s: variant key
+msgid "Variant %s CTA: Primary CTA selected"
+msgstr "%s változat · Fő CTA kijelölve"
+
+#: build/blocks/experiment/index.js:39
+#. translators: %s: variant key
+msgid "Variant %s CTA: Fallback tracking is active"
+msgstr "%s változat · Tartalék mérés aktív"
+
+#: build/blocks/experiment/index.js:40
+#. translators: %s: variant key
+msgid "Variant %s CTA: No CTA detected yet"
+msgstr "%s változat · Nincs CTA"
+
+#: build/blocks/experiment/index.js:40
+msgid "Click tracking is off"
+msgstr "Kattintásmérés kikapcsolva"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Manual"
+msgstr "Kézi"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Automatic"
+msgstr "Automatikus"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Off"
+msgstr "Ki"
+
+#: build/blocks/experiment/index.js:42
+msgid "None yet"
+msgstr "Még nincs"
+
+#: build/blocks/experiment/index.js:42
+msgid "Not reevaluated yet"
+msgstr "Még nem volt újraértékelés"
+
+#: build/blocks/experiment/index.js:42
+msgid "Get the Sunday letter"
+msgstr "Kérem a vasárnapi levelet"
+
+#: build/blocks/experiment/index.js:42
+msgid "Free shipping on your first order"
+msgstr "Ingyenes szállítás az első rendeléshez"
+
+#: build/blocks/experiment/index.js:42
+msgid "Checkout in one fast step"
+msgstr "Fizessen egyetlen lépésben"
+
+#: build/blocks/experiment/index.js:42
+msgid "Limited-time bonus for new customers"
+msgstr "Időszakos bónusz új vásárlóknak"
+
+#: build/blocks/experiment/index.js:42
+msgid "Explore free shipping"
+msgstr "Ingyenes szállítás részletei"
+
+#: build/blocks/experiment/index.js:42
+msgid "See one-click checkout"
+msgstr "Egykattintásos fizetés"
+
+#: build/blocks/experiment/index.js:42
+msgid "Unlock this week’s bonus"
+msgstr "Kérem a heti bónuszt"
+
+#: build/blocks/experiment/index.js:42
+msgid "Find your next weekend walk"
+msgstr "Találja meg a következő hétvégi séta útvonalát"
+
+#: build/blocks/experiment/index.js:42
+msgid "A quiet trail is closer than you think"
+msgstr "Egy csendes ösvény közelebb van, mint gondolná"
+
+#: build/blocks/experiment/index.js:42
+msgid "Where will you walk this Saturday?"
+msgstr "Merre sétál szombaton?"
+
+#: build/blocks/experiment/index.js:42
+msgid "A year of field guides for $60"
+msgstr "Egy évnyi túrakalauz 60 dollárért"
+
+#: build/blocks/experiment/index.js:42
+msgid "Get every field guide for $5 a month"
+msgstr "Az összes túrakalauz havi 5 dollárért"
+
+#: build/blocks/experiment/index.js:42
+msgid "Twelve new field guides, one annual pass"
+msgstr "Tizenkét új útikalauz egy éves bérlettel"
+
+#: build/blocks/experiment/index.js:42
+msgid "See how it works"
+msgstr "Nézd meg, hogyan működik"
+
+#: build/blocks/experiment/index.js:42
+msgid "Bring a question to a free 15-minute demo."
+msgstr "Kérdezz az ingyenes 15 perces bemutatón."
+
+#: build/blocks/experiment/index.js:42
+msgid "Choose a time"
+msgstr "Időpont kiválasztása"
+
+#: build/blocks/experiment/index.js:42
+msgid "Reserve my spot"
+msgstr "Helyfoglalás"
+
+#: build/blocks/experiment/index.js:42
+msgid "Every route includes a printable map."
+msgstr "Minden útvonalhoz nyomtatható térkép jár."
+
+#: build/blocks/experiment/index.js:42
+msgid "Get the free guide"
+msgstr "Ingyenes útmutató kérése"
+
+#: build/blocks/experiment/index.js:42
+msgid "Plan my walk"
+msgstr "Séta tervezése"
+
+#: build/blocks/experiment/index.js:42
+msgid "Pick a trail by distance, elevation or travel time."
+msgstr "Válasszon útvonalat távolság, szintkülönbség vagy menetidő alapján."
+
+#: build/blocks/experiment/index.js:42
+msgid "Find a trail"
+msgstr "Útvonal keresése"
+
+#: build/blocks/experiment/index.js:42
+msgid "Billed annually at $60. Cancel before renewal."
+msgstr "Évi 60 dollár. Megújítás előtt lemondható."
+
+#: build/blocks/experiment/index.js:42
+msgid "One new guide each month"
+msgstr "Havonta egy új útikalauz"
+
+#: build/blocks/experiment/index.js:42
+msgid "Printable trail maps"
+msgstr "Nyomtatható túratérképek"
+
+#: build/blocks/experiment/index.js:42
+msgid "Access to the archive"
+msgstr "Hozzáférés az archívumhoz"
+
+#: build/blocks/experiment/index.js:42
+msgid "Choose the annual pass"
+msgstr "Éves bérlet választása"
+
+#: build/blocks/experiment/index.js:42
+msgid "Browse the latest arrivals and choose your first pair."
+msgstr "Nézze meg az újdonságokat és válassza ki az első párt."
+
+#: build/blocks/experiment/index.js:43
+#. translators: %s: variant label
+msgid "Add content for Variant %s"
+msgstr "Adjon tartalmat a(z) %s változathoz"
+
+#: build/blocks/experiment/index.js:44
+#. translators: 1: fallback variant key, 2: comma-separated missing variant keys
+msgid ""
+"Saved content was missing Variant %2$s. The editor rebuilt the expected "
+"slots, and front-end output would fall back to Variant %1$s until you save "
+"this repaired block."
+msgstr "A hiányzó %2$s változat helyreállt. Mentésig a(z) %1$s változat jelenik meg."
+
+#: build/blocks/experiment/index.js:45
+#. translators: %s: fallback variant key
+msgid ""
+"Saved content was out of sync with the expected variant structure. The "
+"editor rebuilt the slots, and front-end output would currently fall back to "
+"Variant %s until you save the repaired block."
+msgstr "A szerkezet javítva. Mentésig a(z) %s változat látható."
+
+#: build/blocks/experiment/index.js:45
+msgid ""
+"Saved content did not contain a renderable variant block. The editor "
+"rebuilt the expected slots; save the post to restore front-end output."
+msgstr ""
+"Nem volt megjeleníthető változat. A helyreállított változatok "
+"megjelenítéséhez mentse a bejegyzést."
+
+#: build/blocks/experiment/index.js:45
+msgid "Unable to load stats."
+msgstr "A statisztikák nem tölthetők be."
+
+#: build/blocks/experiment/index.js:46
+#. translators: 1: query key, 2: experiment id
+msgid "Preview hints: ?%1$s=b or ?abtest=%2$s:b"
+msgstr "Előnézet · ?%1$s=b vagy ?abtest=%2$s:b"
+
+#: build/blocks/experiment/index.js:46
+msgid "No tracked events yet"
+msgstr "Még nincs rögzített esemény"
+
+#: build/blocks/experiment/index.js:46
+#: build/blocks/experiment/index.js:55
+msgid "Winner preview"
+msgstr "Nyertes előnézete"
+
+#: build/blocks/experiment/index.js:46
+#: build/blocks/experiment/index.js:55
+msgid "Traffic mode"
+msgstr "Forgalmi mód"
+
+#: build/blocks/experiment/index.js:46
+msgid "Winner preview (no resolved winner yet)"
+msgstr "Nyertes előnézete (még nincs döntés)"
+
+#: build/blocks/experiment/index.js:47
+msgid "Remember across this experiment"
+msgstr "Megjegyzés a teljes teszthez"
+
+#: build/blocks/experiment/index.js:47
+msgid "Remember for this block"
+msgstr "Megjegyzés a blokkhoz"
+
+#: build/blocks/experiment/index.js:47
+msgid "Recalculate on each page load"
+msgstr "Újraszámítás minden betöltéskor"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Shared page cache"
+msgstr "Megosztott oldalgyorsítótár"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Keep all variants in HTML"
+msgstr "Minden változat maradjon a HTML-ben"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Only render chosen variant"
+msgstr "Csak a kiválasztott változat jelenjen meg"
+
+#: build/blocks/experiment/index.js:47
+msgid "Could not find the active variant to use as the structure source."
+msgstr "Nem található aktív változat a szerkezet átvételéhez."
+
+#: build/blocks/experiment/index.js:48
+#. translators: %s: missing variant labels
+msgid "Could not sync structure because %s is missing from the editor tree."
+msgstr "Sikertelen szinkronizálás, mert %s hiányzik a szerkesztőből."
+
+#: build/blocks/experiment/index.js:49
+#. translators: %s: target variants
+msgid "Synced structure to %s."
+msgstr "A szerkezet szinkronizálva · %s."
+
+#: build/blocks/experiment/index.js:49
+msgid "No structural differences found."
+msgstr "Nincs szerkezeti eltérés."
+
+#: build/blocks/experiment/index.js:49
+msgid "Remove Variant C?"
+msgstr "Eltávolítja a C változatot?"
+
+#: build/blocks/experiment/index.js:49
+msgid ""
+"This removes the blocks inside C. Existing analytics will stay in the "
+"database."
+msgstr "A C blokkjai törlődnek. A korábbi statisztikák az adatbázisban maradnak."
+
+#: build/blocks/experiment/index.js:49
+msgid "Keep C"
+msgstr "C megtartása"
+
+#: build/blocks/experiment/index.js:49
+#: build/blocks/experiment/index.js:51
+msgid "Remove C"
+msgstr "C eltávolítása"
+
+#: build/blocks/experiment/index.js:50
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:63
+#. translators: %s: variant key
+msgid "Edit Variant %s"
+msgstr "%s változat szerkesztése"
+
+#: build/blocks/experiment/index.js:51
+msgid "Preview traffic mode"
+msgstr "Forgalmi mód előnézete"
+
+#: build/blocks/experiment/index.js:51
+msgid "Traffic"
+msgstr "Forgalom"
+
+#: build/blocks/experiment/index.js:51
+msgid "Preview winner mode"
+msgstr "Nyertes mód előnézete"
+
+#: build/blocks/experiment/index.js:51
+msgid "Toggle assignment label"
+msgstr "Hozzárendelési címke váltása"
+
+#: build/blocks/experiment/index.js:51
+msgid "Assignment"
+msgstr "Kiosztás"
+
+#: build/blocks/experiment/index.js:51
+msgid "Toggle primary CTA"
+msgstr "Fő CTA váltása"
+
+#: build/blocks/experiment/index.js:51
+msgid "Open quick summary and actions"
+msgstr "Összegzés és műveletek megnyitása"
+
+#: build/blocks/experiment/index.js:51
+msgid "More"
+msgstr "Továbbiak"
+
+#: build/blocks/experiment/index.js:51
+msgid "Actions"
+msgstr "Műveletek"
+
+#: build/blocks/experiment/index.js:51
+msgid "Add C"
+msgstr "C hozzáadása"
+
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:55
+msgid "Refresh stats"
+msgstr "Statisztika frissítése"
+
+#: build/blocks/experiment/index.js:51
+msgid "Starter templates"
+msgstr "Kezdősablonok"
+
+#: build/blocks/experiment/index.js:51
+msgid "Variant tools"
+msgstr "Változateszközök"
+
+#: build/blocks/experiment/index.js:52
+#. translators: %s: variant key
+msgid "Copy active variant to %s"
+msgstr "Aktív változat másolása ide · %s"
+
+#: build/blocks/experiment/index.js:52
+msgid "Swap A and B"
+msgstr "A és B felcserélése"
+
+#: build/blocks/experiment/index.js:52
+msgid "Quick summary"
+msgstr "Összegzés"
+
+#: build/blocks/experiment/index.js:52
+msgid "Experiment label"
+msgstr "Teszt neve"
+
+#: build/blocks/experiment/index.js:52
+#: build/blocks/experiment/index.js:56
+msgid "Experiment ID"
+msgstr "Tesztazonosító"
+
+#: build/blocks/experiment/index.js:52
+msgid "Sticky behavior"
+msgstr "Kiosztás megjegyzése"
+
+#: build/blocks/experiment/index.js:52
+#: build/blocks/experiment/index.js:63
+msgid "Front-end output"
+msgstr "Megjelenés a webhelyen"
+
+#: build/blocks/experiment/index.js:52
+msgid "Open diagnostics"
+msgstr "Diagnosztika megnyitása"
+
+#: build/blocks/experiment/index.js:52
+msgid "General"
+msgstr "Általános"
+
+#: build/blocks/experiment/index.js:52
+msgid "Readable name shown in the editor and Diagnostics."
+msgstr "A szerkesztőben és a diagnosztikában látható név."
+
+#: build/blocks/experiment/index.js:52
+msgid "Variant count"
+msgstr "Változatok száma"
+
+#: build/blocks/experiment/index.js:52
+msgid "A/B"
+msgstr "A/B"
+
+#: build/blocks/experiment/index.js:52
+msgid "A/B/C"
+msgstr "A/B/C"
+
+#: build/blocks/experiment/index.js:52
+msgid "Experiment checks"
+msgstr "Kísérlet ellenőrzése"
+
+#: build/blocks/experiment/index.js:52
+msgid "No setup issues found."
+msgstr "Nem található beállítási probléma."
+
+#: build/blocks/experiment/index.js:52
+msgid "Exclude this page from shared caches before testing."
+msgstr "A teszt előtt zárja ki ezt az oldalt a megosztott gyorsítótárakból."
+
+#: build/blocks/experiment/index.js:52
+msgid "Winning Rules"
+msgstr "Kiválasztási szabályok"
+
+#: build/blocks/experiment/index.js:52
+msgid "Winner mode"
+msgstr "Kiválasztás módja"
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"Each variant must meet all minimums. Overlapping intervals keep the test "
+"running. Unlock to keep splitting traffic."
+msgstr ""
+"Minden változatnak el kell érnie az összes minimumot. Átfedő intervallumok "
+"esetén a teszt folytatódik. A forgalom további elosztásához kapcsolja ki a "
+"rögzítést."
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum impressions per variant"
+msgstr "Legkevesebb megjelenés változatonként"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum conversions per variant"
+msgstr "Konverziók minimális száma változatonként"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum clicks per variant"
+msgstr "Legkevesebb kattintás változatonként"
+
+#: build/blocks/experiment/index.js:52
+msgid "Evaluation window (days)"
+msgstr "Értékelési időszak (nap)"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum active days per variant (UTC)"
+msgstr "Aktív napok minimális száma változatonként (UTC)"
+
+#: build/blocks/experiment/index.js:52
+msgid "Lock winner after selection"
+msgstr "Nyertes rögzítése a választás után"
+
+#: build/blocks/experiment/index.js:52
+msgid "Unable to reevaluate the automatic winner."
+msgstr "Nem sikerült újraértékelni az automatikus nyertest."
+
+#: build/blocks/experiment/index.js:52
+msgid "Reevaluating…"
+msgstr "Újraértékelés…"
+
+#: build/blocks/experiment/index.js:52
+msgid "Reevaluate now"
+msgstr "Újraértékelés most"
+
+#: build/blocks/experiment/index.js:52
+msgid "Use candidate as manual winner"
+msgstr "Jelölt kiválasztása kézzel"
+
+#: build/blocks/experiment/index.js:52
+msgid "Return to automatic winner"
+msgstr "Vissza az automatikus választáshoz"
+
+#: build/blocks/experiment/index.js:52
+msgid "Tracking"
+msgstr "Mérés"
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"An impression needs half the visible area for one second. An earlier CTA "
+"click also counts as an impression."
+msgstr ""
+"Egy megjelenítéshez a képernyőre férő terület felének egy másodpercig "
+"látszania kell. A korábbi CTA-kattintás is megjelenítésnek számít."
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"Clicks record the first primary CTA click per page. Mark a CTA from the "
+"editor when a button or link block is selected. Custom HTML can still use "
+"data-abtest-cta manually. Without an explicit marker, links and buttons "
+"fall back automatically."
+msgstr ""
+"Oldalanként a fő CTA első kattintása számít. Jelöljön meg egy gombot vagy "
+"hivatkozást, vagy használja a data-abtest-cta attribútumot az egyéni "
+"HTML-ben. Jelölés nélkül a hivatkozások és a gombok számítanak."
+
+#: build/blocks/experiment/index.js:53
+#. translators: 1: block label, 2: variant key
+msgid "Current selection: %1$s in Variant %2$s."
+msgstr "Kijelölve · %1$s a(z) %2$s változatban."
+
+#: build/blocks/experiment/index.js:53
+msgid ""
+"Select a button or link block inside a variant to mark it as the primary "
+"CTA."
+msgstr "Jelöljön ki a változatban egy gombot vagy hivatkozást fő CTA-ként."
+
+#: build/blocks/experiment/index.js:53
+msgid "Track impressions"
+msgstr "Megjelenések mérése"
+
+#: build/blocks/experiment/index.js:53
+msgid "Track clicks"
+msgstr "Kattintások mérése"
+
+#: build/blocks/experiment/index.js:53
+msgid "Share aggregate stats with visitors"
+msgstr "Összesítések megosztása a látogatókkal"
+
+#: build/blocks/experiment/index.js:53
+msgid ""
+"Include block and experiment totals in public event responses and enabled "
+"analytics layers."
+msgstr ""
+"A blokk és a teszt összesítése bekerül a nyilvános eseményválaszokba és az "
+"aktív elemzési rétegekbe."
+
+#: build/blocks/experiment/index.js:53
+msgid "Dispatch browser events"
+msgstr "Böngészőesemények küldése"
+
+#: build/blocks/experiment/index.js:53
+msgid "Push to window.kexpLayer"
+msgstr "Küldés a window.kexpLayer rétegbe"
+
+#: build/blocks/experiment/index.js:53
+msgid "Push to window.dataLayer"
+msgstr "Küldés a window.dataLayer rétegbe"
+
+#: build/blocks/experiment/index.js:53
+msgid "Emit Clarity hook"
+msgstr "Clarity-horog meghívása"
+
+#: build/blocks/experiment/index.js:53
+msgid "Diagnostics"
+msgstr "Diagnosztika"
+
+#: build/blocks/experiment/index.js:53
+msgid "This block"
+msgstr "Ez a blokk"
+
+#: build/blocks/experiment/index.js:53
+msgid "This experiment"
+msgstr "Ez a teszt"
+
+#: build/blocks/experiment/index.js:53
+msgid "Automatic winner"
+msgstr "Automatikus nyertes"
+
+#: build/blocks/experiment/index.js:53
+msgid "Mode"
+msgstr "Mód"
+
+#: build/blocks/experiment/index.js:53
+msgid "Reason"
+msgstr "Ok"
+
+#: build/blocks/experiment/index.js:53
+msgid "Current winner"
+msgstr "Jelenlegi nyertes"
+
+#: build/blocks/experiment/index.js:53
+msgid "Last reevaluated"
+msgstr "Utolsó újraértékelés"
+
+#: build/blocks/experiment/index.js:54
+msgid "Eligible"
+msgstr "Megfelel"
+
+#: build/blocks/experiment/index.js:54
+msgid "Waiting"
+msgstr "Várakozik"
+
+#: build/blocks/experiment/index.js:55
+#. translators: 1: impressions current, 2: impressions required, 3: clicks current, 4: clicks required, 5: ctr percentage
+msgid "Impressions %1$d / %2$d, clicks %3$d / %4$d, CTR %5$s"
+msgstr "Megjelenések %1$d / %2$d, kattintások %3$d / %4$d, CTR %5$s"
+
+#: build/blocks/experiment/index.js:55
+msgid "Current state"
+msgstr "Aktuális állapot"
+
+#: build/blocks/experiment/index.js:55
+msgid "Preview mode"
+msgstr "Előnézeti mód"
+
+#: build/blocks/experiment/index.js:55
+msgid "Assignment source"
+msgstr "Hozzárendelés forrása"
+
+#: build/blocks/experiment/index.js:55
+msgid "Winner state"
+msgstr "Nyertes állapota"
+
+#: build/blocks/experiment/index.js:55
+msgid "Last stats update"
+msgstr "Utolsó frissítés"
+
+#: build/blocks/experiment/index.js:55
+msgid "Winner preview is active, but no resolved winner is available yet."
+msgstr "Az előnézet aktív, de még nincs nyertes."
+
+#: build/blocks/experiment/index.js:55
+msgid ""
+"No tracked events yet. Once front-end impressions or clicks are counted, "
+"stats will appear here."
+msgstr ""
+"Még nincs esemény. A statisztikák az első megjelenések vagy kattintások "
+"után láthatók."
+
+#: build/blocks/experiment/index.js:55
+msgid "Notes"
+msgstr "Megjegyzések"
+
+#: build/blocks/experiment/index.js:55
+msgid "Preview"
+msgstr "Előnézet"
+
+#: build/blocks/experiment/index.js:55
+msgid ""
+"Traffic mode edits one variant at a time. Winner preview lets you inspect "
+"the resolved winner without changing saved settings."
+msgstr ""
+"Forgalmi módban egyszerre egy változatot szerkeszthet. A nyertes előnézete "
+"nem módosítja a mentett beállításokat."
+
+#: build/blocks/experiment/index.js:55
+msgid "Open the published version in a new tab without recording this experiment."
+msgstr "A közzétett oldal megnyitása új lapon a látogatás mérése nélkül."
+
+#: build/blocks/experiment/index.js:56
+#. translators: %s is the variant letter.
+msgid "Preview %s"
+msgstr "%s előnézete"
+
+#: build/blocks/experiment/index.js:56
+msgid "Winner preview has no resolved variant to show yet."
+msgstr "Még nincs megjeleníthető nyertes."
+
+#: build/blocks/experiment/index.js:56
+msgid "Experiment Identity"
+msgstr "Teszt azonosítása"
+
+#: build/blocks/experiment/index.js:56
+msgid "Done editing ID"
+msgstr "Szerkesztés befejezése"
+
+#: build/blocks/experiment/index.js:56
+msgid "Edit Experiment ID"
+msgstr "Tesztazonosító szerkesztése"
+
+#: build/blocks/experiment/index.js:56
+msgid "Copied"
+msgstr "Másolva"
+
+#: build/blocks/experiment/index.js:56
+msgid "Copy ID"
+msgstr "Azonosító másolása"
+
+#: build/blocks/experiment/index.js:56
+msgid "Could not copy the Experiment ID. Try selecting the value manually."
+msgstr "Nem sikerült a másolás. Jelölje ki kézzel az értéket."
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Use lowercase letters, numbers, underscores or hyphens. A new ID starts "
+"fresh block counters."
+msgstr ""
+"Kisbetűt, számot, aláhúzást vagy kötőjelet használjon. Új azonosítóval új "
+"számlálók indulnak."
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Changing the Experiment ID after stats exist will split future tracking "
+"into a new experiment history. Only change it when you intentionally want a "
+"different grouping key."
+msgstr ""
+"Ha a mérés kezdete után módosítja az azonosítót, az új események külön "
+"előzményekbe kerülnek. Csak új csoportosításhoz módosítsa."
+
+#: build/blocks/experiment/index.js:56
+msgid "Preview query key"
+msgstr "Előnézeti paraméter"
+
+#: build/blocks/experiment/index.js:56
+msgid "Supports both ?your_key=b and ?abtest=experimentId:b."
+msgstr "Használható a ?your_key=b és a ?abtest=experimentId:b alak."
+
+#: build/blocks/experiment/index.js:56
+msgid "Sticky assignment"
+msgstr "Rögzített hozzárendelés"
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Keeps the assigned variant stable for the current browser using a "
+"first-party cookie."
+msgstr "A webhely saját sütije megjegyzi a változatot ebben a böngészőben."
+
+#: build/blocks/experiment/index.js:56
+msgid "Weighted random is recalculated on every page load."
+msgstr "Minden betöltéskor új súlyozott sorsolás történik."
+
+#: build/blocks/experiment/index.js:56
+msgid "Sticky scope"
+msgstr "Hozzárendelés hatóköre"
+
+#: build/blocks/experiment/index.js:56
+msgid "Page block"
+msgstr "Oldalblokk"
+
+#: build/blocks/experiment/index.js:56
+msgid "Shared experiment"
+msgstr "Közös teszt"
+
+#: build/blocks/experiment/index.js:56
+msgid "Shares one sticky assignment across every page using the same Experiment ID."
+msgstr "Azonos tesztazonosítójú oldalakon ugyanaz a változat jelenik meg."
+
+#: build/blocks/experiment/index.js:56
+msgid "Keeps sticky assignment scoped to this page and block instance only."
+msgstr "A kiosztás csak ezen az oldalon, ebben a blokkban marad meg."
+
+#: build/blocks/experiment/index.js:56
+msgid "Experiment lifecycle"
+msgstr "Teszt kezelése"
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Start a fresh experiment without deleting prior stats. The current content "
+"stays in place while new IDs begin a new history."
+msgstr ""
+"Új azonosítókkal új előzmények indulnak. A tartalom és a régi statisztikák "
+"megmaradnak."
+
+#: build/blocks/experiment/index.js:56
+msgid "Start new experiment"
+msgstr "Új teszt indítása"
+
+#: build/blocks/experiment/index.js:56
+msgid "Use current winner as new baseline"
+msgstr "A nyertes használata új mintaként"
+
+#: build/blocks/experiment/index.js:57
+#. translators: %s: variant key
+msgid "Current resolved winner: Variant %s."
+msgstr "A jelenlegi nyertes a(z) %s változat."
+
+#: build/blocks/experiment/index.js:57
+msgid ""
+"Use current winner as new baseline becomes available after a manual or "
+"automatic winner resolves."
+msgstr "Kézi vagy automatikus választás után a nyertes mintaként használható."
+
+#: build/blocks/experiment/index.js:57
+msgid "Variant structure"
+msgstr "Változatok szerkezete"
+
+#: build/blocks/experiment/index.js:58
+#. translators: %s: variant key
+msgid ""
+"Variant %s is the current structure source. Matching blocks keep their "
+"target content when the block type and order line up."
+msgstr ""
+"A(z) %s változat a minta. Azonos blokktípus és sorrend esetén a cél "
+"tartalma megmarad."
+
+#: build/blocks/experiment/index.js:59
+msgid "matches"
+msgstr "egyezik"
+
+#: build/blocks/experiment/index.js:59
+msgid "differs"
+msgstr "eltér"
+
+#: build/blocks/experiment/index.js:59
+msgid ""
+"Missing blocks are filled from the active variant structure, and extra "
+"blocks are removed from the target variants."
+msgstr ""
+"A hiányzó blokkok az aktív változatból kerülnek át, a célban lévő "
+"felesleges blokkok törlődnek."
+
+#: build/blocks/experiment/index.js:59
+msgid "Sync structure from active variant"
+msgstr "Aktív szerkezet átvétele"
+
+#: build/blocks/experiment/index.js:59
+msgid "Compare variants"
+msgstr "Változatok összehasonlítása"
+
+#: build/blocks/experiment/index.js:60
+#. translators: %s: active variant key
+msgid "Comparing every variant against the active structure in Variant %s."
+msgstr "Minden változat összevetése a(z) %s változat szerkezetével."
+
+#: build/blocks/experiment/index.js:60
+msgid "All compared variants match the active baseline."
+msgstr "Minden változat egyezik a mintával."
+
+#: build/blocks/experiment/index.js:60
+msgid "Open Variant structure"
+msgstr "Változatok szerkezetének megnyitása"
+
+#: build/blocks/experiment/index.js:61
+msgid "Active baseline"
+msgstr "Aktív minta"
+
+#: build/blocks/experiment/index.js:61
+msgid "Matches active baseline"
+msgstr "Egyezik a mintával"
+
+#: build/blocks/experiment/index.js:62
+#. translators: %s: baseline field summary
+msgid "Baseline: %s"
+msgstr "Minta · %s"
+
+#: build/blocks/experiment/index.js:63
+msgid "Sync structure now"
+msgstr "Szerkezet szinkronizálása"
+
+#: build/blocks/experiment/index.js:63
+msgid "Front-end Output"
+msgstr "Megjelenés a webhelyen"
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"All versions are public. JavaScript requests a fresh assignment. Without "
+"it, visitors see A."
+msgstr ""
+"Minden változat nyilvános. A JavaScript új hozzárendelést kér. Enélkül az A "
+"látható."
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"Compatibility mode. Keep every variant in the HTML with inactive versions "
+"hidden."
+msgstr ""
+"Kompatibilitási mód. A HTML minden változatot tartalmaz, az inaktívak "
+"rejtve maradnak."
+
+#: build/blocks/experiment/index.js:63
+msgid "Recommended. Only the chosen variant is rendered into the front-end HTML."
+msgstr "Ajánlott. Csak a kiválasztott változat kerül a HTML-be."
+
+#: build/blocks/experiment/index.js:63
+msgid "Labels & Hints"
+msgstr "Címkék és tippek"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show assignment label"
+msgstr "Kiosztási címke megjelenítése"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show the same assignment label in the editor preview and on the front end."
+msgstr "Ugyanaz a címke jelenik meg az előnézetben és a webhelyen."
+
+#: build/blocks/experiment/index.js:63
+msgid "Show assignment note in diagnostics"
+msgstr "Kiosztás megjelenítése a diagnosztikában"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show winner note in diagnostics"
+msgstr "Nyertes megjelenítése a diagnosztikában"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show query preview hints"
+msgstr "Előnézeti paraméterek megjelenítése"
+
+#: build/blocks/experiment/index.js:63
+msgid "Hide results"
+msgstr "Eredmények elrejtése"
+
+#: build/blocks/experiment/index.js:63
+msgid "View results"
+msgstr "Eredmények"
+
+#: build/blocks/experiment/index.js:63
+msgid "Sync now"
+msgstr "Szinkronizálás"
+
+#: build/blocks/experiment/index.js:63
+msgid "Winner preview has no resolved variant yet."
+msgstr "Még nincs megjeleníthető nyertes."
+
+#: build/blocks/experiment/index.js:63
+msgid "Quick-start templates"
+msgstr "Gyorsindító sablonok"
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"Choose a layout for all variants or add blocks below. Change one thing at a "
+"time, then replace the sample button links."
+msgstr ""
+"Válasszon közös elrendezést vagy adjon hozzá blokkokat alább. Egyszerre egy "
+"dolgot változtasson, és cserélje le a mintahivatkozásokat."
+
+#: build/blocks/experiment/block.json
+msgctxt "block title"
+msgid "A/B Test"
+msgstr "A/B teszt"
+
+#: build/blocks/variant/block.json
+msgctxt "block title"
+msgid "Variant"
+msgstr "Változat"
+
+#: build/blocks/experiment/block.json
+msgctxt "block description"
+msgid ""
+"Compare two or three versions of a headline, button or section and measure "
+"clicks."
+msgstr "Hasonlítsa össze két vagy három címsor, gomb vagy szakasz kattintásait."
+
+#: build/blocks/variant/block.json
+msgctxt "block description"
+msgid "Internal variant block for the A/B Test block."
+msgstr "Az A/B teszt változatainak belső blokkja."
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "ab test"
+msgstr "A/B teszt"
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "experiment"
+msgstr "kísérlet"
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "split test"
+msgstr "megosztott teszt"

@@ -1,5 +1,49 @@
 # ab-test-block
 
+## 1.0.0 — 2026-12-21
+
+- Check new random impressions for sample ratio mismatch before automatically selecting a winner. Plan per-variant sample sizes and a UTC end date.
+- Retry transient conversion failures with a stable receipt. Recover initialization when the front-end bundle arrives late.
+- Preview audience filters locally, start a demo booking or guide download test, and restore a paused experiment from the applied winner.
+- Create variants from existing blocks. Apply the winner as ordinary editable blocks and keep the saved experiment in history.
+- Schedule, pause and end tests in UTC. Search current and archived tests and export filtered results to CSV inside Gutenberg.
+- Filter visitors by device, sign-in state, campaign source and referring domain. Preserve the old audience in history when targeting changes.
+- Choose click-through rate or conversion rate for automatic selection. Review daily trends, lift and uncertainty intervals with keyboard-accessible controls.
+- Connect a WooCommerce product to optional paid order and net sales reports. Account for item refunds, retries and currencies.
+- Support shared page caches with fresh assignments. Keep one insertable block and no new admin menus.
+- Include 20 editor locales and seven directory screenshots per language. Keep developer tools outside the install ZIP.
+
+## 0.7.0 — 2026-12-21
+
+- Added daily CTR, clicks and impressions with a keyboard-operated chart and data table. Compare relative lift and adjusted Wilson intervals for A/B and A/B/C.
+- Require active days and interval separation for a new automatic winner. Unlocked candidates continue the configured split. Preserve earlier locks and manual choices.
+- Measure tall content against the viewport. Combine an early CTA click and impression in one write. Exclude inconsistent historical rates from decisions.
+- Added editor checks for tracking, inactive variants and incomplete links. Refreshed the 20-language catalogs and directory screenshots.
+
+## 0.6.0 — 2026-12-21
+
+- Use Unicode code points for the experiment label limit and keep IME input intact until commit.
+- Repair duplicate and missing instance IDs across nested editor trees. Unique placements can still share a report.
+- Require the public token in the event request contract. Validate visitor responses before emitting analytics events.
+- Localize report validation errors in all 20 supported languages.
+- Move to wp-typia block-runtime and TypeScript 7. Verify generated metadata, REST contracts, the OpenAPI document and posts saved with 0.5.1 in CI.
+
+## 0.5.1 — 2026-12-21
+
+- Added translations for 19 locales alongside the English UI. Prefer community language packs.
+- Localized the inserter, templates, diagnostics, reports and runtime notices. Kept stored block names and authored text stable.
+- Moved the parent code out of the test directory so WordPress can extract strings.
+- Added localized directory banners and real editor screenshots for 20 languages.
+
+## 0.5.0 — 2026-12-21
+
+- Tested on WordPress 7.2 and 6.9. Kept the block names, serialized content and database schema compatible with 0.4.1.
+- Added a newsletter starter, percentage balancing, direct preview links, in-block results and confirmation before removing populated Variant C.
+- Fixed omitted default A attributes, nested lists, duplicate run IDs, multiple experiments on one page and winner precedence.
+- Moved automatic evaluation to the server. Every variant must have impressions and meet both thresholds. Ties remain open.
+- Restricted re-evaluation and reports to post editors. Aggregate responses and stats events now require explicit opt-in. Clear full-page caches on upgrade.
+- Refreshed the directory artwork, screenshots, Playground demo and installation guide.
+
 ## 0.4.1 — 2026-05-10
 
 ### Patch changes

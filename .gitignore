@@ -11,6 +11,7 @@ dist/
 
 # Packaging
 /ab-test-block.zip
+/wptypia-ab-test-block.zip
 
 # Local temp/debug
 /.tmp-*

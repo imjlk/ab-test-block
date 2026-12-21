@@ -1,38 +1,33 @@
+import { locales } from './locales';
 /* eslint-disable no-console */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-export const PLUGIN_SLUG = 'ab-test-block';
-export const ZIP_PATH = 'ab-test-block.zip';
+export const PLUGIN_SLUG = 'wptypia-ab-test-block';
+export const RELEASE_VERSION = '1.0.0';
+export const ZIP_PATH = 'wptypia-ab-test-block.zip';
 export const DEFAULT_STAGE_ROOT = path.join(
 	'.wordpress-org-dist',
 	PLUGIN_SLUG
 );
 
 export const PUBLISHABLE_ASSET_MAP = [
-	{
-		source: path.join( '.wordpress-org', 'banner-772x250.png' ),
-		target: 'banner-772x250.png',
-	},
-	{
-		source: path.join( '.wordpress-org', 'icon-256x256.png' ),
-		target: 'icon-256x256.png',
-	},
-	{
-		source: path.join( '.wordpress-org', 'screenshot-1.png' ),
-		target: 'screenshot-1.png',
-	},
-	{
-		source: path.join( '.wordpress-org', 'screenshot-2.png' ),
-		target: 'screenshot-2.png',
-	},
-	{
-		source: path.join( '.wordpress-org', 'blueprints', 'blueprint.json' ),
-		target: path.join( 'blueprints', 'blueprint.json' ),
-	},
-] as const;
+	...locales.flatMap( ( { suffix } ) => [
+		'banner-772x250' + suffix + '.png',
+		'banner-1544x500' + suffix + '.png',
+		...[ 1, 2, 3, 4, 5, 6, 7 ].map(
+			( step ) => 'screenshot-' + step + suffix + '.png'
+		),
+	] ),
+	'icon-128x128.png',
+	'icon-256x256.png',
+	path.join( 'blueprints', 'blueprint.json' ),
+].map( ( target ) => ( {
+	source: path.join( '.wordpress-org', target ),
+	target,
+} ) );
 
 type JsonRecord = Record< string, unknown >;
 
@@ -149,14 +144,14 @@ function readPackageVersion() {
 }
 
 function readPluginVersion() {
-	const pluginHeader = fs.readFileSync( 'ab-test-block.php', 'utf8' );
+	const pluginHeader = fs.readFileSync( 'wptypia-ab-test-block.php', 'utf8' );
 	const version = pluginHeader
 		.match( /^ \* Version:\s*(.+)$/m )?.[ 1 ]
 		?.trim();
 
 	if ( ! version ) {
 		throw new Error(
-			'ab-test-block.php is missing a valid plugin header version.'
+			'wptypia-ab-test-block.php is missing a valid plugin header version.'
 		);
 	}
 
@@ -186,11 +181,12 @@ export function assertReleaseVersionConsistency() {
 	const info = getReleaseVersionInfo();
 
 	if (
+		info.packageVersion !== RELEASE_VERSION ||
 		info.packageVersion !== info.pluginVersion ||
 		info.packageVersion !== info.stableTag
 	) {
 		throw new Error(
-			`Version mismatch detected: package.json=${ info.packageVersion }, ab-test-block.php=${ info.pluginVersion }, readme.txt=${ info.stableTag }`
+			`Expected ${ RELEASE_VERSION }. Found package.json=${ info.packageVersion }, wptypia-ab-test-block.php=${ info.pluginVersion }, readme.txt=${ info.stableTag }`
 		);
 	}
 
@@ -240,7 +236,7 @@ function extractZipTo( destinationRoot: string ) {
 
 export function copyPublishableAssets( targetDir: string ) {
 	const tempAssetsRoot = fs.mkdtempSync(
-		path.join( os.tmpdir(), 'ab-test-block-wordpress-org-assets-' )
+		path.join( os.tmpdir(), 'wptypia-ab-test-block-wordpress-org-assets-' )
 	);
 
 	try {
@@ -263,7 +259,7 @@ export function stageWordPressOrgLayout( targetRoot: string ) {
 
 	const absoluteTargetRoot = path.resolve( targetRoot );
 	const tempRoot = fs.mkdtempSync(
-		path.join( os.tmpdir(), 'ab-test-block-wordpress-org-' )
+		path.join( os.tmpdir(), 'wptypia-ab-test-block-wordpress-org-' )
 	);
 
 	try {
@@ -274,14 +270,6 @@ export function stageWordPressOrgLayout( targetRoot: string ) {
 			throw new Error(
 				`Expected extracted plugin root at ${ extractedPluginRoot }`
 			);
-		}
-
-		const readmeMarkdownPath = path.join(
-			extractedPluginRoot,
-			'README.md'
-		);
-		if ( fs.existsSync( readmeMarkdownPath ) ) {
-			fs.rmSync( readmeMarkdownPath, { force: true } );
 		}
 
 		const trunkDir = path.join( absoluteTargetRoot, 'trunk' );

@@ -150,8 +150,17 @@ export function pickWeightedVariant(
 	return keys[ keys.length - 1 ];
 }
 
+// Match the JSON Schema and PHP limit in Unicode code points.
+export function normalizeExperimentLabel( value: string ) {
+	return (
+		Array.from( value.trim() ).slice( 0, 120 ).join( '' ) ||
+		DEFAULT_EXPERIMENT_LABEL
+	);
+}
+
 export function sanitizeExperimentAttributes(
-	attributes: Partial< AbTestExperimentAttributes >
+	attributes: Partial< AbTestExperimentAttributes >,
+	missingInstanceId?: string
 ): AbTestExperimentAttributes {
 	const variantCount: VariantCount =
 		attributes.variantCount === 3
@@ -159,30 +168,30 @@ export function sanitizeExperimentAttributes(
 			: DEFAULT_EXPERIMENT_ATTRIBUTES.variantCount;
 	const blockInstanceId =
 		typeof attributes.blockInstanceId === 'string' &&
-		attributes.blockInstanceId.length >= 8
-			? attributes.blockInstanceId
-			: generateBlockInstanceId();
+		sanitizeKey( attributes.blockInstanceId, 64 ).length >= 8
+			? sanitizeKey( attributes.blockInstanceId, 64 )
+			: missingInstanceId ?? generateBlockInstanceId();
 
+	const existingId = sanitizeKey( attributes.experimentId ?? '', 191 );
 	const experimentId =
-		typeof attributes.experimentId === 'string' &&
-		attributes.experimentId.trim().length > 0 &&
-		attributes.experimentId.trim() !== 'experiment'
-			? attributes.experimentId.trim()
+		existingId && existingId !== 'experiment'
+			? existingId
 			: generateExperimentId( blockInstanceId );
-	const experimentLabel =
-		typeof attributes.experimentLabel === 'string' &&
-		attributes.experimentLabel.trim().length > 0
-			? attributes.experimentLabel.trim().slice( 0, 120 )
-			: DEFAULT_EXPERIMENT_LABEL;
+	const experimentLabel = normalizeExperimentLabel(
+		typeof attributes.experimentLabel === 'string'
+			? attributes.experimentLabel
+			: ''
+	);
 
+	const savedQueryKey = sanitizeKey( attributes.previewQueryKey ?? '', 50 );
 	const previewQueryKey =
-		typeof attributes.previewQueryKey === 'string' &&
-		attributes.previewQueryKey.trim().length > 0
-			? attributes.previewQueryKey.trim()
-			: getDefaultPreviewQueryKey( experimentId );
+		! savedQueryKey ||
+		( savedQueryKey === 'abtest' && ! attributes.blockInstanceId )
+			? getDefaultPreviewQueryKey( experimentId )
+			: savedQueryKey;
 
-	const rawWeights = sanitizeWeights(
-		attributes.weights ?? DEFAULT_EXPERIMENT_ATTRIBUTES.weights,
+	const rawWeights = normalizeWeights(
+		attributes.weights ?? equalizeWeights( variantCount ),
 		variantCount
 	);
 	const fallbackWinner = getVariantKeys( variantCount )[ 0 ];
@@ -197,22 +206,67 @@ export function sanitizeExperimentAttributes(
 			? attributes.winnerMode
 			: DEFAULT_EXPERIMENT_ATTRIBUTES.winnerMode;
 
+	const evaluationWindowDays = clampInteger(
+		attributes.evaluationWindowDays,
+		1,
+		365,
+		DEFAULT_EXPERIMENT_ATTRIBUTES.evaluationWindowDays
+	);
 	return {
 		...DEFAULT_EXPERIMENT_ATTRIBUTES,
 		...attributes,
-		automaticMetric: DEFAULT_EXPERIMENT_ATTRIBUTES.automaticMetric,
+		automaticMetric:
+			attributes.automaticMetric === 'conversion' &&
+			sanitizeKey( attributes.goalKey ?? '', 48 )
+				? 'conversion'
+				: 'ctr',
+		deviceTarget:
+			attributes.deviceTarget === 'mobile' ||
+			attributes.deviceTarget === 'desktop'
+				? attributes.deviceTarget
+				: 'all',
+		loginTarget:
+			attributes.loginTarget === 'member' ||
+			attributes.loginTarget === 'guest'
+				? attributes.loginTarget
+				: 'all',
+		utmSource: ( attributes.utmSource ?? '' )
+			.trim()
+			.toLowerCase()
+			.slice( 0, 80 ),
+		referrerHost: ( attributes.referrerHost ?? '' )
+			.trim()
+			.toLowerCase()
+			.slice( 0, 253 ),
+		productId: clampInteger( attributes.productId, 0, 4294967295, 0 ),
+		minimumConversionsPerVariant: clampInteger(
+			attributes.minimumConversionsPerVariant,
+			0,
+			1000000,
+			1
+		),
 		blockInstanceId,
-		evaluationWindowDays: clampInteger(
-			attributes.evaluationWindowDays,
-			1,
-			365,
-			DEFAULT_EXPERIMENT_ATTRIBUTES.evaluationWindowDays
+		evaluationWindowDays,
+		minimumActiveDays: Math.min(
+			evaluationWindowDays,
+			clampInteger(
+				attributes.minimumActiveDays,
+				1,
+				365,
+				DEFAULT_EXPERIMENT_ATTRIBUTES.minimumActiveDays
+			)
 		),
 		experimentId,
 		experimentLabel,
+		runState:
+			attributes.runState === 'paused' || attributes.runState === 'ended'
+				? attributes.runState
+				: 'running',
+		goalKey: sanitizeKey( attributes.goalKey ?? '', 48 ),
 		frontRenderMode:
-			attributes.frontRenderMode === 'css-hide'
-				? 'css-hide'
+			attributes.frontRenderMode === 'css-hide' ||
+			attributes.frontRenderMode === 'cache'
+				? attributes.frontRenderMode
 				: DEFAULT_EXPERIMENT_ATTRIBUTES.frontRenderMode,
 		lockWinnerAfterSelection:
 			typeof attributes.lockWinnerAfterSelection === 'boolean'
@@ -262,36 +316,9 @@ export function sanitizeExperimentAttributes(
 }
 
 export function getDefaultPreviewQueryKey( experimentId: string ): string {
-	return `ab_${ experimentId.replace( /[^a-z0-9_]+/gi, '_' ).toLowerCase() }`;
-}
-
-export function validateExperimentAttributes(
-	attributes: AbTestExperimentAttributes
-): string[] {
-	const errors: string[] = [];
-	const variantKeys = getVariantKeys( attributes.variantCount );
-
-	if ( sumWeights( attributes.weights, attributes.variantCount ) !== 100 ) {
-		errors.push( 'Traffic allocation weights must sum to 100.' );
-	}
-
-	if (
-		attributes.winnerMode === 'manual' &&
-		( ! attributes.manualWinner ||
-			! variantKeys.includes( attributes.manualWinner ) )
-	) {
-		errors.push( 'Manual winner must match one of the active variants.' );
-	}
-
-	if ( attributes.previewQueryKey.trim().length < 1 ) {
-		errors.push( 'Preview query key is required.' );
-	}
-
-	if ( attributes.blockInstanceId.trim().length < 8 ) {
-		errors.push( 'Block instance ID must be at least 8 characters.' );
-	}
-
-	return errors;
+	return `ab_${ experimentId
+		.replace( /[^a-z0-9_]+/gi, '_' )
+		.toLowerCase() }`.slice( 0, 50 );
 }
 
 export function sanitizeWinnerSnapshot(
@@ -315,6 +342,10 @@ export function sanitizeWinnerSnapshot(
 		snapshot?.reasonCode === 'locked' ||
 		snapshot?.reasonCode === 'candidate' ||
 		snapshot?.reasonCode === 'thresholds-not-met' ||
+		snapshot?.reasonCode === 'minimum-days' ||
+		snapshot?.reasonCode === 'allocation' ||
+		snapshot?.reasonCode === 'overlap' ||
+		snapshot?.reasonCode === 'invalid-data' ||
 		snapshot?.reasonCode === 'tie'
 			? snapshot.reasonCode
 			: normalized.reasonCode;
@@ -333,7 +364,10 @@ export function sanitizeWinnerSnapshot(
 			typeof snapshot?.lockedAt === 'number'
 				? snapshot.lockedAt
 				: undefined,
-		metric: normalized.metric,
+		metric:
+			snapshot?.metric === 'conversion'
+				? 'conversion'
+				: normalized.metric,
 		reasonCode: nextReasonCode,
 		status: winner ? status : normalized.status,
 		variants: Array.isArray( snapshot?.variants ) ? snapshot.variants : [],
@@ -343,26 +377,6 @@ export function sanitizeWinnerSnapshot(
 				: normalized.windowDays,
 		winner,
 	};
-}
-
-function sanitizeWeights(
-	weights: Partial< AbTestTrafficWeights >,
-	variantCount: VariantCount
-): AbTestTrafficWeights {
-	const nextWeights: AbTestTrafficWeights = {
-		a: 0,
-		b: 0,
-	};
-
-	getVariantKeys( variantCount ).forEach( ( key ) => {
-		nextWeights[ key ] = clampWeight( Number( weights[ key ] ?? 0 ) );
-	} );
-
-	if ( variantCount === 2 ) {
-		delete nextWeights.c;
-	}
-
-	return nextWeights;
 }
 
 function clampInteger(
@@ -376,4 +390,42 @@ function clampInteger(
 	}
 
 	return Math.min( maximum, Math.max( minimum, Math.round( value ) ) );
+}
+
+/**
+ * Keep the edited share exact. For three variants, adjust the last other share first.
+ * @param weights
+ * @param count
+ * @param key
+ * @param value
+ */
+export function allocateTraffic(
+	weights: AbTestTrafficWeights,
+	count: VariantCount,
+	key: VariantKey,
+	value: number
+): AbTestTrafficWeights {
+	const next = normalizeWeights( weights, count );
+	const others = getVariantKeys( count ).filter( ( item ) => item !== key );
+	if ( others.length === count ) {
+		return next;
+	}
+	next[ key ] = clampWeight( value );
+	let remaining = 100 - next[ key ];
+	for ( const [ index, other ] of others.entries() ) {
+		const share =
+			index === others.length - 1
+				? remaining
+				: Math.min( remaining, next[ other ] ?? 0 );
+		next[ other ] = share;
+		remaining -= share;
+	}
+	return next;
+}
+
+export function sanitizeKey( input: string, maxLength: number ) {
+	return input
+		.toLowerCase()
+		.replace( /[^a-z0-9_-]/g, '' )
+		.slice( 0, maxLength );
 }

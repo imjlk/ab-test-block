@@ -1,0 +1,1952 @@
+# Copyright (C) 2026 imjlk
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WPTypia A/B Test Block 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wptypia-ab-test-block\n"
+"Last-Translator: WPTypia A/B Test Block (AI-assisted draft)\n"
+"Language-Team: id_ID\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-21T14:38:01+00:00\n"
+"PO-Revision-Date: 2026-12-21 14:40+0000\n"
+"X-Generator: WPTypia A/B Test Block\n"
+"X-Domain: wptypia-ab-test-block\n"
+"Language: id_ID\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+
+#: wptypia-ab-test-block.php
+#. Plugin Name of the plugin
+msgid "WPTypia A/B Test Block"
+msgstr "WPTypia A/B Test Block"
+
+#: wptypia-ab-test-block.php
+#. Description of the plugin
+msgid ""
+"Compare two or three versions of a headline, button or section. See clicks "
+"and choose a winner in the block editor."
+msgstr ""
+"Bandingkan dua atau tiga versi judul, tombol, atau bagian halaman. Lihat "
+"jumlah klik dan pilih pemenang di editor blok."
+
+#: wptypia-ab-test-block.php
+#. Author of the plugin
+msgid "imjlk"
+msgstr "imjlk"
+
+#: wptypia-ab-test-block.php:83
+msgid "Newsletter button copy"
+msgstr "Teks tombol buletin"
+
+#: wptypia-ab-test-block.php:85
+#: build/blocks/experiment/index.js:42
+msgid "What’s for dinner this week?"
+msgstr "Masak apa untuk makan malam minggu ini?"
+
+#: wptypia-ab-test-block.php:86
+#: build/blocks/experiment/index.js:42
+msgid ""
+"Every Sunday, get one seasonal recipe and a short shopping list in your "
+"inbox."
+msgstr ""
+"Setiap Minggu, dapatkan satu resep musiman dan daftar belanja singkat lewat "
+"email."
+
+#: wptypia-ab-test-block.php:88
+#: build/blocks/experiment/index.js:42
+msgid "Subscribe free"
+msgstr "Daftar gratis"
+
+#: wptypia-ab-test-block.php:89
+#: build/blocks/experiment/index.js:42
+msgid "Send me the recipes"
+msgstr "Kirim resepnya ke saya"
+
+#: includes/assignment.php:58
+#: includes/rest.php:131
+msgid "This experiment is no longer available."
+msgstr "Eksperimen ini tidak tersedia lagi."
+
+#: includes/delivery.php:243
+#: build/blocks/experiment/index.js:1
+msgid "traffic split"
+msgstr "pembagian trafik"
+
+#: includes/delivery.php:247
+#: build/blocks/experiment/index.js:1
+msgid "preview override"
+msgstr "pilihan pratinjau"
+
+#: includes/delivery.php:250
+#: build/blocks/experiment/index.js:1
+msgid "locked winner"
+msgstr "pemenang terkunci"
+
+#: includes/delivery.php:253
+#: build/blocks/experiment/index.js:1
+#: build/blocks/experiment/index.js:28
+msgid "manual winner"
+msgstr "pilihan manual"
+
+#: includes/delivery.php:256
+#: build/blocks/experiment/index.js:1
+msgid "automatic winner"
+msgstr "pilihan otomatis"
+
+#: includes/delivery.php:259
+#: build/blocks/experiment/index.js:1
+msgid "sticky assignment"
+msgstr "alokasi tetap"
+
+#: includes/delivery.php:265
+#: build/blocks/experiment/index.js:47
+#. translators: 1: experiment ID, 2: variant letter, 3: how this version was selected.
+msgid "%1$s: Variant %2$s (%3$s)"
+msgstr "%1$s · Versi %2$s (%3$s)"
+
+#: includes/delivery.php:289
+msgid "No renderable variants were found for this experiment block."
+msgstr "Tidak ada versi yang bisa ditampilkan."
+
+#: includes/delivery.php:297
+#. translators: 1: requested variant letter, 2: available variant letter.
+msgid "Requested Variant %1$s could not be rendered. Showing Variant %2$s instead."
+msgstr "Versi %1$s tidak tersedia. Versi %2$s ditampilkan sebagai gantinya."
+
+#: includes/rest.php:66
+msgid "Missing REST schema."
+msgstr "Skema REST tidak ditemukan."
+
+#: includes/rest.php:205
+msgid "Save the experiment before evaluating it."
+msgstr "Simpan eksperimen sebelum mengevaluasi."
+
+#: includes/rest.php:212
+#: build/blocks/experiment/index.js:52
+msgid "Save your updated rules before evaluating them."
+msgstr "Simpan perubahan aturan sebelum mengevaluasi."
+
+#: includes/stats.php:103
+msgid "Failed to record the event."
+msgstr "Peristiwa gagal dicatat."
+
+#: build/blocks/experiment/index.js:1
+msgid "Restore experiment"
+msgstr "Pulihkan eksperimen"
+
+#: build/blocks/experiment/index.js:1
+msgid "Cannot restore here. Check block permissions and content."
+msgstr "Tidak dapat memulihkan di sini. Periksa izin blok dan konten."
+
+#: build/blocks/experiment/index.js:1
+msgid "Replace the unchanged winner with the paused experiment? Save to confirm."
+msgstr ""
+"Ganti pemenang yang belum berubah dengan eksperimen yang dijeda? Simpan "
+"untuk mengonfirmasi."
+
+#: build/blocks/experiment/index.js:1
+msgid ""
+"The winner changed or is not unique. Append a paused copy without replacing "
+"content?"
+msgstr ""
+"Pemenang berubah atau ada beberapa yang sama. Tambahkan salinan yang dijeda "
+"di akhir tanpa mengganti konten?"
+
+#: build/blocks/experiment/index.js:1
+#: build/blocks/experiment/index.js:11
+msgid "Cancel"
+msgstr "Batal"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:8
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:21
+#: build/blocks/experiment/index.js:41
+#: build/blocks/experiment/index.js:42
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:59
+#: build/blocks/experiment/index.js:61
+#. translators: %s: variant key
+msgid "Variant %s"
+msgstr "Versi %s"
+
+#: build/blocks/experiment/index.js:2
+msgid "Paid orders"
+msgstr "Pesanan yang sudah dibayar"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "WooCommerce product ID"
+msgstr "ID produk WooCommerce"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "Variant"
+msgstr "Versi"
+
+#: build/blocks/experiment/index.js:2
+msgid "Purchase rate"
+msgstr "Tingkat pembelian"
+
+#: build/blocks/experiment/index.js:2
+msgid "Net product sales"
+msgstr "Penjualan bersih produk"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "CTR"
+msgstr "CTR"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:54
+msgid "Impressions"
+msgstr "Tayangan"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+msgid "Clicks"
+msgstr "Klik"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:54
+msgid "Conversions"
+msgstr "Konversi"
+
+#: build/blocks/experiment/index.js:2
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "Conversion rate"
+msgstr "Rasio konversi"
+
+#: build/blocks/experiment/index.js:2
+msgid "Daily results (UTC)"
+msgstr "Hasil harian (UTC)"
+
+#: build/blocks/experiment/index.js:2
+msgid "Daily data"
+msgstr "Data harian"
+
+#: build/blocks/experiment/index.js:3
+#. translators: %s: variant key
+msgid "Manual winner is in use: Variant %s"
+msgstr "Pilihan manual · Versi %s"
+
+#: build/blocks/experiment/index.js:4
+#. translators: %s: variant key
+msgid "Winner locked to Variant %s"
+msgstr "Versi %s dikunci sebagai pemenang"
+
+#: build/blocks/experiment/index.js:5
+#: build/blocks/experiment/index.js:10
+#. translators: %s: variant key
+msgid "Automatic winner candidate: Variant %s"
+msgstr "Kandidat otomatis · Versi %s"
+
+#: build/blocks/experiment/index.js:5
+msgid "Automatic winner is off"
+msgstr "Pemilihan otomatis nonaktif"
+
+#: build/blocks/experiment/index.js:5
+#: build/blocks/experiment/index.js:11
+msgid "Traffic split mismatch. New automatic decisions are on hold."
+msgstr "Pembagian trafik tidak sesuai. Keputusan otomatis baru ditunda."
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversion rate intervals overlap. Keep testing."
+msgstr "Interval tingkat konversi tumpang tindih. Lanjutkan pengujian."
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversions exceed impressions. Check tracking."
+msgstr "Konversi melebihi tayangan. Periksa pelacakan."
+
+#: build/blocks/experiment/index.js:5
+msgid "Conversion rates are tied."
+msgstr "Tingkat konversi sama."
+
+#: build/blocks/experiment/index.js:5
+msgid "Manual winner is in use"
+msgstr "Pemenang manual digunakan"
+
+#: build/blocks/experiment/index.js:5
+msgid "A locked winner is already set"
+msgstr "Pemenang sudah dikunci"
+
+#: build/blocks/experiment/index.js:5
+msgid "An automatic winner candidate is ready"
+msgstr "Kandidat otomatis tersedia"
+
+#: build/blocks/experiment/index.js:5
+msgid "More active days needed"
+msgstr "Perlu lebih banyak hari aktif"
+
+#: build/blocks/experiment/index.js:5
+msgid "CTR intervals overlap. Keep testing."
+msgstr "Interval CTR tumpang tindih. Lanjutkan pengujian."
+
+#: build/blocks/experiment/index.js:5
+msgid "Clicks exceed impressions. Check tracking before deciding."
+msgstr "Klik melebihi tayangan. Periksa pelacakan sebelum mengambil keputusan."
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: minimum data not met"
+msgstr "Batas minimum belum tercapai"
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: tied CTR"
+msgstr "Rasio klik sama"
+
+#: build/blocks/experiment/index.js:5
+msgid "No winner yet: not enough data"
+msgstr "Data belum cukup"
+
+#: build/blocks/experiment/index.js:6
+#. translators: %s: date and time
+msgid "Updated %s"
+msgstr "Diperbarui %s"
+
+#: build/blocks/experiment/index.js:6
+msgid "No saved events yet"
+msgstr "Belum ada peristiwa tersimpan"
+
+#: build/blocks/experiment/index.js:7
+#. translators: 1: post count, 2: block instance count
+msgid "%1$d posts · %2$d block instances"
+msgstr "Pos %1$d · Instans blok %2$d"
+
+#: build/blocks/experiment/index.js:9
+#. translators: 1: impression count, 2: click count, 3: ctr percentage
+msgid "%1$d impressions · %2$d clicks · %3$s CTR"
+msgstr "Tayangan %1$d · Klik %2$d · CTR %3$s"
+
+#: build/blocks/experiment/index.js:10
+#: build/blocks/experiment/index.js:12
+msgid "Check the block settings."
+msgstr "Periksa pengaturan blok."
+
+#: build/blocks/experiment/index.js:11
+#. translators: %d is the number of days in the reporting window.
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] "%d hari terakhir"
+msgstr[1] "%d hari terakhir"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:55
+msgid "Refreshing…"
+msgstr "Memperbarui…"
+
+#: build/blocks/experiment/index.js:11
+msgid "Refresh results"
+msgstr "Perbarui hasil"
+
+#: build/blocks/experiment/index.js:11
+msgid "Click-through rate"
+msgstr "Rasio klik tayang"
+
+#: build/blocks/experiment/index.js:11
+msgid "Lift vs A"
+msgstr "Perubahan dari A"
+
+#: build/blocks/experiment/index.js:11
+msgid "Conversion goal"
+msgstr "Sasaran konversi"
+
+#: build/blocks/experiment/index.js:11
+msgid "Traffic check (SRM)"
+msgstr "Periksa pembagian trafik (SRM)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Collecting data"
+msgstr "Mengumpulkan data"
+
+#: build/blocks/experiment/index.js:11
+msgid "No mismatch detected"
+msgstr "Tidak terdeteksi ketidaksesuaian"
+
+#: build/blocks/experiment/index.js:11
+msgid "New random impressions only"
+msgstr "Hanya tayangan dengan penetapan acak baru"
+
+#: build/blocks/experiment/index.js:11
+msgid "Expected"
+msgstr "Diharapkan"
+
+#: build/blocks/experiment/index.js:11
+msgid "Observed"
+msgstr "Teramati"
+
+#: build/blocks/experiment/index.js:11
+msgid "Active days"
+msgstr "Hari aktif"
+
+#: build/blocks/experiment/index.js:11
+msgid "Conversion rate intervals (95%)"
+msgstr "Interval tingkat konversi (95%)"
+
+#: build/blocks/experiment/index.js:11
+msgid "95% CTR intervals"
+msgstr "Interval CTR 95%"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Approximate Wilson ranges adjusted for all variants in this report. Repeat "
+"visits and repeated checks can affect reliability."
+msgstr ""
+"Perkiraan interval Wilson yang disesuaikan untuk semua varian dalam laporan "
+"ini. Kunjungan dan pemeriksaan berulang dapat memengaruhi keandalan."
+
+#: build/blocks/experiment/index.js:11
+msgid "Publish the page to collect results. Preview links are excluded."
+msgstr "Terbitkan halaman untuk mengumpulkan hasil. Pratinjau tidak dihitung."
+
+#: build/blocks/experiment/index.js:11
+msgid "Mobile and tablet"
+msgstr "Ponsel dan tablet"
+
+#: build/blocks/experiment/index.js:11
+msgid "Desktop"
+msgstr "Komputer"
+
+#: build/blocks/experiment/index.js:11
+msgid "Signed in"
+msgstr "Sudah masuk"
+
+#: build/blocks/experiment/index.js:11
+msgid "Signed out"
+msgstr "Belum masuk"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+msgid "A/B experiments"
+msgstr "Pengujian A/B"
+
+#: build/blocks/experiment/index.js:11
+msgid "All"
+msgstr "Semua"
+
+#: build/blocks/experiment/index.js:11
+msgid "Running"
+msgstr "Berjalan"
+
+#: build/blocks/experiment/index.js:11
+msgid "Scheduled"
+msgstr "Terjadwal"
+
+#: build/blocks/experiment/index.js:11
+msgid "Paused"
+msgstr "Dijeda"
+
+#: build/blocks/experiment/index.js:11
+msgid "Ended"
+msgstr "Berakhir"
+
+#: build/blocks/experiment/index.js:11
+msgid "Unpublished"
+msgstr "Belum terbit"
+
+#: build/blocks/experiment/index.js:11
+msgid "History"
+msgstr "Riwayat"
+
+#: build/blocks/experiment/index.js:11
+msgid "Search experiments"
+msgstr "Cari pengujian"
+
+#: build/blocks/experiment/index.js:11
+msgid "Status"
+msgstr "Status"
+
+#: build/blocks/experiment/index.js:11
+msgid "Export CSV"
+msgstr "Ekspor CSV"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:12
+msgid "WordPress returned an invalid report. Refresh the page and try again."
+msgstr ""
+"WordPress mengembalikan laporan yang tidak valid. Muat ulang halaman dan "
+"coba lagi."
+
+#: build/blocks/experiment/index.js:11
+msgid "No experiments found."
+msgstr "Pengujian tidak ditemukan."
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+msgid "Experiment"
+msgstr "Eksperimen"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:51
+msgid "Winner"
+msgstr "Pemenang"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:52
+msgid "Winner metric"
+msgstr "Metrik penentu pemenang"
+
+#: build/blocks/experiment/index.js:11
+msgid "Audience"
+msgstr "Audiens"
+
+#: build/blocks/experiment/index.js:11
+msgid "All time"
+msgstr "Sepanjang waktu"
+
+#: build/blocks/experiment/index.js:11
+msgid "Previous"
+msgstr "Sebelumnya"
+
+#: build/blocks/experiment/index.js:11
+msgid "Next"
+msgstr "Berikutnya"
+
+#: build/blocks/experiment/index.js:11
+msgid "Block"
+msgstr "Blok"
+
+#: build/blocks/experiment/index.js:11
+msgid "Button CTA"
+msgstr "Tombol CTA"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML CTA"
+msgstr "CTA HTML khusus"
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+msgid "Primary CTA"
+msgstr "CTA utama"
+
+#: build/blocks/experiment/index.js:11
+msgid "Link CTA"
+msgstr "Tautan CTA"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML link"
+msgstr "Tautan HTML khusus"
+
+#: build/blocks/experiment/index.js:11
+msgid "Custom HTML button"
+msgstr "Tombol HTML khusus"
+
+#: build/blocks/experiment/index.js:11
+msgid "Create A/B Test"
+msgstr "Buat uji A/B"
+
+#: build/blocks/experiment/index.js:11
+msgid "Apply winner"
+msgstr "Terapkan pemenang"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Only the selected blocks will remain. Save the post to archive this "
+"experiment."
+msgstr ""
+"Hanya blok yang dipilih yang akan tersisa. Simpan pos untuk mengarsipkan "
+"pengujian."
+
+#: build/blocks/experiment/index.js:11
+msgid "Sample size planner"
+msgstr "Kalkulator ukuran sampel"
+
+#: build/blocks/experiment/index.js:11
+msgid "Baseline (%)"
+msgstr "Tingkat awal (%)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Target (%)"
+msgstr "Tingkat target (%)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Impressions per day"
+msgstr "Tayangan per hari"
+
+#: build/blocks/experiment/index.js:11
+msgid "Estimated end (UTC)"
+msgstr "Perkiraan selesai (UTC)"
+
+#: build/blocks/experiment/index.js:11
+msgid "Allow more time in the schedule or evaluation window."
+msgstr "Perpanjang jadwal atau periode evaluasi."
+
+#: build/blocks/experiment/index.js:11
+msgid "Use two different rates between 0 and 100 and give every variant traffic."
+msgstr ""
+"Masukkan dua tingkat berbeda antara 0 dan 100 serta alokasikan trafik ke "
+"setiap varian."
+
+#: build/blocks/experiment/index.js:11
+msgid "Fresh run estimate. Power 80%, confidence 95%. A winner may take longer."
+msgstr ""
+"Estimasi eksperimen baru dengan daya uji 80% dan tingkat kepercayaan 95%. "
+"Pemilihan pemenang mungkin lebih lama."
+
+#: build/blocks/experiment/index.js:11
+msgid "Device"
+msgstr "Perangkat"
+
+#: build/blocks/experiment/index.js:11
+msgid "Login status"
+msgstr "Status masuk"
+
+#: build/blocks/experiment/index.js:11
+msgid "Referring domain"
+msgstr "Domain perujuk"
+
+#: build/blocks/experiment/index.js:11
+msgid "Test audience"
+msgstr "Uji audiens"
+
+#: build/blocks/experiment/index.js:11
+msgid "Excluded. A without tracking."
+msgstr "Di luar audiens. A ditampilkan tanpa pelacakan."
+
+#: build/blocks/experiment/index.js:11
+msgid "Matches the audience."
+msgstr "Sesuai dengan audiens."
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"All filters must match. Other visitors see A without tracking. Changing "
+"filters starts a new experiment."
+msgstr ""
+"Semua filter harus cocok. Pengunjung lainnya melihat A tanpa pelacakan. "
+"Mengubah filter akan memulai eksperimen baru."
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Changing the product starts a new experiment. A one-hour cookie links "
+"impressions to checkout."
+msgstr ""
+"Mengubah produk akan memulai eksperimen baru. Cookie yang berlaku satu jam "
+"menghubungkan tayangan dengan pesanan."
+
+#: build/blocks/experiment/index.js:11
+msgid "Schedule and goals"
+msgstr "Jadwal dan sasaran"
+
+#: build/blocks/experiment/index.js:11
+msgid ""
+"Outside the schedule, tracking stops. Paused tests show A. Ended tests show "
+"the saved winner or A."
+msgstr ""
+"Pelacakan berhenti di luar jadwal. Saat dijeda, A ditampilkan. Setelah "
+"selesai, pemenang tersimpan atau A ditampilkan."
+
+#: build/blocks/experiment/index.js:11
+msgid "Start (UTC)"
+msgstr "Mulai (UTC)"
+
+#: build/blocks/experiment/index.js:11
+msgid "End (UTC)"
+msgstr "Selesai (UTC)"
+
+#: build/blocks/experiment/index.js:11
+msgid "End must be after start. Tracking is paused."
+msgstr "Waktu selesai harus setelah waktu mulai. Pelacakan dijeda."
+
+#: build/blocks/experiment/index.js:11
+msgid "Use a–z, 0–9, - or _. Changing the goal starts a new experiment."
+msgstr "Gunakan a–z, 0–9, - atau _. Mengubah tujuan akan memulai eksperimen baru."
+
+#: build/blocks/experiment/index.js:11
+msgid "Add this CSS class to a block on the confirmation page on this site."
+msgstr "Tambahkan kelas CSS ini ke blok di halaman konfirmasi situs ini."
+
+#: build/blocks/experiment/index.js:11
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:52
+msgid "Enable impression tracking to measure conversions."
+msgstr "Aktifkan pelacakan tayangan untuk mengukur konversi."
+
+#: build/blocks/experiment/index.js:11
+msgid "Traffic Allocation"
+msgstr "Pembagian trafik"
+
+#: build/blocks/experiment/index.js:12
+#. translators: %s is a variant letter.
+msgid "Weight %s (%%)"
+msgstr "Porsi %s (%%)"
+
+#: build/blocks/experiment/index.js:12
+msgid "Change one percentage and the other shares adjust to keep the total at 100%."
+msgstr ""
+"Ubah satu persentase dan porsi lainnya akan disesuaikan agar total tetap "
+"100%."
+
+#: build/blocks/experiment/index.js:12
+msgid "Equalize weights"
+msgstr "Bagi rata"
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit a variant"
+msgstr "Sunting versi"
+
+#: build/blocks/experiment/index.js:12
+msgid "Traffic allocation weights must sum to 100."
+msgstr "Total porsi harus 100."
+
+#: build/blocks/experiment/index.js:12
+msgid "Manual winner must match one of the active variants."
+msgstr "Pilih satu versi aktif sebagai pemenang manual."
+
+#: build/blocks/experiment/index.js:12
+msgid "Preview query key is required."
+msgstr "Kunci kueri pratinjau wajib diisi."
+
+#: build/blocks/experiment/index.js:12
+msgid "Block instance ID must be at least 8 characters."
+msgstr "ID instans blok harus berisi minimal 8 karakter."
+
+#: build/blocks/experiment/index.js:12
+msgid "Check the reporting period and minimum counts."
+msgstr "Periksa periode laporan serta jumlah minimum tayangan dan klik."
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s: CTA label
+msgid "Primary CTA: %s"
+msgstr "CTA utama · %s"
+
+#: build/blocks/experiment/index.js:13
+msgid "Selected"
+msgstr "Dipilih"
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s: CTA label
+msgid "Fallback CTA: %s"
+msgstr "CTA cadangan · %s"
+
+#: build/blocks/experiment/index.js:14
+#: build/blocks/experiment/index.js:33
+msgid "No CTA detected yet"
+msgstr "CTA belum terdeteksi"
+
+#: build/blocks/experiment/index.js:14
+msgid "Structure differs"
+msgstr "Struktur berbeda"
+
+#: build/blocks/experiment/index.js:14
+msgid "CTA differs"
+msgstr "CTA berbeda"
+
+#: build/blocks/experiment/index.js:14
+msgid "Weight differs"
+msgstr "Porsi berbeda"
+
+#: build/blocks/experiment/index.js:15
+#. translators: %s: missing baseline block labels
+msgid "Added from baseline: %s"
+msgstr "Ditambahkan dari acuan · %s"
+
+#: build/blocks/experiment/index.js:16
+#. translators: 1: target variant key, 2: extra block labels
+msgid "Only in Variant %1$s: %2$s"
+msgstr "Hanya di versi %1$s · %2$s"
+
+#: build/blocks/experiment/index.js:17
+#. translators: %s: desired order summary
+msgid "Order differs: %s"
+msgstr "Urutan berbeda · %s"
+
+#: build/blocks/experiment/index.js:18
+#. translators: 1: block label, 2: nested summary
+msgid "Nested structure differs in %1$s: %2$s"
+msgstr "Susunan blok bersarang berbeda di %1$s · %2$s"
+
+#: build/blocks/experiment/index.js:18
+msgid "No nested baseline blocks"
+msgstr "Tidak ada blok bersarang di acuan"
+
+#: build/blocks/experiment/index.js:18
+msgid "Structure differs from the active baseline."
+msgstr "Struktur berbeda dari acuan aktif."
+
+#: build/blocks/experiment/index.js:18
+msgid "No blocks yet"
+msgstr "Belum ada blok"
+
+#: build/blocks/experiment/index.js:18
+msgid "Shown in winner preview"
+msgstr "Tampil di pratinjau pemenang"
+
+#: build/blocks/experiment/index.js:18
+#: build/blocks/experiment/index.js:52
+msgid "Manual winner"
+msgstr "Pemenang manual"
+
+#: build/blocks/experiment/index.js:18
+msgid "Automatic candidate"
+msgstr "Kandidat otomatis"
+
+#: build/blocks/experiment/index.js:18
+msgid "Locked winner"
+msgstr "Pemenang terkunci"
+
+#: build/blocks/experiment/index.js:19
+#. translators: 1: first variant label, 2: second variant label
+msgid "%1$s and %2$s"
+msgstr "%1$s dan %2$s"
+
+#: build/blocks/experiment/index.js:20
+#. translators: 1: comma-separated variant labels, 2: final variant label
+msgid "%1$s, and %2$s"
+msgstr "%1$s dan %2$s"
+
+#: build/blocks/experiment/index.js:22
+#. translators: 1: first variant key, 2: second variant key
+msgid "Variants %1$s and %2$s"
+msgstr "Versi %1$s dan %2$s"
+
+#: build/blocks/experiment/index.js:23
+#. translators: 1: comma-separated variant keys, 2: final variant key
+msgid "Variants %1$s, and %2$s"
+msgstr "Versi %1$s dan %2$s"
+
+#: build/blocks/experiment/index.js:24
+#. translators: 1: drifted variant key, 2: source variant key
+msgid "Variant %1$s differs from the active structure in Variant %2$s."
+msgstr "Struktur versi %1$s berbeda dari versi aktif %2$s."
+
+#: build/blocks/experiment/index.js:25
+#. translators: 1: drifted variants summary, 2: source variant key
+msgid "%1$s differ from the active structure in Variant %2$s."
+msgstr "Struktur %1$s berbeda dari versi aktif %2$s."
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:52
+msgid "Remove primary CTA"
+msgstr "Hapus tanda CTA utama"
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:52
+msgid "Mark as primary CTA"
+msgstr "Tandai sebagai CTA utama"
+
+#: build/blocks/experiment/index.js:25
+#: build/blocks/experiment/index.js:31
+msgid "Selected block"
+msgstr "Blok terpilih"
+
+#: build/blocks/experiment/index.js:26
+#. translators: 1: active variant key, 2: weight summary
+msgid "Editing Variant %1$s in traffic mode. Delivery: %2$s."
+msgstr "Menyunting versi %1$s dalam mode trafik. Pembagian · %2$s."
+
+#: build/blocks/experiment/index.js:27
+#. translators: %s: variant key
+msgid "Winner preview is showing Variant %s."
+msgstr "Pratinjau pemenang menampilkan versi %s."
+
+#: build/blocks/experiment/index.js:28
+#. translators: %s: winner reason summary
+msgid "Winner preview is enabled, but %s."
+msgstr "Pratinjau pemenang aktif. %s."
+
+#: build/blocks/experiment/index.js:28
+msgid "automatic winner candidate"
+msgstr "Kandidat pemenang otomatis"
+
+#: build/blocks/experiment/index.js:28
+msgid "locked automatic winner"
+msgstr "Pemenang otomatis terkunci"
+
+#: build/blocks/experiment/index.js:29
+#. translators: 1: variant key, 2: preview source
+msgid "Previewing Variant %1$s from %2$s."
+msgstr "Pratinjau versi %1$s berdasarkan %2$s."
+
+#: build/blocks/experiment/index.js:30
+#. translators: %s: winner reason summary
+msgid "Winner preview is active. %s."
+msgstr "Pratinjau pemenang aktif. %s."
+
+#: build/blocks/experiment/index.js:31
+#. translators: %s: variant key
+msgid "Previewing Variant %s in traffic mode."
+msgstr "Pratinjau versi %s dalam mode trafik."
+
+#: build/blocks/experiment/index.js:31
+msgid "Manual winner preview"
+msgstr "Pratinjau pemenang manual"
+
+#: build/blocks/experiment/index.js:31
+msgid "Locked automatic winner"
+msgstr "Pemenang otomatis terkunci"
+
+#: build/blocks/experiment/index.js:31
+msgid "Automatic winner candidate"
+msgstr "Kandidat pemenang otomatis"
+
+#: build/blocks/experiment/index.js:31
+msgid "Sticky assignment for this experiment"
+msgstr "Alokasi tetap untuk eksperimen ini"
+
+#: build/blocks/experiment/index.js:31
+msgid "Sticky assignment for this block"
+msgstr "Alokasi tetap untuk blok ini"
+
+#: build/blocks/experiment/index.js:32
+#. translators: 1: drifted variant key, 2: source variant key
+msgid "Variant %1$s differs from Variant %2$s."
+msgstr "Versi %1$s berbeda dari versi %2$s."
+
+#: build/blocks/experiment/index.js:33
+#. translators: 1: drifted variants summary, 2: source variant key
+msgid "%1$s differ from Variant %2$s."
+msgstr "%1$s berbeda dari versi %2$s."
+
+#: build/blocks/experiment/index.js:33
+msgid "All variants match the active structure."
+msgstr "Semua versi sesuai dengan struktur aktif."
+
+#: build/blocks/experiment/index.js:33
+msgid "Newsletter signup"
+msgstr "Pendaftaran buletin"
+
+#: build/blocks/experiment/index.js:33
+msgid "Test different button labels on the same newsletter invitation."
+msgstr "Uji berbagai teks tombol untuk undangan yang sama."
+
+#: build/blocks/experiment/index.js:33
+msgid "Heading, body copy, and one primary CTA."
+msgstr "Judul, isi, dan satu ajakan utama."
+
+#: build/blocks/experiment/index.js:33
+msgid "Headline + body + button"
+msgstr "Judul + isi + tombol"
+
+#: build/blocks/experiment/index.js:33
+msgid "Hero-style message with supporting copy and one CTA."
+msgstr "Pesan utama dengan teks pendukung dan satu CTA."
+
+#: build/blocks/experiment/index.js:33
+msgid "Hero CTA"
+msgstr "CTA sorotan"
+
+#: build/blocks/experiment/index.js:33
+msgid "Offer framing with pricing bullets and one CTA."
+msgstr "Daftar manfaat, harga, dan satu CTA."
+
+#: build/blocks/experiment/index.js:33
+msgid "Pricing / offer framing"
+msgstr "Harga dan penawaran"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:42
+msgid "Book a demo"
+msgstr "Pesan demo"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:42
+msgid "Download the guide"
+msgstr "Unduh panduan"
+
+#: build/blocks/experiment/index.js:33
+msgid "Structure"
+msgstr "Struktur"
+
+#: build/blocks/experiment/index.js:33
+msgid "CTA"
+msgstr "CTA"
+
+#: build/blocks/experiment/index.js:33
+msgid "Weight"
+msgstr "Porsi"
+
+#: build/blocks/experiment/index.js:33
+msgid "Relevance"
+msgstr "Relevansi"
+
+#: build/blocks/experiment/index.js:33
+msgid "No special state"
+msgstr "Tidak ada status khusus"
+
+#: build/blocks/experiment/index.js:33
+#: build/blocks/experiment/index.js:52
+msgid "Turn on both clicks and impressions in Tracking to evaluate automatically."
+msgstr "Aktifkan klik dan tayangan di Pelacakan untuk evaluasi otomatis."
+
+#: build/blocks/experiment/index.js:33
+msgid "No traffic allocated"
+msgstr "Belum ada alokasi trafik"
+
+#: build/blocks/experiment/index.js:33
+msgid "Check empty or sample links."
+msgstr "Periksa tautan kosong atau contoh."
+
+#: build/blocks/experiment/index.js:34
+#. translators: 1: variant key, 2: CTA label
+msgid "Primary CTA selected in Variant %1$s: %2$s."
+msgstr "CTA utama di versi %1$s · %2$s."
+
+#: build/blocks/experiment/index.js:34
+msgid "Selected CTA"
+msgstr "CTA terpilih"
+
+#: build/blocks/experiment/index.js:35
+#. translators: 1: variant key, 2: fallback CTA label
+msgid "No explicit CTA in Variant %1$s. Fallback tracking is active for %2$s."
+msgstr "Versi %1$s belum memiliki CTA yang ditandai. Pelacakan beralih ke %2$s."
+
+#: build/blocks/experiment/index.js:36
+#. translators: %s: variant key
+msgid "No explicit CTA in Variant %s, and no fallback link or button is ready yet."
+msgstr "Versi %s belum memiliki CTA, tautan, atau tombol cadangan."
+
+#: build/blocks/experiment/index.js:37
+#. translators: %s: variant key
+msgid "Click tracking is off for Variant %s."
+msgstr "Pelacakan klik untuk versi %s nonaktif."
+
+#: build/blocks/experiment/index.js:38
+#. translators: %s: variant key
+msgid "Variant %s CTA: Primary CTA selected"
+msgstr "Versi %s · CTA utama dipilih"
+
+#: build/blocks/experiment/index.js:39
+#. translators: %s: variant key
+msgid "Variant %s CTA: Fallback tracking is active"
+msgstr "Versi %s · Pelacakan cadangan aktif"
+
+#: build/blocks/experiment/index.js:40
+#. translators: %s: variant key
+msgid "Variant %s CTA: No CTA detected yet"
+msgstr "Versi %s · CTA belum terdeteksi"
+
+#: build/blocks/experiment/index.js:40
+msgid "Click tracking is off"
+msgstr "Pelacakan klik nonaktif"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Manual"
+msgstr "Manual"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Automatic"
+msgstr "Otomatis"
+
+#: build/blocks/experiment/index.js:40
+#: build/blocks/experiment/index.js:52
+msgid "Off"
+msgstr "Nonaktif"
+
+#: build/blocks/experiment/index.js:42
+msgid "None yet"
+msgstr "Belum ada"
+
+#: build/blocks/experiment/index.js:42
+msgid "Not reevaluated yet"
+msgstr "Belum dievaluasi ulang"
+
+#: build/blocks/experiment/index.js:42
+msgid "Get the Sunday letter"
+msgstr "Terima surat hari Minggu"
+
+#: build/blocks/experiment/index.js:42
+msgid "Free shipping on your first order"
+msgstr "Gratis ongkir untuk pesanan pertama"
+
+#: build/blocks/experiment/index.js:42
+msgid "Checkout in one fast step"
+msgstr "Bayar dalam satu langkah"
+
+#: build/blocks/experiment/index.js:42
+msgid "Limited-time bonus for new customers"
+msgstr "Bonus terbatas untuk pelanggan baru"
+
+#: build/blocks/experiment/index.js:42
+msgid "Explore free shipping"
+msgstr "Lihat gratis ongkir"
+
+#: build/blocks/experiment/index.js:42
+msgid "See one-click checkout"
+msgstr "Lihat pembayaran sekali klik"
+
+#: build/blocks/experiment/index.js:42
+msgid "Unlock this week’s bonus"
+msgstr "Ambil bonus minggu ini"
+
+#: build/blocks/experiment/index.js:42
+msgid "Find your next weekend walk"
+msgstr "Temukan rute jalan kaki akhir pekan"
+
+#: build/blocks/experiment/index.js:42
+msgid "A quiet trail is closer than you think"
+msgstr "Jalur yang tenang lebih dekat dari dugaan Anda"
+
+#: build/blocks/experiment/index.js:42
+msgid "Where will you walk this Saturday?"
+msgstr "Sabtu ini mau jalan ke mana?"
+
+#: build/blocks/experiment/index.js:42
+msgid "A year of field guides for $60"
+msgstr "Panduan wisata setahun seharga 60 dolar"
+
+#: build/blocks/experiment/index.js:42
+msgid "Get every field guide for $5 a month"
+msgstr "Semua panduan hanya 5 dolar per bulan"
+
+#: build/blocks/experiment/index.js:42
+msgid "Twelve new field guides, one annual pass"
+msgstr "Dua belas panduan baru, satu paket tahunan"
+
+#: build/blocks/experiment/index.js:42
+msgid "See how it works"
+msgstr "Lihat cara kerjanya"
+
+#: build/blocks/experiment/index.js:42
+msgid "Bring a question to a free 15-minute demo."
+msgstr "Ajukan pertanyaan dalam demo gratis 15 menit."
+
+#: build/blocks/experiment/index.js:42
+msgid "Choose a time"
+msgstr "Pilih waktu"
+
+#: build/blocks/experiment/index.js:42
+msgid "Reserve my spot"
+msgstr "Pesan tempat saya"
+
+#: build/blocks/experiment/index.js:42
+msgid "Every route includes a printable map."
+msgstr "Setiap rute dilengkapi peta siap cetak."
+
+#: build/blocks/experiment/index.js:42
+msgid "Get the free guide"
+msgstr "Dapatkan panduan gratis"
+
+#: build/blocks/experiment/index.js:42
+msgid "Plan my walk"
+msgstr "Rencanakan jalan kaki saya"
+
+#: build/blocks/experiment/index.js:42
+msgid "Pick a trail by distance, elevation or travel time."
+msgstr "Pilih jalur berdasarkan jarak, ketinggian, atau waktu tempuh."
+
+#: build/blocks/experiment/index.js:42
+msgid "Find a trail"
+msgstr "Cari jalur"
+
+#: build/blocks/experiment/index.js:42
+msgid "Billed annually at $60. Cancel before renewal."
+msgstr "Biaya 60 dolar per tahun. Batalkan sebelum perpanjangan."
+
+#: build/blocks/experiment/index.js:42
+msgid "One new guide each month"
+msgstr "Satu panduan baru setiap bulan"
+
+#: build/blocks/experiment/index.js:42
+msgid "Printable trail maps"
+msgstr "Peta jalur siap cetak"
+
+#: build/blocks/experiment/index.js:42
+msgid "Access to the archive"
+msgstr "Akses ke arsip"
+
+#: build/blocks/experiment/index.js:42
+msgid "Choose the annual pass"
+msgstr "Pilih paket tahunan"
+
+#: build/blocks/experiment/index.js:42
+msgid "Browse the latest arrivals and choose your first pair."
+msgstr "Lihat koleksi terbaru dan pilih pasangan sepatu pertama Anda."
+
+#: build/blocks/experiment/index.js:43
+#. translators: %s: variant label
+msgid "Add content for Variant %s"
+msgstr "Tambahkan konten versi %s"
+
+#: build/blocks/experiment/index.js:44
+#. translators: 1: fallback variant key, 2: comma-separated missing variant keys
+msgid ""
+"Saved content was missing Variant %2$s. The editor rebuilt the expected "
+"slots, and front-end output would fall back to Variant %1$s until you save "
+"this repaired block."
+msgstr ""
+"Versi %2$s yang hilang sudah dibuat ulang. Situs menampilkan versi %1$s "
+"sampai Anda menyimpan."
+
+#: build/blocks/experiment/index.js:45
+#. translators: %s: fallback variant key
+msgid ""
+"Saved content was out of sync with the expected variant structure. The "
+"editor rebuilt the slots, and front-end output would currently fall back to "
+"Variant %s until you save the repaired block."
+msgstr ""
+"Struktur versi telah diperbaiki. Situs menampilkan versi %s sampai Anda "
+"menyimpan."
+
+#: build/blocks/experiment/index.js:45
+msgid ""
+"Saved content did not contain a renderable variant block. The editor "
+"rebuilt the expected slots; save the post to restore front-end output."
+msgstr ""
+"Tidak ada versi yang dapat ditampilkan. Simpan pos untuk menampilkan versi "
+"yang dibuat ulang."
+
+#: build/blocks/experiment/index.js:45
+msgid "Unable to load stats."
+msgstr "Statistik gagal dimuat."
+
+#: build/blocks/experiment/index.js:46
+#. translators: 1: query key, 2: experiment id
+msgid "Preview hints: ?%1$s=b or ?abtest=%2$s:b"
+msgstr "Pratinjau dengan ?%1$s=b atau ?abtest=%2$s:b"
+
+#: build/blocks/experiment/index.js:46
+msgid "No tracked events yet"
+msgstr "Belum ada peristiwa tercatat"
+
+#: build/blocks/experiment/index.js:46
+#: build/blocks/experiment/index.js:55
+msgid "Winner preview"
+msgstr "Pratinjau pemenang"
+
+#: build/blocks/experiment/index.js:46
+#: build/blocks/experiment/index.js:55
+msgid "Traffic mode"
+msgstr "Mode trafik"
+
+#: build/blocks/experiment/index.js:46
+msgid "Winner preview (no resolved winner yet)"
+msgstr "Pratinjau pemenang (belum ditentukan)"
+
+#: build/blocks/experiment/index.js:47
+msgid "Remember across this experiment"
+msgstr "Ingat untuk seluruh eksperimen"
+
+#: build/blocks/experiment/index.js:47
+msgid "Remember for this block"
+msgstr "Ingat untuk blok ini"
+
+#: build/blocks/experiment/index.js:47
+msgid "Recalculate on each page load"
+msgstr "Hitung ulang tiap halaman dimuat"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Shared page cache"
+msgstr "Cache halaman bersama"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Keep all variants in HTML"
+msgstr "Simpan semua versi di HTML"
+
+#: build/blocks/experiment/index.js:47
+#: build/blocks/experiment/index.js:63
+msgid "Only render chosen variant"
+msgstr "Tampilkan versi terpilih saja"
+
+#: build/blocks/experiment/index.js:47
+msgid "Could not find the active variant to use as the structure source."
+msgstr "Versi aktif untuk acuan struktur tidak ditemukan."
+
+#: build/blocks/experiment/index.js:48
+#. translators: %s: missing variant labels
+msgid "Could not sync structure because %s is missing from the editor tree."
+msgstr "Gagal menyinkronkan karena %s tidak ada di editor."
+
+#: build/blocks/experiment/index.js:49
+#. translators: %s: target variants
+msgid "Synced structure to %s."
+msgstr "Struktur disinkronkan ke %s."
+
+#: build/blocks/experiment/index.js:49
+msgid "No structural differences found."
+msgstr "Tidak ada perbedaan struktur."
+
+#: build/blocks/experiment/index.js:49
+msgid "Remove Variant C?"
+msgstr "Hapus versi C?"
+
+#: build/blocks/experiment/index.js:49
+msgid ""
+"This removes the blocks inside C. Existing analytics will stay in the "
+"database."
+msgstr ""
+"Semua blok di dalam C akan dihapus. Statistik lama tetap tersimpan di basis "
+"data."
+
+#: build/blocks/experiment/index.js:49
+msgid "Keep C"
+msgstr "Pertahankan C"
+
+#: build/blocks/experiment/index.js:49
+#: build/blocks/experiment/index.js:51
+msgid "Remove C"
+msgstr "Hapus C"
+
+#: build/blocks/experiment/index.js:50
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:63
+#. translators: %s: variant key
+msgid "Edit Variant %s"
+msgstr "Sunting versi %s"
+
+#: build/blocks/experiment/index.js:51
+msgid "Preview traffic mode"
+msgstr "Pratinjau mode trafik"
+
+#: build/blocks/experiment/index.js:51
+msgid "Traffic"
+msgstr "Trafik"
+
+#: build/blocks/experiment/index.js:51
+msgid "Preview winner mode"
+msgstr "Pratinjau mode pemenang"
+
+#: build/blocks/experiment/index.js:51
+msgid "Toggle assignment label"
+msgstr "Alihkan label alokasi"
+
+#: build/blocks/experiment/index.js:51
+msgid "Assignment"
+msgstr "Alokasi"
+
+#: build/blocks/experiment/index.js:51
+msgid "Toggle primary CTA"
+msgstr "Alihkan CTA utama"
+
+#: build/blocks/experiment/index.js:51
+msgid "Open quick summary and actions"
+msgstr "Buka ringkasan dan tindakan"
+
+#: build/blocks/experiment/index.js:51
+msgid "More"
+msgstr "Lainnya"
+
+#: build/blocks/experiment/index.js:51
+msgid "Actions"
+msgstr "Tindakan"
+
+#: build/blocks/experiment/index.js:51
+msgid "Add C"
+msgstr "Tambah C"
+
+#: build/blocks/experiment/index.js:51
+#: build/blocks/experiment/index.js:55
+msgid "Refresh stats"
+msgstr "Perbarui statistik"
+
+#: build/blocks/experiment/index.js:51
+msgid "Starter templates"
+msgstr "Templat awal"
+
+#: build/blocks/experiment/index.js:51
+msgid "Variant tools"
+msgstr "Alat versi"
+
+#: build/blocks/experiment/index.js:52
+#. translators: %s: variant key
+msgid "Copy active variant to %s"
+msgstr "Salin versi aktif ke %s"
+
+#: build/blocks/experiment/index.js:52
+msgid "Swap A and B"
+msgstr "Tukar A dan B"
+
+#: build/blocks/experiment/index.js:52
+msgid "Quick summary"
+msgstr "Ringkasan"
+
+#: build/blocks/experiment/index.js:52
+msgid "Experiment label"
+msgstr "Nama eksperimen"
+
+#: build/blocks/experiment/index.js:52
+#: build/blocks/experiment/index.js:56
+msgid "Experiment ID"
+msgstr "ID eksperimen"
+
+#: build/blocks/experiment/index.js:52
+msgid "Sticky behavior"
+msgstr "Penyimpanan alokasi"
+
+#: build/blocks/experiment/index.js:52
+#: build/blocks/experiment/index.js:63
+msgid "Front-end output"
+msgstr "Tampilan situs"
+
+#: build/blocks/experiment/index.js:52
+msgid "Open diagnostics"
+msgstr "Buka diagnostik"
+
+#: build/blocks/experiment/index.js:52
+msgid "General"
+msgstr "Umum"
+
+#: build/blocks/experiment/index.js:52
+msgid "Readable name shown in the editor and Diagnostics."
+msgstr "Nama yang terlihat di editor dan diagnostik."
+
+#: build/blocks/experiment/index.js:52
+msgid "Variant count"
+msgstr "Jumlah versi"
+
+#: build/blocks/experiment/index.js:52
+msgid "A/B"
+msgstr "A/B"
+
+#: build/blocks/experiment/index.js:52
+msgid "A/B/C"
+msgstr "A/B/C"
+
+#: build/blocks/experiment/index.js:52
+msgid "Experiment checks"
+msgstr "Periksa eksperimen"
+
+#: build/blocks/experiment/index.js:52
+msgid "No setup issues found."
+msgstr "Tidak ditemukan masalah pengaturan."
+
+#: build/blocks/experiment/index.js:52
+msgid "Exclude this page from shared caches before testing."
+msgstr "Kecualikan halaman ini dari cache bersama sebelum pengujian."
+
+#: build/blocks/experiment/index.js:52
+msgid "Winning Rules"
+msgstr "Aturan pemenang"
+
+#: build/blocks/experiment/index.js:52
+msgid "Winner mode"
+msgstr "Cara memilih"
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"Each variant must meet all minimums. Overlapping intervals keep the test "
+"running. Unlock to keep splitting traffic."
+msgstr ""
+"Setiap varian harus mencapai semua batas minimum. Pengujian berlanjut jika "
+"interval tumpang tindih. Nonaktifkan penguncian untuk terus membagi trafik."
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum impressions per variant"
+msgstr "Tayangan minimum per versi"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum conversions per variant"
+msgstr "Konversi minimum per varian"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum clicks per variant"
+msgstr "Klik minimum per versi"
+
+#: build/blocks/experiment/index.js:52
+msgid "Evaluation window (days)"
+msgstr "Periode evaluasi (hari)"
+
+#: build/blocks/experiment/index.js:52
+msgid "Minimum active days per variant (UTC)"
+msgstr "Hari aktif minimum per varian (UTC)"
+
+#: build/blocks/experiment/index.js:52
+msgid "Lock winner after selection"
+msgstr "Kunci pemenang setelah dipilih"
+
+#: build/blocks/experiment/index.js:52
+msgid "Unable to reevaluate the automatic winner."
+msgstr "Gagal mengevaluasi ulang pemenang otomatis."
+
+#: build/blocks/experiment/index.js:52
+msgid "Reevaluating…"
+msgstr "Mengevaluasi ulang…"
+
+#: build/blocks/experiment/index.js:52
+msgid "Reevaluate now"
+msgstr "Evaluasi ulang sekarang"
+
+#: build/blocks/experiment/index.js:52
+msgid "Use candidate as manual winner"
+msgstr "Pilih kandidat secara manual"
+
+#: build/blocks/experiment/index.js:52
+msgid "Return to automatic winner"
+msgstr "Kembali ke pemilihan otomatis"
+
+#: build/blocks/experiment/index.js:52
+msgid "Tracking"
+msgstr "Pelacakan"
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"An impression needs half the visible area for one second. An earlier CTA "
+"click also counts as an impression."
+msgstr ""
+"Tayangan dihitung jika separuh area yang muat di layar terlihat selama satu "
+"detik. Klik CTA lebih awal juga dihitung sebagai tayangan."
+
+#: build/blocks/experiment/index.js:52
+msgid ""
+"Clicks record the first primary CTA click per page. Mark a CTA from the "
+"editor when a button or link block is selected. Custom HTML can still use "
+"data-abtest-cta manually. Without an explicit marker, links and buttons "
+"fall back automatically."
+msgstr ""
+"Hanya klik pertama pada CTA utama per halaman yang dihitung. Tandai tombol "
+"atau tautan di editor atau gunakan data-abtest-cta dalam HTML khusus. Tanpa "
+"penanda, tautan dan tombol akan dilacak."
+
+#: build/blocks/experiment/index.js:53
+#. translators: 1: block label, 2: variant key
+msgid "Current selection: %1$s in Variant %2$s."
+msgstr "Pilihan saat ini · %1$s di versi %2$s."
+
+#: build/blocks/experiment/index.js:53
+msgid ""
+"Select a button or link block inside a variant to mark it as the primary "
+"CTA."
+msgstr ""
+"Pilih blok tombol atau tautan dalam versi untuk menandainya sebagai CTA "
+"utama."
+
+#: build/blocks/experiment/index.js:53
+msgid "Track impressions"
+msgstr "Lacak tayangan"
+
+#: build/blocks/experiment/index.js:53
+msgid "Track clicks"
+msgstr "Lacak klik"
+
+#: build/blocks/experiment/index.js:53
+msgid "Share aggregate stats with visitors"
+msgstr "Bagikan total statistik dengan pengunjung"
+
+#: build/blocks/experiment/index.js:53
+msgid ""
+"Include block and experiment totals in public event responses and enabled "
+"analytics layers."
+msgstr ""
+"Sertakan total blok dan eksperimen dalam respons peristiwa publik dan "
+"lapisan analitik aktif."
+
+#: build/blocks/experiment/index.js:53
+msgid "Dispatch browser events"
+msgstr "Kirim peristiwa peramban"
+
+#: build/blocks/experiment/index.js:53
+msgid "Push to window.kexpLayer"
+msgstr "Kirim ke window.kexpLayer"
+
+#: build/blocks/experiment/index.js:53
+msgid "Push to window.dataLayer"
+msgstr "Kirim ke window.dataLayer"
+
+#: build/blocks/experiment/index.js:53
+msgid "Emit Clarity hook"
+msgstr "Jalankan kait Clarity"
+
+#: build/blocks/experiment/index.js:53
+msgid "Diagnostics"
+msgstr "Diagnostik"
+
+#: build/blocks/experiment/index.js:53
+msgid "This block"
+msgstr "Blok ini"
+
+#: build/blocks/experiment/index.js:53
+msgid "This experiment"
+msgstr "Eksperimen ini"
+
+#: build/blocks/experiment/index.js:53
+msgid "Automatic winner"
+msgstr "Pemenang otomatis"
+
+#: build/blocks/experiment/index.js:53
+msgid "Mode"
+msgstr "Mode"
+
+#: build/blocks/experiment/index.js:53
+msgid "Reason"
+msgstr "Alasan"
+
+#: build/blocks/experiment/index.js:53
+msgid "Current winner"
+msgstr "Pemenang saat ini"
+
+#: build/blocks/experiment/index.js:53
+msgid "Last reevaluated"
+msgstr "Evaluasi ulang terakhir"
+
+#: build/blocks/experiment/index.js:54
+msgid "Eligible"
+msgstr "Memenuhi syarat"
+
+#: build/blocks/experiment/index.js:54
+msgid "Waiting"
+msgstr "Menunggu"
+
+#: build/blocks/experiment/index.js:55
+#. translators: 1: impressions current, 2: impressions required, 3: clicks current, 4: clicks required, 5: ctr percentage
+msgid "Impressions %1$d / %2$d, clicks %3$d / %4$d, CTR %5$s"
+msgstr "Tayangan %1$d / %2$d, klik %3$d / %4$d, CTR %5$s"
+
+#: build/blocks/experiment/index.js:55
+msgid "Current state"
+msgstr "Status saat ini"
+
+#: build/blocks/experiment/index.js:55
+msgid "Preview mode"
+msgstr "Mode pratinjau"
+
+#: build/blocks/experiment/index.js:55
+msgid "Assignment source"
+msgstr "Sumber alokasi"
+
+#: build/blocks/experiment/index.js:55
+msgid "Winner state"
+msgstr "Status pemenang"
+
+#: build/blocks/experiment/index.js:55
+msgid "Last stats update"
+msgstr "Pembaruan statistik terakhir"
+
+#: build/blocks/experiment/index.js:55
+msgid "Winner preview is active, but no resolved winner is available yet."
+msgstr "Pratinjau aktif, tetapi belum ada pemenang."
+
+#: build/blocks/experiment/index.js:55
+msgid ""
+"No tracked events yet. Once front-end impressions or clicks are counted, "
+"stats will appear here."
+msgstr ""
+"Belum ada peristiwa. Statistik muncul saat tayangan atau klik tercatat di "
+"situs."
+
+#: build/blocks/experiment/index.js:55
+msgid "Notes"
+msgstr "Catatan"
+
+#: build/blocks/experiment/index.js:55
+msgid "Preview"
+msgstr "Pratinjau"
+
+#: build/blocks/experiment/index.js:55
+msgid ""
+"Traffic mode edits one variant at a time. Winner preview lets you inspect "
+"the resolved winner without changing saved settings."
+msgstr ""
+"Dalam mode trafik, sunting satu versi setiap kali. Lihat pratinjau pemenang "
+"tanpa mengubah pengaturan."
+
+#: build/blocks/experiment/index.js:55
+msgid "Open the published version in a new tab without recording this experiment."
+msgstr ""
+"Buka halaman terbit di tab baru tanpa menghitung kunjungan ini dalam "
+"eksperimen."
+
+#: build/blocks/experiment/index.js:56
+#. translators: %s is the variant letter.
+msgid "Preview %s"
+msgstr "Pratinjau %s"
+
+#: build/blocks/experiment/index.js:56
+msgid "Winner preview has no resolved variant to show yet."
+msgstr "Belum ada pemenang untuk ditampilkan."
+
+#: build/blocks/experiment/index.js:56
+msgid "Experiment Identity"
+msgstr "Identitas eksperimen"
+
+#: build/blocks/experiment/index.js:56
+msgid "Done editing ID"
+msgstr "Selesai menyunting ID"
+
+#: build/blocks/experiment/index.js:56
+msgid "Edit Experiment ID"
+msgstr "Sunting ID eksperimen"
+
+#: build/blocks/experiment/index.js:56
+msgid "Copied"
+msgstr "Disalin"
+
+#: build/blocks/experiment/index.js:56
+msgid "Copy ID"
+msgstr "Salin ID"
+
+#: build/blocks/experiment/index.js:56
+msgid "Could not copy the Experiment ID. Try selecting the value manually."
+msgstr "Gagal menyalin ID. Pilih nilainya secara manual."
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Use lowercase letters, numbers, underscores or hyphens. A new ID starts "
+"fresh block counters."
+msgstr ""
+"Gunakan huruf kecil, angka, garis bawah, atau tanda hubung. ID baru memulai "
+"hitungan blok baru."
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Changing the Experiment ID after stats exist will split future tracking "
+"into a new experiment history. Only change it when you intentionally want a "
+"different grouping key."
+msgstr ""
+"Jika ID diubah setelah data terkumpul, peristiwa berikutnya masuk ke "
+"riwayat terpisah. Ubah hanya bila ingin mengelompokkan ulang."
+
+#: build/blocks/experiment/index.js:56
+msgid "Preview query key"
+msgstr "Kunci kueri pratinjau"
+
+#: build/blocks/experiment/index.js:56
+msgid "Supports both ?your_key=b and ?abtest=experimentId:b."
+msgstr "Mendukung ?your_key=b dan ?abtest=experimentId:b."
+
+#: build/blocks/experiment/index.js:56
+msgid "Sticky assignment"
+msgstr "Alokasi tetap"
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Keeps the assigned variant stable for the current browser using a "
+"first-party cookie."
+msgstr "Kuki pihak pertama mengingat versi untuk peramban ini."
+
+#: build/blocks/experiment/index.js:56
+msgid "Weighted random is recalculated on every page load."
+msgstr "Versi dipilih secara acak sesuai porsi tiap halaman dimuat."
+
+#: build/blocks/experiment/index.js:56
+msgid "Sticky scope"
+msgstr "Lingkup alokasi"
+
+#: build/blocks/experiment/index.js:56
+msgid "Page block"
+msgstr "Blok halaman"
+
+#: build/blocks/experiment/index.js:56
+msgid "Shared experiment"
+msgstr "Eksperimen bersama"
+
+#: build/blocks/experiment/index.js:56
+msgid "Shares one sticky assignment across every page using the same Experiment ID."
+msgstr "Tampilkan versi yang sama di semua halaman dengan ID eksperimen yang sama."
+
+#: build/blocks/experiment/index.js:56
+msgid "Keeps sticky assignment scoped to this page and block instance only."
+msgstr "Ingat alokasi hanya untuk blok ini di halaman ini."
+
+#: build/blocks/experiment/index.js:56
+msgid "Experiment lifecycle"
+msgstr "Kelola eksperimen"
+
+#: build/blocks/experiment/index.js:56
+msgid ""
+"Start a fresh experiment without deleting prior stats. The current content "
+"stays in place while new IDs begin a new history."
+msgstr ""
+"Mulai riwayat baru dengan ID baru tanpa menghapus konten dan statistik "
+"sebelumnya."
+
+#: build/blocks/experiment/index.js:56
+msgid "Start new experiment"
+msgstr "Mulai eksperimen baru"
+
+#: build/blocks/experiment/index.js:56
+msgid "Use current winner as new baseline"
+msgstr "Jadikan pemenang acuan baru"
+
+#: build/blocks/experiment/index.js:57
+#. translators: %s: variant key
+msgid "Current resolved winner: Variant %s."
+msgstr "Versi %s adalah pemenang saat ini."
+
+#: build/blocks/experiment/index.js:57
+msgid ""
+"Use current winner as new baseline becomes available after a manual or "
+"automatic winner resolves."
+msgstr "Gunakan pemenang sebagai acuan setelah pemilihan manual atau otomatis."
+
+#: build/blocks/experiment/index.js:57
+msgid "Variant structure"
+msgstr "Struktur versi"
+
+#: build/blocks/experiment/index.js:58
+#. translators: %s: variant key
+msgid ""
+"Variant %s is the current structure source. Matching blocks keep their "
+"target content when the block type and order line up."
+msgstr ""
+"Versi %s adalah acuan. Konten tujuan tetap sama jika jenis dan urutan blok "
+"sesuai."
+
+#: build/blocks/experiment/index.js:59
+msgid "matches"
+msgstr "sesuai"
+
+#: build/blocks/experiment/index.js:59
+msgid "differs"
+msgstr "berbeda"
+
+#: build/blocks/experiment/index.js:59
+msgid ""
+"Missing blocks are filled from the active variant structure, and extra "
+"blocks are removed from the target variants."
+msgstr ""
+"Blok yang hilang akan disalin dari versi aktif dan blok tambahan di versi "
+"tujuan akan dihapus."
+
+#: build/blocks/experiment/index.js:59
+msgid "Sync structure from active variant"
+msgstr "Sinkronkan dengan struktur aktif"
+
+#: build/blocks/experiment/index.js:59
+msgid "Compare variants"
+msgstr "Bandingkan versi"
+
+#: build/blocks/experiment/index.js:60
+#. translators: %s: active variant key
+msgid "Comparing every variant against the active structure in Variant %s."
+msgstr "Membandingkan setiap versi dengan struktur versi %s."
+
+#: build/blocks/experiment/index.js:60
+msgid "All compared variants match the active baseline."
+msgstr "Semua versi sesuai acuan aktif."
+
+#: build/blocks/experiment/index.js:60
+msgid "Open Variant structure"
+msgstr "Buka struktur versi"
+
+#: build/blocks/experiment/index.js:61
+msgid "Active baseline"
+msgstr "Acuan aktif"
+
+#: build/blocks/experiment/index.js:61
+msgid "Matches active baseline"
+msgstr "Sesuai acuan aktif"
+
+#: build/blocks/experiment/index.js:62
+#. translators: %s: baseline field summary
+msgid "Baseline: %s"
+msgstr "Acuan · %s"
+
+#: build/blocks/experiment/index.js:63
+msgid "Sync structure now"
+msgstr "Sinkronkan struktur sekarang"
+
+#: build/blocks/experiment/index.js:63
+msgid "Front-end Output"
+msgstr "Tampilan situs"
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"All versions are public. JavaScript requests a fresh assignment. Without "
+"it, visitors see A."
+msgstr ""
+"Semua versi bersifat publik. JavaScript meminta penetapan baru. Tanpa "
+"JavaScript, pengunjung melihat A."
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"Compatibility mode. Keep every variant in the HTML with inactive versions "
+"hidden."
+msgstr ""
+"Mode kompatibilitas. Simpan semua versi di HTML dan sembunyikan yang tidak "
+"aktif."
+
+#: build/blocks/experiment/index.js:63
+msgid "Recommended. Only the chosen variant is rendered into the front-end HTML."
+msgstr "Disarankan. Hanya versi terpilih yang dimuat di HTML."
+
+#: build/blocks/experiment/index.js:63
+msgid "Labels & Hints"
+msgstr "Label dan petunjuk"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show assignment label"
+msgstr "Tampilkan label alokasi"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show the same assignment label in the editor preview and on the front end."
+msgstr "Tampilkan label yang sama di pratinjau editor dan situs."
+
+#: build/blocks/experiment/index.js:63
+msgid "Show assignment note in diagnostics"
+msgstr "Tampilkan alokasi di diagnostik"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show winner note in diagnostics"
+msgstr "Tampilkan pemenang di diagnostik"
+
+#: build/blocks/experiment/index.js:63
+msgid "Show query preview hints"
+msgstr "Tampilkan contoh kueri pratinjau"
+
+#: build/blocks/experiment/index.js:63
+msgid "Hide results"
+msgstr "Sembunyikan hasil"
+
+#: build/blocks/experiment/index.js:63
+msgid "View results"
+msgstr "Lihat hasil"
+
+#: build/blocks/experiment/index.js:63
+msgid "Sync now"
+msgstr "Sinkronkan"
+
+#: build/blocks/experiment/index.js:63
+msgid "Winner preview has no resolved variant yet."
+msgstr "Belum ada pemenang untuk ditampilkan."
+
+#: build/blocks/experiment/index.js:63
+msgid "Quick-start templates"
+msgstr "Templat mulai cepat"
+
+#: build/blocks/experiment/index.js:63
+msgid ""
+"Choose a layout for all variants or add blocks below. Change one thing at a "
+"time, then replace the sample button links."
+msgstr ""
+"Pilih tata letak untuk semua versi atau tambahkan blok di bawah. Ubah satu "
+"hal setiap kali dan ganti tautan contoh."
+
+#: build/blocks/experiment/block.json
+msgctxt "block title"
+msgid "A/B Test"
+msgstr "Uji A/B"
+
+#: build/blocks/variant/block.json
+msgctxt "block title"
+msgid "Variant"
+msgstr "Versi"
+
+#: build/blocks/experiment/block.json
+msgctxt "block description"
+msgid ""
+"Compare two or three versions of a headline, button or section and measure "
+"clicks."
+msgstr ""
+"Bandingkan dua atau tiga versi judul, tombol, atau bagian halaman dan ukur "
+"klik."
+
+#: build/blocks/variant/block.json
+msgctxt "block description"
+msgid "Internal variant block for the A/B Test block."
+msgstr "Blok internal untuk versi dalam uji A/B."
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "ab test"
+msgstr "Uji A/B"
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "experiment"
+msgstr "eksperimen"
+
+#: build/blocks/experiment/block.json
+msgctxt "block keyword"
+msgid "split test"
+msgstr "uji terpisah"

@@ -2,12 +2,14 @@
 	"components": {
 		"schemas": {
 			"AbTestBlockRecordEventRequest": {
-				"$schema": "https://json-schema.org/draft/2020-12/schema",
 				"additionalProperties": false,
 				"properties": {
 					"postId": {
-						"type": "number",
-						"x-typeTag": "uint32"
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
 					},
 					"blockInstanceId": {
 						"type": "string",
@@ -42,15 +44,28 @@
 					"eventType": {
 						"enum": [
 							"impression",
-							"click"
+							"click",
+							"conversion"
 						],
 						"type": "string"
 					},
 					"evaluationWindowDays": {
-						"type": "number",
+						"type": "integer",
 						"x-typeTag": "uint32",
 						"minimum": 1,
-						"maximum": 365
+						"maximum": 365,
+						"multipleOf": 1
+					},
+					"includeImpression": {
+						"type": "boolean"
+					},
+					"conversionId": {
+						"type": "string",
+						"pattern": "^[a-f0-9]{32}$"
+					},
+					"goalKey": {
+						"type": "string",
+						"maxLength": 48
 					},
 					"preview": {
 						"default": false,
@@ -68,15 +83,18 @@
 						"type": "string"
 					},
 					"timestamp": {
-						"type": "number",
+						"type": "integer",
 						"x-typeTag": "uint32",
-						"minimum": 0
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
 					}
 				},
 				"required": [
 					"postId",
 					"blockInstanceId",
 					"experimentId",
+					"publicWriteToken",
 					"variantCount",
 					"variant",
 					"eventType",

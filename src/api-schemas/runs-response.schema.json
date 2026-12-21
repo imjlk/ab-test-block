@@ -1,0 +1,212 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"additionalProperties": false,
+	"properties": {
+		"before": {
+			"type": "integer",
+			"x-typeTag": "uint32",
+			"minimum": 0,
+			"maximum": 4294967295,
+			"multipleOf": 1
+		},
+		"runs": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"deviceTarget": {
+						"enum": [
+							"mobile",
+							"desktop",
+							"all"
+						],
+						"type": "string"
+					},
+					"loginTarget": {
+						"enum": [
+							"guest",
+							"member",
+							"all"
+						],
+						"type": "string"
+					},
+					"utmSource": {
+						"type": "string"
+					},
+					"referrerHost": {
+						"type": "string"
+					},
+					"productId": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					},
+					"sales": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"variant": {
+									"enum": [
+										"a",
+										"b",
+										"c"
+									],
+									"type": "string"
+								},
+								"currency": {
+									"type": "string"
+								},
+								"orders": {
+									"type": "integer",
+									"x-typeTag": "uint32",
+									"minimum": 0,
+									"maximum": 4294967295,
+									"multipleOf": 1
+								},
+								"revenue": {
+									"type": "number",
+									"minimum": 0
+								}
+							},
+							"required": [
+								"variant",
+								"currency",
+								"orders",
+								"revenue"
+							]
+						}
+					},
+					"metric": {
+						"enum": [
+							"ctr",
+							"conversion"
+						],
+						"type": "string"
+					},
+					"postId": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					},
+					"title": {
+						"type": "string"
+					},
+					"editUrl": {
+						"type": "string"
+					},
+					"experimentId": {
+						"type": "string"
+					},
+					"experimentLabel": {
+						"type": "string"
+					},
+					"blockInstanceId": {
+						"type": "string"
+					},
+					"status": {
+						"enum": [
+							"running",
+							"paused",
+							"scheduled",
+							"ended",
+							"draft",
+							"archived"
+						],
+						"type": "string"
+					},
+					"startUTC": {
+						"type": "string"
+					},
+					"endUTC": {
+						"type": "string"
+					},
+					"archivedAt": {
+						"type": "integer",
+						"x-typeTag": "uint32",
+						"minimum": 0,
+						"maximum": 4294967295,
+						"multipleOf": 1
+					},
+					"goalKey": {
+						"type": "string"
+					},
+					"winner": {
+						"type": "string"
+					},
+					"variants": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"variant": {
+									"enum": [
+										"a",
+										"b",
+										"c"
+									],
+									"type": "string"
+								},
+								"impressions": {
+									"type": "integer",
+									"x-typeTag": "uint32",
+									"minimum": 0,
+									"maximum": 4294967295,
+									"multipleOf": 1
+								},
+								"clicks": {
+									"type": "integer",
+									"x-typeTag": "uint32",
+									"minimum": 0,
+									"maximum": 4294967295,
+									"multipleOf": 1
+								},
+								"conversions": {
+									"type": "integer",
+									"x-typeTag": "uint32",
+									"minimum": 0,
+									"maximum": 4294967295,
+									"multipleOf": 1
+								}
+							},
+							"required": [
+								"variant",
+								"impressions",
+								"clicks",
+								"conversions"
+							]
+						}
+					}
+				},
+				"required": [
+					"postId",
+					"title",
+					"editUrl",
+					"experimentId",
+					"experimentLabel",
+					"blockInstanceId",
+					"status",
+					"startUTC",
+					"endUTC",
+					"archivedAt",
+					"goalKey",
+					"winner",
+					"variants"
+				]
+			}
+		}
+	},
+	"required": [
+		"before",
+		"runs"
+	],
+	"title": "AbTestRunsResponse",
+	"type": "object"
+}

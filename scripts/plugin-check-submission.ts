@@ -70,7 +70,7 @@ async function main() {
 	runCommand( 'bun', [ 'run', 'plugin-zip' ] );
 	const staged = stageWordPressOrgLayout( DEFAULT_STAGE_ROOT );
 	const tempRoot = fs.mkdtempSync(
-		path.join( os.tmpdir(), 'ab-test-block-plugin-check-' )
+		path.join( os.tmpdir(), 'wptypia-ab-test-block-plugin-check-' )
 	);
 	const pluginRoot = path.join( tempRoot, 'plugins', PLUGIN_SLUG );
 	const wpEnvRoot = path.join( tempRoot, 'submission-env' );
@@ -80,6 +80,10 @@ async function main() {
 	fs.mkdirSync( wpEnvRoot, { recursive: true } );
 
 	const [ port, testsPort ] = await getDistinctAvailablePorts( 2 );
+	// Never reuse a developer's running wp-env ports or data directory.
+	process.env.WP_ENV_PORT = String( port );
+	process.env.WP_ENV_TESTS_PORT = String( testsPort );
+	process.env.WP_ENV_HOME = path.join( tempRoot, 'wp-env-home' );
 
 	fs.writeFileSync(
 		path.join( wpEnvRoot, '.wp-env.json' ),
@@ -90,8 +94,9 @@ async function main() {
 					SCRIPT_DEBUG: true,
 					WP_DEBUG: true,
 				},
-				core: 'WordPress/WordPress#6.9',
-				plugins: [ '../plugins/ab-test-block' ],
+				core: JSON.parse( fs.readFileSync( '.wp-env.json', 'utf8' ) )
+					.core,
+				plugins: [ '../plugins/wptypia-ab-test-block' ],
 				port,
 				testsPort,
 			},
@@ -130,7 +135,10 @@ async function main() {
 		);
 	} finally {
 		try {
-			runCommand( WP_ENV_BIN, [ 'stop' ], { cwd: wpEnvRoot } );
+			runCommand( WP_ENV_BIN, [ 'destroy' ], {
+				cwd: wpEnvRoot,
+				input: 'y\n',
+			} );
 		} catch ( error ) {
 			console.warn(
 				'Warning: failed to stop temporary wp-env cleanly.',

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WPTypia A/B Test Block · 언어별 미리보기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f3;color:#112e29;font:16px/1.55 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:#092f2b;color:#f9f9ee}main,header>div{width:min(1160px,92%);margin:auto}
+header>div,.head,.picker{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header>div{padding:17px 0}header b{font-size:18px;letter-spacing:-.5px}header span{color:#a2f1c1;font-size:14px}
+h1{font-size:clamp(26px,4vw,40px);letter-spacing:-1.4px;line-height:1.2;margin:0}h2{margin:0 0 12px;font-size:22px;letter-spacing:-.6px}
+.head{padding:36px 0 25px}p{color:#4e6560;margin:9px 0 0;font-size:15px}
+button,select,input{font:inherit;border:1px solid #a9beb6;border-radius:8px;color:inherit;background:white;padding:10px 14px;max-width:100%}select,button{cursor:pointer}button:hover{border-color:#087459}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7366b4;outline-offset:3px}
+.picker{gap:7px;max-width:100%}.picker button{min-width:40px}.picker select{min-width:180px;flex:1}
+.hero{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);align-items:center;gap:32px;background:white;border:1px solid #e1e9e4;border-radius:14px;padding:19px}
+img{display:block;width:100%;height:auto}.hero img{border-radius:8px}.hero h2{margin:0;font-size:29px}.hero small{font:600 13px ui-monospace,monospace;color:#5c756e}#headline{font-size:20px;font-weight:700;color:#124f45}
+section{margin:32px 0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grid button{padding:0;text-align:left;border-color:#d4ded9;overflow:hidden;display:flex;flex-direction:column;background:white;justify-content:space-between}
+.grid button:hover{border-color:#11765e;box-shadow:0 4px 14px #163b2e15} .shot{width:100%;aspect-ratio:1.55;display:grid;align-items:center;background:#ecf0ed;overflow:hidden}
+.caption{display:block;font-size:15px;font-weight:650;padding:12px}.caption b{color:#0e765a;margin-right:8px;font-size:13px}
+.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:32px 0 16px}.tools h2{margin:0}.tools small{color:#476860}.tools input{margin-left:auto;width:min(350px,100%)}table{border-collapse:collapse;width:100%;table-layout:fixed;background:white;border-radius:9px;overflow:hidden}td,th{padding:12px 16px;vertical-align:top;white-space:pre-line;text-align:start;font-size:15px;word-break:normal;border-bottom:1px solid #e3eae6;overflow-wrap:anywhere}th{background:#dcebe4;color:#0a4a3e}td:first-child{color:#53655f}td small{display:block;color:#73807c;font-size:12px;margin-bottom:6px}
+dialog{padding:0;border:none;background:transparent;width:min(1480px,96vw);max-width:96vw;max-height:96vh}dialog::backdrop{background:#001e1cdd}dialog img{max-height:83vh;object-fit:contain}dialog button{display:block;margin:0 0 10px auto;padding:6px 16px}
+footer{padding:25px 0 50px;font-size:14px;color:#4e6560}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:14px;padding:12px}.hero h2{font-size:23px}.grid{grid-template-columns:1fr 1fr;gap:10px}.head{padding:22px 0}.tools input{width:100%}.picker{width:100%}td,th{padding:10px 8px;font-size:14px}.caption{padding:10px;font-size:14px}header>div{gap:6px}#headline{font-size:17px}}
+@media(max-width:380px){.picker select{min-width:0;width:150px}.picker button{padding:10px}.caption b{display:block}}
+</style>
+<header><div><b>WPTypia A/B Test Block</b><span>WordPress 7.2 · 언어별 미리보기</span></div></header>
+<main>
+<div class="head"><div><h1>언어별 화면과 번역 검수</h1><p>배너와 실제 편집 화면을 비교하고, 아래에서 메뉴나 안내 문구를 찾으세요.</p></div>
+<div class="picker"><button id="prev" aria-label="이전 언어">←</button><select aria-label="표시 언어" id="lang"></select><button id="next" aria-label="다음 언어">→</button></div></div>
+<div class="hero"><img id="banner" alt="소개 배너"><div><small id="code"></small><h2 id="name"></h2><div id="copy"><p id="headline"></p><p id="subtitle"></p></div></div></div>
+<section><h2>설정부터 결과까지</h2><div class="grid" id="shots"></div><p>이미지를 누르면 확대됩니다. 리포트의 노출 수와 클릭 수는 설명용 예시입니다.</p></section>
+<section><div class="tools"><h2>플러그인 문구</h2><small id="count" aria-live="polite"></small><input type="search" id="query" aria-label="문구 검색" placeholder="영어 원문 또는 번역으로 검색"></div>
+<table><thead><tr><th>영어 원문</th><th id="target"></th></tr></thead><tbody id="rows"></tbody></table></section>
+<footer>영어 원문과 AI로 작성한 번역 초안입니다. WordPress.org 번역 프로젝트에 기여하기 전에 해당 언어에 능통한 검수자가 용어와 문맥을 확인해야 합니다.</footer>
+</main>
+<dialog id="zoom"><button id="close">닫기 ×</button><img id="full" alt=""></dialog>
+<script id="data" type="application/json">[]</script>
+<script>
+const byId=id=>document.getElementById(id), locales=JSON.parse(byId('data').textContent), select=byId('lang'), zoom=byId('zoom');
+const steps=['방문자 배분','주요 CTA 지정','결과와 승자 선정','방문자 화면','통합 실험 현황','실험 대상','표본 수와 예상 종료일'];
+for(const {name,code} of locales) select.add(new Option(name+' · '+code,code));
+select.value='ko_KR';
+const current=()=>locales[select.selectedIndex];
+const language=item=>item.code.replace('_','-');
+function renderText(){
+ const locale=current(), term=byId('query').value.trim().toLowerCase(), body=byId('rows');
+ const frag=document.createDocumentFragment();
+ locales[0].strings.forEach(([key,context],index)=>{
+ const value=locale.strings[index][0];
+ if(![key,value].some(text=>text.toLowerCase().includes(term)))return;
+ const row=document.createElement('tr'),source=row.insertCell(),target=row.insertCell();
+ if(context){const hint=document.createElement('small');hint.textContent=context;source.append(hint)}
+ source.lang='en';source.append(key);target.textContent=value;target.lang=language(locale);target.dir=locale.rtl?'rtl':'ltr';frag.append(row);
+ });
+ byId('count').textContent=frag.childElementCount+' / '+locale.strings.length+'개';body.replaceChildren(frag);
+}
+function render(){
+ const item=current();
+ byId('code').textContent=item.code+' · '+(item.rtl?'RTL':'LTR')+' · '+(select.selectedIndex+1)+' / '+locales.length;
+ byId('name').textContent=byId('target').textContent=item.name;byId('name').lang=language(item);
+ byId('copy').dir=item.rtl?'rtl':'ltr';byId('copy').lang=language(item);
+ byId('headline').textContent=item.headline;byId('subtitle').textContent=item.subtitle;
+ byId('banner').src=item.banner;byId('banner').alt=item.name+' · '+item.headline;
+ byId('shots').replaceChildren(...steps.map((label,i)=>{
+ const button=document.createElement('button'),image=new Image(),frame=document.createElement('span'),caption=document.createElement('span'),num=document.createElement('b');
+ image.src=item.shots[i];image.alt='';frame.className='shot';frame.append(image);num.textContent='0'+(i+1);caption.className='caption';caption.append(num,label);button.append(frame,caption);
+ button.onclick=()=>{byId('full').src=image.src;byId('full').alt=item.name+' '+label;zoom.showModal()};return button;
+ }));renderText();
+}
+function move(n){select.selectedIndex=(select.selectedIndex+n+locales.length)%locales.length;render()}
+byId('next').onclick=()=>move(1);byId('prev').onclick=()=>move(-1);select.onchange=render;byId('query').oninput=renderText;byId('close').onclick=()=>zoom.close();zoom.onclick=e=>{if(e.target===zoom)zoom.close()};
+if(locales.length)render();
+</script>
+</html>
