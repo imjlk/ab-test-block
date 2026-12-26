@@ -116,26 +116,16 @@ jobs:
                   restore-keys: |
                       bun-install-${{ runner.os }}-${{ env.BUN_VERSION }}-
 
-            - name: Cache wp-env home
-              uses: actions/cache@v5
-              with:
-                  path: |
-                      ~/.wp-env
-                      ~/wp-env
-                  key: wp-env-${{ runner.os }}-${{ matrix.wordpress }}-${{ hashFiles('.wp-env.json', 'package.json', 'bun.lock') }}
-                  restore-keys: |
-                      wp-env-${{ runner.os }}-
-
             - name: Install dependencies
               run: bun install --frozen-lockfile
 
             - name: Build plugin
               run: bun run build
 
+            # A cached wp-env home can skip setup on a runner with a fresh database.
+            # Leave activation to the explicit install and route checks below.
             - name: Start WordPress
-              run: |
-                  bun run env:stop || true
-                  bun run env:start
+              run: ./node_modules/.bin/wp-env start --scripts=false
 
             - name: Verify plugin activation and routes
               shell: bash
