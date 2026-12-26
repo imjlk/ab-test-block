@@ -8,7 +8,7 @@ Would your readers choose **Subscribe free** or **Send me the recipes**? Put bot
 
 **[Try the live experiment in WordPress Playground ↗](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/imjlk/ab-test-block/playground-build/demo.json)**
 
-Switch between A and B, or choose **Edit buttons together** to try your own labels. Save any changes, click the button on the published post and open **View results** back in the editor. Your demo runs in this browser. No signup or hosting is required.
+Switch between A and B, or choose **Edit buttons together** to try your own labels. Save any changes, click the button on the published post and open **View results** back in the editor. The Playground example picks a version on each page load. New tests on your site use sticky assignment by default. No signup or hosting is required.
 
 ## Run your first test
 

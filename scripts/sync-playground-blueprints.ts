@@ -93,6 +93,9 @@ function getPlaygroundDemoPostContent() {
 		experimentId: 'newsletter_cta',
 		experimentLabel: 'Newsletter button copy',
 		previewQueryKey: 'ab_newsletter',
+		// Playground's PHP request handler has its own cookie store. Let
+		// visitors try either version without depending on browser cookies.
+		stickyAssignment: false,
 	} );
 	// The shared editor needs exactly one button per variant. Keep the
 	// common introduction outside the test and use a real in-page target.
@@ -109,7 +112,8 @@ function getPlaygroundDemoPostContent() {
 		experiment
 			.replaceAll( intro, '' )
 			.replaceAll( '#subscribe', '#demo-click' ),
-		'<!-- wp:paragraph {"anchor":"demo-click"} --><p id="demo-click"><strong>Try it.</strong> Switch between A and B or choose <strong>Edit buttons together</strong> and save your changes. Open the published post, click the button, then return to the editor and choose <strong>View results</strong>. This demo records clicks in your browser and never subscribes you.</p><!-- /wp:paragraph -->',
+		'<!-- wp:paragraph {"anchor":"demo-click"} --><p id="demo-click"><strong>Try it.</strong> Switch between A and B or choose <strong>Edit buttons together</strong> and save your changes. Open the published post, click the button, then return to the editor and choose <strong>View results</strong>.</p><!-- /wp:paragraph -->',
+		'<!-- wp:paragraph --><p>This demo picks a version on each page load. Clicks stay in your browser and never subscribe you.</p><!-- /wp:paragraph -->',
 	].join( '\n\n' );
 }
 
