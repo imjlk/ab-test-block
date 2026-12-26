@@ -14,7 +14,7 @@ Test buttons or sections in the block editor. Compare clicks and signups, then k
 
 **Would more readers click “Subscribe free” or “Send me the recipes”?**
 
-Try both on the same page. Add an A/B Test block, choose **Newsletter signup** and change the button text. Keep the headline, offer and destination the same. When readers visit, each sees one version. Open **View results** in the editor to see which invitation gets more clicks.
+Insert **A/B Test** and enter the two button labels in **Quick button test**. Give them the same destination and choose **Create buttons**. Each reader sees one version. Open **View results** to compare clicks in the editor.
 
 **Is a 60% lift enough to switch?** If 15 out of 250 views lead to clicks on A and 24 out of 250 on B, the rates are 6% and 9.6%. That is a 60% relative lift, but the estimated intervals overlap. The report shows why it may be worth waiting. Check daily trends in the chart or open the date-by-date table.
 
@@ -30,11 +30,11 @@ No separate account, tracking snippet or duplicate landing page is required. Wor
 * **Store owners** — Which message brings more visitors to a product page, delivery speed or free shipping?
 * **Designers** — Does a short introduction outperform a longer section with a list of benefits?
 
-Already have a button, heading or group? Select it and choose **Create A/B Test**. You get two editable copies in the same place. Build each version from familiar WordPress blocks. Switch between A, B and an optional C without leaving your post. Start with an even split or type a percentage and the remaining shares adjust automatically.
+Already have a button? Select it and choose **Create A/B Test**. For a single plain button, the editor fills in the original text and link. Change the text for B and choose **Update buttons**. Both versions keep your button style. You can also compare headings or groups, add a third version and adjust traffic shares in the editor.
 
 = From draft to decision =
 
-1. **Build** two or three versions. Try a newsletter, headline, hero, pricing offer, demo booking or guide download. Replace sample text and links.
+1. **Build** two or three versions. For a complete section, expand **Quick-start templates** and pick a layout. Enter the destination in **Shared link** and choose **Apply link** for the sample buttons.
 2. **Choose a goal.** Select the button in each version and use **Primary CTA** to count that action. The starter buttons are already marked.
 3. **Check your work.** Open **Experiment checks** for missing actions, sample links and traffic gaps. After publishing, open **Preview** in the block settings to check each version without adding to its totals.
 4. **Compare** viewable impressions, clicks and click-through rate (CTR) with **View results**. Open **Diagnostics** for shared experiment totals.
@@ -49,9 +49,30 @@ Want to test the next idea? **Use current winner as new baseline** copies the wi
 1. In Plugins, choose Add Plugin. Search for WPTypia A/B Test Block or upload the plugin ZIP.
 2. Activate WPTypia A/B Test Block and edit a post or page in the block editor.
 3. Use the block inserter to find **A/B Test**. The Variant blocks are created inside it automatically.
-4. Exclude experiment pages from shared caches or enable **Shared page cache** for every experiment. Publish, check each preview, then visit the normal URL to collect results.
+4. Enter different labels for A and B, add a **Shared link** and choose **Create buttons**. For a third button, choose A/B/C in **General** before entering the labels.
+5. Exclude experiment pages from shared caches or enable **Shared page cache** for every experiment. Publish, check each preview, then visit the normal URL to collect results.
 
 == Frequently Asked Questions ==
+
+= What can I leave at the defaults? =
+
+A new block splits traffic equally between A and B. Both buttons are primary actions. Click and impression tracking are enabled. Winner selection is off. **Create buttons** fills the empty variants and suggests a name based on the labels if you have not named the experiment. It does not publish the post or change your traffic settings.
+
+Use a full web address, a site path like `/signup/` or a section link like `#join` that exists on the page. **Use example text** gives you sample labels. Choose a real destination before creating the buttons. You can edit the resulting WordPress buttons as usual.
+
+= How do I test an existing design or change one link? =
+
+Use **Create A/B Test** on an existing button, heading, paragraph or group. Change one thing in B. To start with a complete layout, use **Quick-start templates** in an empty test. **Apply link** updates only the marked sample buttons that still point to `#starter-cta`. It preserves links you have already edited. For a different destination in each version, switch between the versions and edit their buttons directly.
+
+= Can I edit all the buttons after saving? =
+
+Choose **Edit buttons together** to see the labels and shared link. **Update buttons** applies the changes in one undo step. **Cancel** discards the edits. Each version must contain just one plain button with the same destination. For different links, formatted labels, bound fields or larger layouts, edit each block directly.
+
+Changing button text or links keeps the existing counts. To measure a new idea separately, choose **Start new experiment** before saving the changes.
+
+= How can I verify the first click? =
+
+Check **Experiment checks → How to run this test**. Save or publish the post, open its normal public URL as an eligible visitor, then click the visible button once. Return to the editor and open **View results** or select **Refresh results**. Only the displayed version should gain a click. A preview link deliberately leaves the counters unchanged. A click measures interest. To count a completed signup, configure a goal on the confirmation page.
 
 = What counts as an impression or click? =
 
@@ -177,6 +198,8 @@ Editable TypeScript, styles, metadata and build configuration are included in th
 
 = 1.0.0 =
 
+* Create a button test with one destination and different labels. Replace untouched template links together and follow the setup guide in the editor.
+* Reuse an existing button's design and link, edit two or three buttons together and undo a template with its goal in one step.
 * Recover an experiment after applying the winner. Preview audience filters without generating events.
 * Plan sample size and duration, check the traffic split and pause new automatic decisions on a mismatch.
 * Retry temporary conversion failures with one receipt per exposure. Add demo and guide templates.

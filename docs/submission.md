@@ -15,7 +15,7 @@
 
 ## 검토자가 확인할 수 있는 동작
 
-> Activate WPTypia A/B Test Block, open a post and insert A/B Test. Choose Newsletter signup. Switch between A and B, replace the sample button links, and publish. Preview links exclude this experiment from counting. Visit the regular URL to generate a viewable impression and a click, then open View results in the editor. No external service or account is required. Source and build instructions are included in the plugin ZIP.
+> Activate WPTypia A/B Test Block, open a post and insert A/B Test. In Quick button test, enter two labels and a shared destination, then choose Create buttons. Try Edit buttons together and undo the change. To start from a single plain WordPress button, select Create A/B Test and change the prefilled B label. For a complete section, expand Quick-start templates and choose Newsletter signup. Use Apply link to replace only the sample links. Publish the post. Preview links exclude this experiment from counting. Visit the regular URL to generate a viewable impression and a click, then open View results in the editor. No external service or account is required. Source and build instructions are included in the plugin ZIP.
 
 ## 승인 후
 

@@ -56,7 +56,7 @@ jobs:
               run: |
                   bun run playground:sync -- \
                     --branch="${PLAYGROUND_BRANCH}" \
-                    --plugin-zip-url="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${PLAYGROUND_BRANCH}/wptypia-ab-test-block.zip"
+                    --plugin-zip-url="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${PLAYGROUND_BRANCH}/wptypia-ab-test-block.zip?rev=${GITHUB_SHA}"
 
             - name: Prepare generated branch contents
               shell: bash

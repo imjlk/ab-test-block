@@ -1950,3 +1950,83 @@ msgstr "eksperimen"
 msgctxt "block keyword"
 msgid "split test"
 msgstr "uji terpisah"
+
+# Quick button setup
+#: build/blocks/experiment/index.js:12
+msgid "Quick button test"
+msgstr "Uji tombol cepat"
+
+#: build/blocks/experiment/index.js:12
+msgid "Replace sample links"
+msgstr "Ganti tautan contoh"
+
+#: build/blocks/experiment/index.js:12
+msgid "Use example text"
+msgstr "Gunakan teks contoh"
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s is the variant letter, for example A.
+msgid "Button text %s"
+msgstr "Teks tombol %s"
+
+#: build/blocks/experiment/index.js:13
+msgid "Shared link"
+msgstr "Tautan bersama"
+
+#: build/blocks/experiment/index.js:13
+msgid "Create buttons"
+msgstr "Buat tombol"
+
+#: build/blocks/experiment/index.js:13
+msgid "Apply link"
+msgstr "Terapkan tautan"
+
+#: build/blocks/experiment/index.js:12
+msgid "Give each button different text."
+msgstr "Masukkan teks yang berbeda untuk setiap tombol."
+
+#: build/blocks/experiment/index.js:12
+msgid "Use a web address, /path or #section. Replace sample links."
+msgstr "Ganti tautan contoh dengan alamat web, /jalur atau #bagian."
+
+#: build/blocks/experiment/index.js:12
+msgid "Each variant gets a button with the same destination. Edit the buttons like any other block."
+msgstr "Tiap varian mendapat tombol dengan tujuan yang sama. Sunting tombol seperti blok lainnya."
+
+#: build/blocks/experiment/index.js:12
+msgid "Only sample button links will change."
+msgstr "Hanya tautan tombol contoh yang akan berubah."
+
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:65
+msgid "How to run this test"
+msgstr "Cara menjalankan pengujian"
+
+#: build/blocks/experiment/index.js:13
+msgid "Compare the variants and check their links. Change one thing at a time."
+msgstr "Bandingkan varian dan periksa tautannya. Ubah satu hal saja setiap kali."
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s is the conversion goal key.
+msgid "Add the goal “%s” to your confirmation page to count conversions."
+msgstr "Tambahkan sasaran “%s” ke halaman konfirmasi untuk menghitung konversi."
+
+#: build/blocks/experiment/index.js:14
+msgid "Save or publish, then open the post and click a button. Variant previews do not count."
+msgstr "Simpan atau terbitkan pos, lalu buka pos di situs dan klik tombol. Pratinjau varian tidak dihitung."
+
+#: build/blocks/experiment/index.js:14
+msgid "Return to the editor and choose View results. Refresh the results to see new clicks."
+msgstr "Kembali ke penyunting dan pilih “Lihat hasil”. Segarkan hasil untuk melihat klik baru."
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit buttons together"
+msgstr "Edit tombol sekaligus"
+
+#: build/blocks/experiment/index.js:13
+msgid "Update buttons"
+msgstr "Perbarui tombol"
+
+#: build/blocks/experiment/index.js:12
+msgid "Editing buttons keeps the current results. Start a new experiment to measure new copy separately."
+msgstr "Hasil saat ini tetap tersimpan saat Anda mengedit tombol. Mulai eksperimen baru untuk mengukur dampak teks baru secara terpisah."

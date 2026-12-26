@@ -419,6 +419,9 @@ async function testRelease() {
 			const child = blocks.createBlock( 'core/button', {
 				text: 'Main link',
 				url: '#signup',
+				className: 'is-style-outline',
+				linkTarget: '_blank',
+				rel: 'noreferrer noopener',
 			} );
 			editor.insertBlock(
 				blocks.createBlock( 'core/buttons', {}, [ child ] )
@@ -429,6 +432,23 @@ async function testRelease() {
 			.getByRole( 'button', { name: 'Create A/B Test', exact: true } )
 			.click();
 		await sidebar.getByLabel( 'Experiment label' ).waitFor();
+		const quick = frame.locator( '.abtb-quick' );
+		await quick.getByLabel( 'Button text B' ).waitFor();
+		assert.equal(
+			await quick.getByLabel( 'Button text A' ).inputValue(),
+			'Main link'
+		);
+		assert.equal(
+			await quick.getByLabel( 'Shared link' ).inputValue(),
+			'#signup'
+		);
+		const applyText = quick.getByRole( 'button', {
+			name: 'Update buttons',
+		} );
+		assert.ok( await applyText.isDisabled() );
+		await quick.getByLabel( 'Button text B' ).fill( 'Try this link' );
+		await applyText.click();
+		await quick.waitFor( { state: 'hidden' } );
 		await page.evaluate( () =>
 			window.wp.data.dispatch( 'core/editor' ).savePost()
 		);
@@ -445,6 +465,10 @@ async function testRelease() {
 				return [
 					buttons.name,
 					button.attributes.url,
+					String( button.attributes.text ),
+					button.attributes.className,
+					button.attributes.linkTarget,
+					button.attributes.rel,
 					button.isValid &&
 						buttons.isValid &&
 						v.isValid &&
@@ -453,8 +477,24 @@ async function testRelease() {
 			} );
 		} );
 		assert.deepEqual( savedButtons, [
-			[ 'core/buttons', '#signup', true ],
-			[ 'core/buttons', '#signup', true ],
+			[
+				'core/buttons',
+				'#signup',
+				'Main link',
+				'is-style-outline',
+				'_blank',
+				'noreferrer noopener',
+				true,
+			],
+			[
+				'core/buttons',
+				'#signup',
+				'Try this link',
+				'is-style-outline',
+				'_blank',
+				'noreferrer noopener',
+				true,
+			],
 		] );
 		assert.deepEqual( errors, [] );
 		process.stdout.write(

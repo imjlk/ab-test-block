@@ -1882,3 +1882,83 @@ msgstr "実験"
 msgctxt "block keyword"
 msgid "split test"
 msgstr "分割テスト"
+
+# Quick button setup
+#: build/blocks/experiment/index.js:12
+msgid "Quick button test"
+msgstr "ボタンの簡単テスト"
+
+#: build/blocks/experiment/index.js:12
+msgid "Replace sample links"
+msgstr "サンプルリンクを置換"
+
+#: build/blocks/experiment/index.js:12
+msgid "Use example text"
+msgstr "例文を入力"
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s is the variant letter, for example A.
+msgid "Button text %s"
+msgstr "ボタン %s のテキスト"
+
+#: build/blocks/experiment/index.js:13
+msgid "Shared link"
+msgstr "共通のリンク"
+
+#: build/blocks/experiment/index.js:13
+msgid "Create buttons"
+msgstr "ボタンを作成"
+
+#: build/blocks/experiment/index.js:13
+msgid "Apply link"
+msgstr "リンクを適用"
+
+#: build/blocks/experiment/index.js:12
+msgid "Give each button different text."
+msgstr "ボタンごとに違う文言を入力してください。"
+
+#: build/blocks/experiment/index.js:12
+msgid "Use a web address, /path or #section. Replace sample links."
+msgstr "サンプルリンクをウェブアドレス、/path または #section に置き換えてください。"
+
+#: build/blocks/experiment/index.js:12
+msgid "Each variant gets a button with the same destination. Edit the buttons like any other block."
+msgstr "各案に同じリンク先のボタンを作成します。通常のブロックと同じように編集できます。"
+
+#: build/blocks/experiment/index.js:12
+msgid "Only sample button links will change."
+msgstr "サンプルボタンのリンクだけが変わります。"
+
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:65
+msgid "How to run this test"
+msgstr "テストの進め方"
+
+#: build/blocks/experiment/index.js:13
+msgid "Compare the variants and check their links. Change one thing at a time."
+msgstr "各案のリンクを確認し、一度に一つの要素だけを変えましょう。"
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s is the conversion goal key.
+msgid "Add the goal “%s” to your confirmation page to count conversions."
+msgstr "コンバージョンを計測するには、完了ページに目標「%s」を追加してください。"
+
+#: build/blocks/experiment/index.js:14
+msgid "Save or publish, then open the post and click a button. Variant previews do not count."
+msgstr "保存または公開したら、公開中の投稿でボタンを押します。各案のプレビューは集計されません。"
+
+#: build/blocks/experiment/index.js:14
+msgid "Return to the editor and choose View results. Refresh the results to see new clicks."
+msgstr "エディターに戻り「結果を見る」を選択し、結果を更新して新しいクリックを確認します。"
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit buttons together"
+msgstr "ボタンをまとめて編集"
+
+#: build/blocks/experiment/index.js:13
+msgid "Update buttons"
+msgstr "ボタンを更新"
+
+#: build/blocks/experiment/index.js:12
+msgid "Editing buttons keeps the current results. Start a new experiment to measure new copy separately."
+msgstr "ボタンを編集してもこれまでの結果は残ります。新しい文言の効果を個別に測定するには、新しいテストを開始してください。"

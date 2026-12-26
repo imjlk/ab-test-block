@@ -2105,7 +2105,7 @@ async function runEditorSmoke(
 	const templateFrame = await selectParentBlock( adminPage, 'e2etemplate1' );
 	await templateFrame
 		.getByText( 'Quick-start templates' )
-		.waitFor( { state: 'visible', timeout: 8000 } );
+		.click( { timeout: 8000 } );
 	await templateFrame
 		.getByRole( 'button', { name: 'Headline + body + button' } )
 		.click();

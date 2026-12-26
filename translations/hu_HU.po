@@ -1947,3 +1947,83 @@ msgstr "kísérlet"
 msgctxt "block keyword"
 msgid "split test"
 msgstr "megosztott teszt"
+
+# Quick button setup
+#: build/blocks/experiment/index.js:12
+msgid "Quick button test"
+msgstr "Gyors gombteszt"
+
+#: build/blocks/experiment/index.js:12
+msgid "Replace sample links"
+msgstr "Mintahivatkozások cseréje"
+
+#: build/blocks/experiment/index.js:12
+msgid "Use example text"
+msgstr "Mintaszövegek használata"
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s is the variant letter, for example A.
+msgid "Button text %s"
+msgstr "A(z) %s gomb szövege"
+
+#: build/blocks/experiment/index.js:13
+msgid "Shared link"
+msgstr "Közös hivatkozás"
+
+#: build/blocks/experiment/index.js:13
+msgid "Create buttons"
+msgstr "Gombok létrehozása"
+
+#: build/blocks/experiment/index.js:13
+msgid "Apply link"
+msgstr "Hivatkozás alkalmazása"
+
+#: build/blocks/experiment/index.js:12
+msgid "Give each button different text."
+msgstr "Adjon meg eltérő szöveget minden gombhoz."
+
+#: build/blocks/experiment/index.js:12
+msgid "Use a web address, /path or #section. Replace sample links."
+msgstr "Cserélje a mintahivatkozásokat webcímre, /útvonalra vagy #szakaszra."
+
+#: build/blocks/experiment/index.js:12
+msgid "Each variant gets a button with the same destination. Edit the buttons like any other block."
+msgstr "Minden változat azonos célra mutató gombot kap. A gombok más blokkokhoz hasonlóan szerkeszthetők."
+
+#: build/blocks/experiment/index.js:12
+msgid "Only sample button links will change."
+msgstr "Csak a mintagombok hivatkozásai módosulnak."
+
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:65
+msgid "How to run this test"
+msgstr "A teszt futtatása"
+
+#: build/blocks/experiment/index.js:13
+msgid "Compare the variants and check their links. Change one thing at a time."
+msgstr "Hasonlítsa össze a változatokat, és ellenőrizze a hivatkozásokat. Egyszerre csak egy dolgot változtasson."
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s is the conversion goal key.
+msgid "Add the goal “%s” to your confirmation page to count conversions."
+msgstr "A konverziók méréséhez adja hozzá a(z) „%s” célt a visszaigazoló oldalhoz."
+
+#: build/blocks/experiment/index.js:14
+msgid "Save or publish, then open the post and click a button. Variant previews do not count."
+msgstr "Mentse vagy tegye közzé a bejegyzést, majd nyissa meg a webhelyen, és kattintson egy gombra. Az előnézetek nem számítanak."
+
+#: build/blocks/experiment/index.js:14
+msgid "Return to the editor and choose View results. Refresh the results to see new clicks."
+msgstr "Térjen vissza a szerkesztőbe, és válassza a(z) „Eredmények” lehetőséget. Az új kattintásokhoz frissítse az eredményeket."
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit buttons together"
+msgstr "Gombok közös szerkesztése"
+
+#: build/blocks/experiment/index.js:13
+msgid "Update buttons"
+msgstr "Gombok frissítése"
+
+#: build/blocks/experiment/index.js:12
+msgid "Editing buttons keeps the current results. Start a new experiment to measure new copy separately."
+msgstr "A gombok szerkesztésekor megmaradnak az eddigi eredmények. Az új szöveg hatásának külön méréséhez indítson új kísérletet."

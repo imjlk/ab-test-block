@@ -1882,3 +1882,83 @@ msgstr "实验"
 msgctxt "block keyword"
 msgid "split test"
 msgstr "拆分测试"
+
+# Quick button setup
+#: build/blocks/experiment/index.js:12
+msgid "Quick button test"
+msgstr "快速测试按钮文案"
+
+#: build/blocks/experiment/index.js:12
+msgid "Replace sample links"
+msgstr "替换示例链接"
+
+#: build/blocks/experiment/index.js:12
+msgid "Use example text"
+msgstr "填入示例文案"
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s is the variant letter, for example A.
+msgid "Button text %s"
+msgstr "按钮 %s 的文案"
+
+#: build/blocks/experiment/index.js:13
+msgid "Shared link"
+msgstr "共用链接"
+
+#: build/blocks/experiment/index.js:13
+msgid "Create buttons"
+msgstr "创建按钮"
+
+#: build/blocks/experiment/index.js:13
+msgid "Apply link"
+msgstr "应用链接"
+
+#: build/blocks/experiment/index.js:12
+msgid "Give each button different text."
+msgstr "请为每个按钮输入不同的文案。"
+
+#: build/blocks/experiment/index.js:12
+msgid "Use a web address, /path or #section. Replace sample links."
+msgstr "请用网址、/路径或 #锚点替换示例链接。"
+
+#: build/blocks/experiment/index.js:12
+msgid "Each variant gets a button with the same destination. Edit the buttons like any other block."
+msgstr "每个版本都会生成一个指向相同地址的按钮，可像普通区块一样编辑。"
+
+#: build/blocks/experiment/index.js:12
+msgid "Only sample button links will change."
+msgstr "只会更改示例按钮的链接。"
+
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:65
+msgid "How to run this test"
+msgstr "如何进行测试"
+
+#: build/blocks/experiment/index.js:13
+msgid "Compare the variants and check their links. Change one thing at a time."
+msgstr "比较各版本并检查链接。每次只更改一个要素。"
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s is the conversion goal key.
+msgid "Add the goal “%s” to your confirmation page to count conversions."
+msgstr "要统计转化，请在确认页面添加目标“%s”。"
+
+#: build/blocks/experiment/index.js:14
+msgid "Save or publish, then open the post and click a button. Variant previews do not count."
+msgstr "保存或发布后，打开已发布的文章并点击按钮。预览各版本时不会计入统计。"
+
+#: build/blocks/experiment/index.js:14
+msgid "Return to the editor and choose View results. Refresh the results to see new clicks."
+msgstr "返回编辑器，选择“查看结果”。刷新结果即可查看新增点击。"
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit buttons together"
+msgstr "批量编辑按钮"
+
+#: build/blocks/experiment/index.js:13
+msgid "Update buttons"
+msgstr "更新按钮"
+
+#: build/blocks/experiment/index.js:12
+msgid "Editing buttons keeps the current results. Start a new experiment to measure new copy separately."
+msgstr "编辑按钮会保留当前结果。若要单独衡量新文案的效果，请开始新的实验。"

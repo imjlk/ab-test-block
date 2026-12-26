@@ -1,5 +1,11 @@
 # ab-test-block
 
+## Unreleased
+
+- Build a two- or three-button test with a shared link, edit the resulting WordPress buttons and undo the setup in one step.
+- Prefill a test from a single existing button, edit labels and the shared link together, and undo a starter layout and its goal in a single step.
+- Replace template links together without overwriting previously edited destinations. Reopen the setup guide from Experiment checks.
+
 ## 1.0.0 — 2026-12-21
 
 - Check new random impressions for sample ratio mismatch before automatically selecting a winner. Plan per-variant sample sizes and a UTC end date.

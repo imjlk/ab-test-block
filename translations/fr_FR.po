@@ -1955,3 +1955,83 @@ msgstr "expérience"
 msgctxt "block keyword"
 msgid "split test"
 msgstr "test comparatif"
+
+# Quick button setup
+#: build/blocks/experiment/index.js:12
+msgid "Quick button test"
+msgstr "Test rapide de boutons"
+
+#: build/blocks/experiment/index.js:12
+msgid "Replace sample links"
+msgstr "Remplacer les liens d’exemple"
+
+#: build/blocks/experiment/index.js:12
+msgid "Use example text"
+msgstr "Utiliser les textes d’exemple"
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s is the variant letter, for example A.
+msgid "Button text %s"
+msgstr "Texte du bouton %s"
+
+#: build/blocks/experiment/index.js:13
+msgid "Shared link"
+msgstr "Lien commun"
+
+#: build/blocks/experiment/index.js:13
+msgid "Create buttons"
+msgstr "Créer les boutons"
+
+#: build/blocks/experiment/index.js:13
+msgid "Apply link"
+msgstr "Appliquer le lien"
+
+#: build/blocks/experiment/index.js:12
+msgid "Give each button different text."
+msgstr "Saisissez un texte différent pour chaque bouton."
+
+#: build/blocks/experiment/index.js:12
+msgid "Use a web address, /path or #section. Replace sample links."
+msgstr "Remplacez les liens d’exemple par une adresse web, /chemin ou #section."
+
+#: build/blocks/experiment/index.js:12
+msgid "Each variant gets a button with the same destination. Edit the buttons like any other block."
+msgstr "Chaque variante aura un bouton avec la même destination. Modifiez ces boutons comme les autres blocs."
+
+#: build/blocks/experiment/index.js:12
+msgid "Only sample button links will change."
+msgstr "Seuls les liens des boutons d’exemple seront modifiés."
+
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:65
+msgid "How to run this test"
+msgstr "Comment réaliser ce test"
+
+#: build/blocks/experiment/index.js:13
+msgid "Compare the variants and check their links. Change one thing at a time."
+msgstr "Comparez les variantes et vérifiez les liens. Ne modifiez qu’un élément à la fois."
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s is the conversion goal key.
+msgid "Add the goal “%s” to your confirmation page to count conversions."
+msgstr "Ajoutez l’objectif « %s » à la page de confirmation pour compter les conversions."
+
+#: build/blocks/experiment/index.js:14
+msgid "Save or publish, then open the post and click a button. Variant previews do not count."
+msgstr "Enregistrez ou publiez l’article, ouvrez-le sur le site et cliquez sur un bouton. Les aperçus ne sont pas comptabilisés."
+
+#: build/blocks/experiment/index.js:14
+msgid "Return to the editor and choose View results. Refresh the results to see new clicks."
+msgstr "Dans l’éditeur, sélectionnez « Voir les résultats ». Actualisez les résultats pour voir les nouveaux clics."
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit buttons together"
+msgstr "Modifier les boutons ensemble"
+
+#: build/blocks/experiment/index.js:13
+msgid "Update buttons"
+msgstr "Mettre à jour les boutons"
+
+#: build/blocks/experiment/index.js:12
+msgid "Editing buttons keeps the current results. Start a new experiment to measure new copy separately."
+msgstr "La modification des boutons conserve les résultats actuels. Lancez une nouvelle expérience pour mesurer séparément les effets des nouveaux libellés."

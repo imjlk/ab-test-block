@@ -1,5 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import type { AbTestExperimentAttributes, VariantKey } from '../../types';
+import { isSampleLink } from './quick-start';
 import { getVariantKeys } from '../../lib/experiment';
 import type { BlockRecord } from './editor-types';
 
@@ -7,9 +8,7 @@ function hasUnfinishedLink( blocks: BlockRecord[] ): boolean {
 	return blocks.some( ( block ) => {
 		const url = String( block.attributes.url ?? '' ).trim();
 		return (
-			( block.name === 'core/button' &&
-				( ! url ||
-					[ '#', '#starter-cta', '#subscribe' ].includes( url ) ) ) ||
+			( block.name === 'core/button' && isSampleLink( url ) ) ||
 			( [ 'core/paragraph', 'core/heading', 'core/html' ].includes(
 				block.name ?? ''
 			) &&

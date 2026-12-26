@@ -8,15 +8,24 @@ Would your readers choose **Subscribe free** or **Send me the recipes**? Put bot
 
 **[Try the live experiment in WordPress Playground ↗](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/imjlk/ab-test-block/playground-build/demo.json)**
 
-Switch A and B in the editor. Click a button on the published post and open **View results** back in the editor. Your demo runs in this browser. No signup or hosting is required.
+Switch between A and B, or choose **Edit buttons together** to try your own labels. Save any changes, click the button on the published post and open **View results** back in the editor. Your demo runs in this browser. No signup or hosting is required.
 
-## Try it on a post
+## Run your first test
 
-1. Install the ZIP and activate **WPTypia A/B Test Block**. Insert **A/B Test** in a post or page.
-2. Choose **Newsletter signup**. Keep the offer and destination the same. Replace the sample links in A and B. The **Primary CTA** button is already marked in each.
-3. Pick a split in **Traffic Allocation**. For a third version, choose A/B/C in **General**.
-4. Exclude the page from shared caches or enable **Shared page cache** for every experiment on it. Save, then use **Preview** in the inspector to open a version without counting it. A regular visit to the published URL counts.
-5. Open **View results**. Use **Winning Rules → Manual** to keep one version, then save. Open **Experiment checks** to review actions, links and traffic. In Automatic mode the recommendation stays advisory until you enable locking.
+1. Insert **A/B Test** in a post. Under **Quick button test**, enter two different labels or select **Use example text**.
+2. Enter your **Shared link**, such as `/signup/`, and choose **Create buttons**. The new buttons share that destination and are already marked for click tracking. A fresh block splits traffic 50/50 and leaves winner selection off.
+3. Check **Experiment checks**. If the page uses a shared cache, enable **Shared page cache** for every experiment on that page or exclude it from the cache.
+4. Save or publish. Use the variant **Preview** links to check each design without affecting the totals. To test measurement, visit the regular published post and click the visible button.
+5. In the editor, choose **View results** and **Refresh results**. A test click should appear only under the version that was shown. A signup requires a separate conversion goal.
+
+| Starting point | What to do |
+| --- | --- |
+| A button with two labels | Fill in **Quick button test**. For a third label, set **General → Variant count** to A/B/C first. |
+| An existing button or section | Choose **Create A/B Test**. For one plain button, change B in the prefilled form and choose **Update buttons**. For a section, edit B directly. |
+| An entire layout | Expand **Quick-start templates**, choose a starter and enter the shared destination. **Apply link** updates untouched sample buttons only. |
+| Custom content | Add blocks in the empty variant and switch to B. Edit the content of each version directly. |
+
+**Edit buttons together** reopens the form after saving. It works when each version consists of a single plain button with the same link. You can cancel drafts or undo an applied change in one step. Formatted labels, data bindings and different destinations stay in the native block editor. Existing results stay with the test. Use **Start new experiment** for a fresh comparison.
 
 ![Sample experiment with 250 impressions per version, comparing 15 clicks with 24.](.wordpress-org/screenshot-3.png)
 
@@ -109,6 +118,7 @@ bunx playwright install chromium
 bun run env:start
 bun run test:wordpress
 bun run smoke:e2e
+bun run smoke:e2e:quick
 bun run smoke:e2e:roundtrip
 bun run smoke:e2e:migration
 bun run smoke:e2e:release

@@ -73,6 +73,10 @@ test( 'editor catalogs resolve in WordPress i18n, including every reporting peri
 			'Net product sales',
 			'Shared page cache',
 			'Experiment checks',
+			'Quick button test',
+			'Edit buttons together',
+			'Update buttons',
+			'Replace sample links',
 			'CTR intervals overlap. Keep testing.',
 		] ) {
 			assert.ok(

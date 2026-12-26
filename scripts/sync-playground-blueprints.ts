@@ -94,9 +94,22 @@ function getPlaygroundDemoPostContent() {
 		experimentLabel: 'Newsletter button copy',
 		previewQueryKey: 'ab_newsletter',
 	} );
+	// The shared editor needs exactly one button per variant. Keep the
+	// common introduction outside the test and use a real in-page target.
+	const intro = experiment.match(
+		/<!-- wp:heading [\s\S]*?<!-- \/wp:paragraph -->/
+	)?.[ 0 ];
+	if ( ! intro || experiment.split( intro ).length !== 3 ) {
+		throw new Error(
+			'Expected both demo variants to share an introduction.'
+		);
+	}
 	return [
-		experiment,
-		'<!-- wp:paragraph {"anchor":"subscribe"} --><p id="subscribe"><strong>Try it.</strong> Switch between A and B in the editor. Open the published post and click the button, then return to the editor and open <strong>View results</strong>. This demo records clicks in your browser and never subscribes you.</p><!-- /wp:paragraph -->',
+		intro,
+		experiment
+			.replaceAll( intro, '' )
+			.replaceAll( '#subscribe', '#demo-click' ),
+		'<!-- wp:paragraph {"anchor":"demo-click"} --><p id="demo-click"><strong>Try it.</strong> Switch between A and B or choose <strong>Edit buttons together</strong> and save your changes. Open the published post, click the button, then return to the editor and choose <strong>View results</strong>. This demo records clicks in your browser and never subscribes you.</p><!-- /wp:paragraph -->',
 	].join( '\n\n' );
 }
 

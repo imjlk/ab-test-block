@@ -1925,3 +1925,83 @@ msgstr "thử nghiệm"
 msgctxt "block keyword"
 msgid "split test"
 msgstr "thử nghiệm phân tách"
+
+# Quick button setup
+#: build/blocks/experiment/index.js:12
+msgid "Quick button test"
+msgstr "Thử nhanh các nút"
+
+#: build/blocks/experiment/index.js:12
+msgid "Replace sample links"
+msgstr "Thay liên kết mẫu"
+
+#: build/blocks/experiment/index.js:12
+msgid "Use example text"
+msgstr "Dùng văn bản mẫu"
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s is the variant letter, for example A.
+msgid "Button text %s"
+msgstr "Nội dung nút %s"
+
+#: build/blocks/experiment/index.js:13
+msgid "Shared link"
+msgstr "Liên kết chung"
+
+#: build/blocks/experiment/index.js:13
+msgid "Create buttons"
+msgstr "Tạo nút"
+
+#: build/blocks/experiment/index.js:13
+msgid "Apply link"
+msgstr "Áp dụng liên kết"
+
+#: build/blocks/experiment/index.js:12
+msgid "Give each button different text."
+msgstr "Nhập nội dung khác nhau cho từng nút."
+
+#: build/blocks/experiment/index.js:12
+msgid "Use a web address, /path or #section. Replace sample links."
+msgstr "Thay liên kết mẫu bằng địa chỉ web, /đường-dẫn hoặc #mục."
+
+#: build/blocks/experiment/index.js:12
+msgid "Each variant gets a button with the same destination. Edit the buttons like any other block."
+msgstr "Mỗi phiên bản có một nút dẫn đến cùng một địa chỉ. Bạn có thể sửa nút như các khối khác."
+
+#: build/blocks/experiment/index.js:12
+msgid "Only sample button links will change."
+msgstr "Chỉ liên kết của các nút mẫu sẽ thay đổi."
+
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:65
+msgid "How to run this test"
+msgstr "Cách chạy thử nghiệm"
+
+#: build/blocks/experiment/index.js:13
+msgid "Compare the variants and check their links. Change one thing at a time."
+msgstr "So sánh các phiên bản và kiểm tra liên kết. Mỗi lần chỉ thay đổi một yếu tố."
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s is the conversion goal key.
+msgid "Add the goal “%s” to your confirmation page to count conversions."
+msgstr "Thêm mục tiêu “%s” vào trang xác nhận để đếm lượt chuyển đổi."
+
+#: build/blocks/experiment/index.js:14
+msgid "Save or publish, then open the post and click a button. Variant previews do not count."
+msgstr "Lưu hoặc đăng bài, mở bài trên trang web và nhấn nút. Lượt xem trước không được tính."
+
+#: build/blocks/experiment/index.js:14
+msgid "Return to the editor and choose View results. Refresh the results to see new clicks."
+msgstr "Quay lại trình soạn thảo và chọn “Xem kết quả”. Làm mới kết quả để xem các lượt nhấp mới."
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit buttons together"
+msgstr "Chỉnh sửa các nút cùng lúc"
+
+#: build/blocks/experiment/index.js:13
+msgid "Update buttons"
+msgstr "Cập nhật các nút"
+
+#: build/blocks/experiment/index.js:12
+msgid "Editing buttons keeps the current results. Start a new experiment to measure new copy separately."
+msgstr "Khi bạn chỉnh sửa các nút, kết quả hiện tại vẫn được giữ lại. Hãy bắt đầu thử nghiệm mới để đo riêng hiệu quả của nội dung mới."

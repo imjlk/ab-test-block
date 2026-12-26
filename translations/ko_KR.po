@@ -1882,3 +1882,83 @@ msgstr "실험"
 msgctxt "block keyword"
 msgid "split test"
 msgstr "분할 테스트"
+
+# Quick button setup
+#: build/blocks/experiment/index.js:12
+msgid "Quick button test"
+msgstr "버튼 문구 빠른 테스트"
+
+#: build/blocks/experiment/index.js:12
+msgid "Replace sample links"
+msgstr "예시 링크 바꾸기"
+
+#: build/blocks/experiment/index.js:12
+msgid "Use example text"
+msgstr "예시 문구 채우기"
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s is the variant letter, for example A.
+msgid "Button text %s"
+msgstr "%s안 버튼 문구"
+
+#: build/blocks/experiment/index.js:13
+msgid "Shared link"
+msgstr "공통 링크"
+
+#: build/blocks/experiment/index.js:13
+msgid "Create buttons"
+msgstr "버튼 만들기"
+
+#: build/blocks/experiment/index.js:13
+msgid "Apply link"
+msgstr "링크 적용"
+
+#: build/blocks/experiment/index.js:12
+msgid "Give each button different text."
+msgstr "버튼마다 다른 문구를 입력하세요."
+
+#: build/blocks/experiment/index.js:12
+msgid "Use a web address, /path or #section. Replace sample links."
+msgstr "웹 주소, /경로 또는 #위치를 입력하세요. 예시 링크는 바꿔 주세요."
+
+#: build/blocks/experiment/index.js:12
+msgid "Each variant gets a button with the same destination. Edit the buttons like any other block."
+msgstr "각 안에 같은 곳으로 연결되는 버튼을 만듭니다. 만든 후에는 일반 블록처럼 편집할 수 있습니다."
+
+#: build/blocks/experiment/index.js:12
+msgid "Only sample button links will change."
+msgstr "예시 버튼의 링크만 바뀝니다."
+
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:65
+msgid "How to run this test"
+msgstr "실험 진행 방법"
+
+#: build/blocks/experiment/index.js:13
+msgid "Compare the variants and check their links. Change one thing at a time."
+msgstr "각 안을 번갈아 보며 링크를 확인하세요. 한 번에 한 가지만 바꾸세요."
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s is the conversion goal key.
+msgid "Add the goal “%s” to your confirmation page to count conversions."
+msgstr "전환을 집계하려면 완료 페이지에 ‘%s’ 목표를 추가하세요."
+
+#: build/blocks/experiment/index.js:14
+msgid "Save or publish, then open the post and click a button. Variant previews do not count."
+msgstr "저장하거나 발행한 뒤 공개 글을 열고 버튼을 누르세요. 각 안의 미리보기는 집계되지 않습니다."
+
+#: build/blocks/experiment/index.js:14
+msgid "Return to the editor and choose View results. Refresh the results to see new clicks."
+msgstr "편집기에서 ‘결과 보기’를 누르세요. 결과를 새로고침하면 새 클릭이 표시됩니다."
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit buttons together"
+msgstr "버튼 함께 편집"
+
+#: build/blocks/experiment/index.js:13
+msgid "Update buttons"
+msgstr "버튼 수정 적용"
+
+#: build/blocks/experiment/index.js:12
+msgid "Editing buttons keeps the current results. Start a new experiment to measure new copy separately."
+msgstr "버튼을 수정해도 기존 결과는 유지됩니다. 새 문구의 성과를 따로 측정하려면 새 실험을 시작하세요."

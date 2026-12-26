@@ -1926,3 +1926,83 @@ msgstr "experiment"
 msgctxt "block keyword"
 msgid "split test"
 msgstr "delat test"
+
+# Quick button setup
+#: build/blocks/experiment/index.js:12
+msgid "Quick button test"
+msgstr "Snabbtest av knappar"
+
+#: build/blocks/experiment/index.js:12
+msgid "Replace sample links"
+msgstr "Ersätt exempellänkar"
+
+#: build/blocks/experiment/index.js:12
+msgid "Use example text"
+msgstr "Använd exempeltexter"
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s is the variant letter, for example A.
+msgid "Button text %s"
+msgstr "Knapptext %s"
+
+#: build/blocks/experiment/index.js:13
+msgid "Shared link"
+msgstr "Gemensam länk"
+
+#: build/blocks/experiment/index.js:13
+msgid "Create buttons"
+msgstr "Skapa knappar"
+
+#: build/blocks/experiment/index.js:13
+msgid "Apply link"
+msgstr "Använd länken"
+
+#: build/blocks/experiment/index.js:12
+msgid "Give each button different text."
+msgstr "Skriv olika texter för knapparna."
+
+#: build/blocks/experiment/index.js:12
+msgid "Use a web address, /path or #section. Replace sample links."
+msgstr "Ersätt exempellänkar med en webbadress, /sökväg eller #avsnitt."
+
+#: build/blocks/experiment/index.js:12
+msgid "Each variant gets a button with the same destination. Edit the buttons like any other block."
+msgstr "Varje variant får en knapp med samma mål. Redigera knapparna som andra block."
+
+#: build/blocks/experiment/index.js:12
+msgid "Only sample button links will change."
+msgstr "Bara exempelknapparnas länkar ändras."
+
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:65
+msgid "How to run this test"
+msgstr "Så här kör du testet"
+
+#: build/blocks/experiment/index.js:13
+msgid "Compare the variants and check their links. Change one thing at a time."
+msgstr "Jämför varianterna och kontrollera länkarna. Ändra en sak i taget."
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s is the conversion goal key.
+msgid "Add the goal “%s” to your confirmation page to count conversions."
+msgstr "Lägg till målet ”%s” på bekräftelsesidan för att räkna konverteringar."
+
+#: build/blocks/experiment/index.js:14
+msgid "Save or publish, then open the post and click a button. Variant previews do not count."
+msgstr "Spara eller publicera inlägget, öppna det på webbplatsen och klicka på en knapp. Förhandsvisningar räknas inte."
+
+#: build/blocks/experiment/index.js:14
+msgid "Return to the editor and choose View results. Refresh the results to see new clicks."
+msgstr "Gå tillbaka till redigeraren och välj ”Visa resultat”. Uppdatera resultaten för att se nya klick."
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit buttons together"
+msgstr "Redigera knapparna tillsammans"
+
+#: build/blocks/experiment/index.js:13
+msgid "Update buttons"
+msgstr "Uppdatera knapparna"
+
+#: build/blocks/experiment/index.js:12
+msgid "Editing buttons keeps the current results. Start a new experiment to measure new copy separately."
+msgstr "När du redigerar knapparna behålls de nuvarande resultaten. Starta ett nytt experiment för att mäta effekten av den nya texten separat."

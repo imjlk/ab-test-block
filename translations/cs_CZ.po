@@ -1936,3 +1936,83 @@ msgstr "experiment"
 msgctxt "block keyword"
 msgid "split test"
 msgstr "rozdělený test"
+
+# Quick button setup
+#: build/blocks/experiment/index.js:12
+msgid "Quick button test"
+msgstr "Rychlý test tlačítek"
+
+#: build/blocks/experiment/index.js:12
+msgid "Replace sample links"
+msgstr "Nahradit ukázkové odkazy"
+
+#: build/blocks/experiment/index.js:12
+msgid "Use example text"
+msgstr "Použít ukázkové texty"
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s is the variant letter, for example A.
+msgid "Button text %s"
+msgstr "Text tlačítka %s"
+
+#: build/blocks/experiment/index.js:13
+msgid "Shared link"
+msgstr "Společný odkaz"
+
+#: build/blocks/experiment/index.js:13
+msgid "Create buttons"
+msgstr "Vytvořit tlačítka"
+
+#: build/blocks/experiment/index.js:13
+msgid "Apply link"
+msgstr "Použít odkaz"
+
+#: build/blocks/experiment/index.js:12
+msgid "Give each button different text."
+msgstr "Každému tlačítku dejte jiný text."
+
+#: build/blocks/experiment/index.js:12
+msgid "Use a web address, /path or #section. Replace sample links."
+msgstr "Nahraďte ukázkové odkazy webovou adresou, /cestou nebo #sekcí."
+
+#: build/blocks/experiment/index.js:12
+msgid "Each variant gets a button with the same destination. Edit the buttons like any other block."
+msgstr "Každá varianta získá tlačítko se stejným cílem. Tlačítka lze upravovat jako jiné bloky."
+
+#: build/blocks/experiment/index.js:12
+msgid "Only sample button links will change."
+msgstr "Změní se pouze odkazy ukázkových tlačítek."
+
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:65
+msgid "How to run this test"
+msgstr "Jak spustit test"
+
+#: build/blocks/experiment/index.js:13
+msgid "Compare the variants and check their links. Change one thing at a time."
+msgstr "Porovnejte varianty a zkontrolujte odkazy. Vždy měňte jen jeden prvek."
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s is the conversion goal key.
+msgid "Add the goal “%s” to your confirmation page to count conversions."
+msgstr "Pro měření konverzí přidejte na potvrzovací stránku cíl „%s“."
+
+#: build/blocks/experiment/index.js:14
+msgid "Save or publish, then open the post and click a button. Variant previews do not count."
+msgstr "Příspěvek uložte nebo publikujte, otevřete jej na webu a klikněte na tlačítko. Náhledy variant se nepočítají."
+
+#: build/blocks/experiment/index.js:14
+msgid "Return to the editor and choose View results. Refresh the results to see new clicks."
+msgstr "Vraťte se do editoru a vyberte „Zobrazit výsledky“. Obnovte výsledky a zobrazí se nová kliknutí."
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit buttons together"
+msgstr "Upravit tlačítka společně"
+
+#: build/blocks/experiment/index.js:13
+msgid "Update buttons"
+msgstr "Aktualizovat tlačítka"
+
+#: build/blocks/experiment/index.js:12
+msgid "Editing buttons keeps the current results. Start a new experiment to measure new copy separately."
+msgstr "Při úpravě tlačítek se zachovají dosavadní výsledky. Pokud chcete měřit účinek nového textu zvlášť, spusťte nový experiment."

@@ -67,6 +67,7 @@
 		"wordpress-org:brand": "tsx scripts/wordpress-org-brand.ts",
 		"test": "tsx --test tests/*.test.ts",
 		"test:wordpress": "tsx scripts/test-wordpress.ts",
+		"smoke:e2e:quick": "tsx scripts/playwright-quick-start.ts",
 		"smoke:e2e:roundtrip": "tsx scripts/playwright-roundtrip.ts",
 		"package:zip": "bun run release:check && wp-scripts plugin-zip --root-folder=wptypia-ab-test-block && zip -qd wptypia-ab-test-block.zip wptypia-ab-test-block/README.md 'wptypia-ab-test-block/*/typia-validator.php'",
 		"wordpress-org:kit": "bun run wordpress-org:preflight && tsx scripts/wordpress-org-kit.ts",

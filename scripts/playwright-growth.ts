@@ -270,6 +270,10 @@ async function testGrowth() {
 				);
 			} );
 			await frame
+				.getByText( 'Quick-start templates', { exact: true } )
+				.first()
+				.click();
+			await frame
 				.getByRole( 'button', { name: label, exact: true } )
 				.first()
 				.click();

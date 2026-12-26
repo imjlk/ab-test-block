@@ -61,6 +61,9 @@ async function main() {
 		await label.press( 'Tab' );
 		await sidebar.getByLabel( 'Variant count' ).selectOption( '3' );
 		await frame
+			.getByText( 'Quick-start templates', { exact: true } )
+			.click();
+		await frame
 			.getByRole( 'button', { name: 'Pricing / offer framing' } )
 			.click();
 		await frame

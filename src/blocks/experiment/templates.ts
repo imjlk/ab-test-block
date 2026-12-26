@@ -6,7 +6,7 @@ import type {
 	StarterTemplateId,
 	StarterTemplateOption,
 } from './editor-types';
-import { getPlainTextContent } from './cta';
+import { TEMPLATE_LINK } from './quick-start';
 
 // Each set isolates one variable. Placeholders should read like real page copy.
 function getStarterSeed( template: StarterTemplateId, key: VariantKey ) {
@@ -234,29 +234,15 @@ export function createStarterTemplateBlocks(
 	}
 }
 
-function createPrimaryCtaButtonsBlock( text: string ) {
+export function createPrimaryCtaButtonsBlock(
+	text: string,
+	url = TEMPLATE_LINK
+) {
 	return createBlock( 'core/buttons', {}, [
 		createBlock( 'core/button', {
 			className: 'abtest-cta',
 			text,
-			url: '#starter-cta',
+			url,
 		} ),
 	] );
-}
-
-export function isStarterTemplateSeedState( blocks: BlockRecord[] ) {
-	if ( blocks.length === 0 ) {
-		return true;
-	}
-	if ( blocks.length !== 1 ) {
-		return false;
-	}
-
-	const [ firstBlock ] = blocks;
-
-	return (
-		firstBlock?.name === 'core/paragraph' &&
-		( firstBlock.innerBlocks?.length ?? 0 ) === 0 &&
-		getPlainTextContent( firstBlock.attributes.content ) === ''
-	);
 }

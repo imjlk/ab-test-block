@@ -1928,3 +1928,83 @@ msgstr "تجربة"
 msgctxt "block keyword"
 msgid "split test"
 msgstr "اختبار مقسّم"
+
+# Quick button setup
+#: build/blocks/experiment/index.js:12
+msgid "Quick button test"
+msgstr "اختبار سريع للأزرار"
+
+#: build/blocks/experiment/index.js:12
+msgid "Replace sample links"
+msgstr "استبدال الروابط التجريبية"
+
+#: build/blocks/experiment/index.js:12
+msgid "Use example text"
+msgstr "استخدام نصوص تجريبية"
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s is the variant letter, for example A.
+msgid "Button text %s"
+msgstr "نص الزر %s"
+
+#: build/blocks/experiment/index.js:13
+msgid "Shared link"
+msgstr "الرابط المشترك"
+
+#: build/blocks/experiment/index.js:13
+msgid "Create buttons"
+msgstr "إنشاء الأزرار"
+
+#: build/blocks/experiment/index.js:13
+msgid "Apply link"
+msgstr "تطبيق الرابط"
+
+#: build/blocks/experiment/index.js:12
+msgid "Give each button different text."
+msgstr "أدخل نصًا مختلفًا لكل زر."
+
+#: build/blocks/experiment/index.js:12
+msgid "Use a web address, /path or #section. Replace sample links."
+msgstr "استبدل الروابط التجريبية بعنوان ويب أو ‎/path أو ‎#section."
+
+#: build/blocks/experiment/index.js:12
+msgid "Each variant gets a button with the same destination. Edit the buttons like any other block."
+msgstr "ستحتوي كل نسخة على زر يؤدي إلى الوجهة نفسها. يمكنك تحرير الأزرار مثل أي مكوّن آخر."
+
+#: build/blocks/experiment/index.js:12
+msgid "Only sample button links will change."
+msgstr "ستتغيّر روابط الأزرار التجريبية فقط."
+
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:65
+msgid "How to run this test"
+msgstr "كيفية إجراء الاختبار"
+
+#: build/blocks/experiment/index.js:13
+msgid "Compare the variants and check their links. Change one thing at a time."
+msgstr "قارن بين النسخ وتحقق من روابطها. غيّر عنصرًا واحدًا في كل مرة."
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s is the conversion goal key.
+msgid "Add the goal “%s” to your confirmation page to count conversions."
+msgstr "أضف الهدف «%s» إلى صفحة التأكيد لاحتساب التحويلات."
+
+#: build/blocks/experiment/index.js:14
+msgid "Save or publish, then open the post and click a button. Variant previews do not count."
+msgstr "احفظ المقالة أو انشرها، ثم افتحها على الموقع وانقر على زر. لا تُحتسب المعاينات."
+
+#: build/blocks/experiment/index.js:14
+msgid "Return to the editor and choose View results. Refresh the results to see new clicks."
+msgstr "عُد إلى المحرر واختر «عرض النتائج». حدّث النتائج لعرض النقرات الجديدة."
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit buttons together"
+msgstr "تعديل الأزرار معًا"
+
+#: build/blocks/experiment/index.js:13
+msgid "Update buttons"
+msgstr "تحديث الأزرار"
+
+#: build/blocks/experiment/index.js:12
+msgid "Editing buttons keeps the current results. Start a new experiment to measure new copy separately."
+msgstr "تبقى النتائج الحالية عند تعديل الأزرار. ابدأ تجربة جديدة لقياس أداء النص الجديد بشكل منفصل."

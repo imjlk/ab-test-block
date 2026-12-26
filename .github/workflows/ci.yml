@@ -177,6 +177,7 @@ jobs:
             - name: Verify visitor and editor flows
               run: |
                   bun run smoke:e2e
+                  bun run smoke:e2e:quick
                   bun run smoke:e2e:roundtrip
                   bun run smoke:e2e:migration
                   bun run smoke:e2e:release

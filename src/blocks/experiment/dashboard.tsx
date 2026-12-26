@@ -54,7 +54,11 @@ export function DashboardButton() {
 	const [ open, setOpen ] = useState( false );
 	return (
 		<>
-			<Button variant="secondary" onClick={ () => setOpen( true ) }>
+			<Button
+				className="abtb-reports-button"
+				variant="secondary"
+				onClick={ () => setOpen( true ) }
+			>
 				{ __( 'A/B experiments', 'wptypia-ab-test-block' ) }
 			</Button>
 			{ open && <Dashboard close={ () => setOpen( false ) } /> }

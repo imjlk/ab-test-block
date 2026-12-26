@@ -8,7 +8,12 @@ import {
 } from './wordpress-org-utils';
 
 const version = assertReleaseVersionConsistency();
-const release = path.resolve( 'dist', 'wptypia-ab-test-block-' + version );
+const release = path.resolve(
+	'dist',
+	'wptypia-ab-test-block-' +
+		version +
+		( process.argv.includes( '--review' ) ? '-review' : '' )
+);
 const staged = stageWordPressOrgLayout( path.join( release, 'svn' ) );
 fs.copyFileSync(
 	'wptypia-ab-test-block.zip',
@@ -16,6 +21,13 @@ fs.copyFileSync(
 );
 const guide = fs
 	.readFileSync( 'docs/guide.ko.html', 'utf8' )
+	.replace(
+		/src="([\w-]+\.png)"/g,
+		( _, asset ) =>
+			'src="data:image/png;base64,' +
+			fs.readFileSync( path.join( 'docs', asset ) ).toString( 'base64' ) +
+			'"'
+	)
 	.replace(
 		/\.\.\/(\.wordpress-org\/[\w-]+\.png)/g,
 		( _, asset ) =>

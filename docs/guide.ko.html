@@ -52,6 +52,13 @@ button:focus-visible,a:focus-visible { outline:3px solid #e99220; outline-offset
 .shot { width:59%; padding:0; cursor:zoom-in; border:1px solid var(--line); border-radius:6px; overflow:hidden; display:block; box-shadow:0 9px 32px #0b3e3210 }
 .shot img,dialog img { width:100%; display:block }
 .copy p,.notes p { color:#344e47 }
+.quick-step { align-items:center }
+.quick-step ol { padding-inline-start:1.45em; color:#344e47; line-height:1.7 }
+.quick-step li+li { margin-top:10px }
+.quick-step li::marker { font-weight:700; color:var(--accent) }
+.quick-step .shot { width:52%; padding:0; overflow:hidden; align-self:center }
+.quick-step .shot img { display:block }
+.quick-step .tip { margin-top:18px; padding:12px 14px; font-size:15px; border-inline-start:3px solid #168272; background:#edf6f2 }
 .copy strong { color:var(--ink) }
 .sample-data { padding:18px; background:#ebf1ed; margin-top:16px; border-radius:6px }
 .bar { gap:12px; margin:6px 0; font:600 15px/1.45 Arial,sans-serif }
@@ -62,6 +69,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #e99220; outline-offset
 details { border-bottom:1px solid var(--line); padding:18px 0 }
 summary { font-weight:650; cursor:pointer }
 details p { margin-top:12px; max-width:825px }
+details .shot { width:min(100%,640px); margin-top:18px }
 code { font-size:14px; background:#e5ede6; padding:2px 5px; border-radius:3px }
 footer { padding:20px 0 35px; font-size:14px; color:#416158 }
 dialog { color:var(--ink); max-width:min(96vw,1260px); max-height:94vh; border:0; border-radius:8px; padding:0; background:white }
@@ -69,6 +77,7 @@ dialog::backdrop { background:#001c19d9 }
 dialog button { display:block; margin-left:auto; padding:10px 18px; font-weight:700 }
 @media(max-width:820px){
  .pair,.section { display:block }
+ .quick-step .shot { width:100% }
  .demo,.shot { width:100%; max-width:620px; margin:25px 0 0 }
  .pair { padding-top:6px }
  .section { padding:35px 0 }
@@ -94,13 +103,13 @@ dialog button { display:block; margin-left:auto; padding:10px 18px; font-weight:
 <div class="wrap">
 <header>
 <div class="brand"><img src="../.wordpress-org/icon-128x128.png" alt="">WPTypia A/B Test Block</div>
-<nav aria-label="가이드 목차"><a href="#install">설치</a><a href="#setup">실험 만들기</a><a href="#results">결과 읽기</a></nav>
+<nav aria-label="가이드 목차"><a href="#install">설치</a><a href="#quick">빠른 시작</a><a href="#setup">템플릿</a><a href="#results">결과 읽기</a></nav>
 </header>
 <div class="pair">
 <div class="lead">
 <h1>어떤 버튼을<br><span>더 많이 누를까요?</span></h1>
 <p>‘무료 구독하기’와 ‘매주 레시피 받기’를 같은 글에서 비교해 보세요. 방문자는 한 가지 문구를 보고, 운영자는 워드프레스 편집기에서 두 안의 클릭률을 확인합니다.</p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/imjlk/ab-test-block/playground-build/demo.json" target="_blank" rel="noopener noreferrer">WordPress Playground에서 직접 실험하기 ↗</a></p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/imjlk/ab-test-block/playground-build/demo.json" target="_blank" rel="noopener noreferrer">WordPress Playground에서 완성된 예시 열기 ↗</a></p>
 </div>
 <div class="demo">
 <div class="switch" role="group" aria-label="예시 버튼 문구 선택">
@@ -120,9 +129,37 @@ dialog button { display:block; margin-left:auto; padding:10px 18px; font-weight:
 </div>
 <main class="wrap">
 <p id="install"><strong>설치하기</strong>　워드프레스 관리자 → 플러그인 → 새 플러그인 추가 → 플러그인 업로드에서 <code>wptypia-ab-test-block.zip</code>을 설치하고 활성화하세요. WordPress 6.9 이상과 PHP 7.4 이상에서 사용할 수 있습니다.</p>
+<section class="section quick-step" id="quick">
+<div class="copy"><span class="number">빠른 시작</span><h2>버튼 두 개와 링크 하나로 시작하세요</h2>
+<ol>
+<li>글에서 <strong>블록 추가 → A/B 테스트</strong>를 고르세요. 이미 내용이 있는 실험에는 이 입력란이 나타나지 않습니다.</li>
+<li><strong>버튼 문구 빠른 테스트</strong>에서 A안에 ‘무료 구독하기’, B안에 ‘매주 레시피 받기’를 입력하세요. <strong>예시 문구 채우기</strong>를 눌러도 됩니다.</li>
+<li><strong>공통 링크</strong>에 실제 구독 페이지 주소를 넣고 <strong>버튼 만들기</strong>를 누르세요. 예를 들어 내 사이트에 구독 페이지가 있다면 <code>/signup/</code>처럼 입력합니다.</li>
+<li>두 안의 링크를 확인하고 글을 저장하거나 발행하세요. 공개 글에서 버튼을 한 번 누른 뒤 편집기로 돌아와 <strong>결과 보기</strong>를 여세요. 이미 열려 있다면 결과를 새로고침하세요.</li>
+</ol>
+<p class="tip">기본 배정은 50%씩입니다. 두 버튼은 모두 클릭 측정 대상으로 지정되고 승자는 직접 정할 때까지 자동으로 고정되지 않습니다. 다시 안내를 보려면 <strong>실험 점검 → 실험 진행 방법</strong>을 여세요.</p>
+</div>
+<button class="shot" type="button"><img src="quick-setup-ko.png" alt="한국어 블록 편집기에서 두 안에 서로 다른 버튼 문구와 같은 구독 링크를 입력한 화면 확대"></button>
+</section>
+<section class="notes">
+<h2>어떤 방법을 쓰면 좋을까요?</h2>
+<details><summary>이미 만든 버튼이나 문단을 비교하려면?</summary>
+<p>버튼 하나를 선택하고 <strong>A/B 테스트 만들기</strong>를 누르세요. 일반 텍스트 버튼이면 원래 문구와 링크가 자동으로 채워집니다. B안 문구만 바꾸고 <strong>버튼 수정 적용</strong>을 누르면 원래 디자인과 새 탭 설정이 유지됩니다. 문단, 제목, 그룹은 B안에서 직접 편집하세요.</p></details>
+<details id="edit-buttons"><summary>저장한 뒤에도 버튼 문구와 링크를 한 번에 바꿀 수 있나요?</summary>
+<p><strong>버튼 함께 편집</strong>에서 A·B·C 문구와 공통 링크를 수정하세요. <strong>취소</strong>를 누르면 입력을 버립니다. 적용한 뒤에는 편집기의 실행 취소 한 번으로 되돌릴 수 있습니다.</p>
+<button class="shot" type="button"><img src="edit-buttons-ko.png" alt="버튼 함께 편집에서 공통 링크를 유지하고 B안만 매주 일요일 레시피 받기로 바꾼 화면 확대"></button>
+<p>각 안에 같은 주소로 연결되는 일반 버튼이 하나씩 있을 때만 이 메뉴가 보입니다. 주소가 다르거나 문구에 서식이나 데이터 연결이 있으면 각 안의 버튼을 직접 편집하세요. 문구를 바꿔도 기존 수치는 남습니다. 새 문구의 성과만 보려면 저장 전에 <strong>새 실험 시작</strong>을 누르세요.</p></details>
+<details><summary>메시지와 버튼이 들어간 구성을 쓰려면?</summary>
+<p><strong>빠른 시작 템플릿</strong>을 펼쳐 <strong>뉴스레터 구독</strong>을 선택하세요. <strong>예시 링크 바꾸기</strong>에 공통 링크를 입력하고 <strong>링크 적용</strong>을 누르면 아직 예시 주소인 버튼만 바뀝니다. 서로 다른 곳으로 연결하려면 A와 B를 번갈아 선택하고 각 버튼에서 링크를 수정하세요.</p></details>
+<details><summary>클릭보다 실제 구독 완료가 중요하다면?</summary>
+<p><strong>일정과 목표</strong>에서 목표 키를 <code>signup</code>으로 정하고 실제 가입 완료 후에만 나오는 페이지의 블록에 추가 CSS 클래스 <code>abtest-goal-signup</code>을 지정하세요. 같은 탭에서 가입을 완료하는 흐름으로 시험하세요. 구독 페이지로 이동하는 클릭만으로는 완료 건수가 늘지 않습니다.</p></details>
+<details><summary>첫 실험에서 숫자를 확인하려면?</summary>
+<p>실험 대상에 맞는 방문자로 일반 공개 주소를 여세요. 블록을 화면에 1초 이상 표시하고 버튼을 한 번 누르세요. 노출과 클릭이 켜져 있으면 표시된 안의 숫자만 늘어납니다. 같은 페이지에서 반복해서 누른 클릭은 한 번만 집계됩니다. 방문자 배정이 유지될 수 있으므로 새로고침마다 A와 B가 번갈아 나올 필요는 없습니다.</p>
+<p>디자인 확인만 하려면 <strong>미리보기</strong>에서 A안과 B안을 각각 여세요. 여기서 누르는 버튼은 집계되지 않습니다. 공유 페이지 캐시를 쓰면 모든 실험에서 해당 옵션을 켜거나 실험 페이지를 캐시에서 제외하세요.</p></details>
+</section>
 <section class="section" id="setup">
 <div class="copy"><span class="number">01 / 07</span><h2>한 가지만 바꿔 보세요</h2>
-<p>글이나 페이지에서 블록 추가를 누르고 <strong>A/B 테스트</strong>를 찾으세요. <strong>뉴스레터 구독</strong>을 선택하면 제목과 설명이 같고 버튼 문구만 다른 두 안이 만들어집니다.</p>
+<p>글이나 페이지에서 블록 추가를 누르고 <strong>A/B 테스트</strong>를 찾으세요. <strong>빠른 시작 템플릿 → 뉴스레터 구독</strong>을 선택하면 제목과 설명이 같고 버튼 문구만 다른 두 안이 만들어집니다.</p>
 <p>이미 작성한 문단, 제목, 그룹 또는 버튼을 선택하고 <strong>A/B 테스트 만들기</strong>를 눌러도 됩니다. 원본에서 만든 두 안 중 하나만 수정하세요.</p>
 <p>실험 이름을 정하고 A와 B를 번갈아 편집하세요. 기본 배정 비율은 50%씩입니다. <strong>방문자 배분</strong>에서 한 값을 바꾸면 합계가 100%로 맞춰집니다. 세 안을 비교하려면 <strong>일반 → 실험안 수</strong>에서 A/B/C를 선택하세요.</p>
 </div>
@@ -130,7 +167,7 @@ dialog button { display:block; margin-left:auto; padding:10px 18px; font-weight:
 </section>
 <section class="section">
 <div class="copy"><span class="number">02 / 07</span><h2>어떤 클릭을 셀지 정하세요</h2>
-<p>각 안의 예시 링크를 실제 구독 페이지 주소로 바꾸세요. 같은 곳으로 연결해야 버튼 문구만 비교할 수 있습니다.</p>
+<p>공통 링크에 구독 페이지 주소를 넣고 <strong>링크 적용</strong>을 누르세요. 같은 곳으로 연결해야 버튼 문구만 비교할 수 있습니다.</p>
 <p>측정할 버튼을 선택하고 툴바에서 <strong>주요 CTA</strong>가 켜져 있는지 확인하세요. 템플릿에는 미리 지정되어 있습니다. 직접 지정하지 않으면 해당 안의 링크와 버튼 중 처음 누른 항목이 집계됩니다.</p>
 </div>
 <button class="shot" type="button"><img src="../.wordpress-org/screenshot-2-ko_KR.png" alt="B안에서 주요 CTA가 선택된 버튼 편집 화면 확대"></button>
@@ -186,7 +223,7 @@ dialog button { display:block; margin-left:auto; padding:10px 18px; font-weight:
 <details><summary>승자를 적용한 뒤 원래 실험으로 돌아가려면?</summary>
 <p>이 버전에서 <strong>승자 적용</strong> 후 저장한 글을 다시 열고 편집기 더보기의 <strong>A/B 실험</strong>에서 해당 이력의 <strong>실험 복원</strong>을 누르세요. 위치와 내용이 그대로이고 일치하는 블록이 한 곳에 있을 때는 원래 실험으로 바꿀 수 있습니다. 내용이 바뀌었거나 위치가 불확실하면 새 사본을 맨 뒤에 추가할 수 있습니다. 복원한 실험은 일시정지되며 종료 시각은 비워집니다. 일정을 확인하고 저장하세요.</p></details>
 <details><summary>데모 예약과 가이드 다운로드는 어떻게 연결하나요?</summary>
-<p>빈 실험에서 <strong>데모 예약하기</strong> 또는 <strong>가이드 다운로드</strong>를 고르세요. 전환 목표가 없을 때 각각 <code>book_demo</code>와 <code>guide_download</code>가 설정됩니다. 버튼 주소를 실제 경로로 바꾸고 완료 페이지의 블록에 <code>abtest-goal-book_demo</code> 또는 <code>abtest-goal-guide_download</code>를 지정하세요. 같은 화면에서 완료된다면 성공 시점에 전환 이벤트를 보내세요.</p></details>
+<p>빈 실험에서 <strong>빠른 시작 템플릿</strong>을 펼치고 <strong>데모 예약하기</strong> 또는 <strong>가이드 다운로드</strong>를 고르세요. 전환 목표가 없을 때 각각 <code>book_demo</code>와 <code>guide_download</code>가 설정됩니다. 버튼 주소를 실제 경로로 바꾸고 완료 페이지의 블록에 <code>abtest-goal-book_demo</code> 또는 <code>abtest-goal-guide_download</code>를 지정하세요. 같은 화면에서 완료된다면 성공 시점에 전환 이벤트를 보내세요.</p></details>
 <details><summary>예약과 일시정지는 어떻게 동작하나요?</summary>
 <p>시작과 종료는 UTC 기준이며 각각 비워 둘 수 있습니다. 한국 시각 오전 10시는 같은 날 01:00 UTC입니다. 시작 전과 일시정지 중에는 A안, 종료 후에는 수동 또는 잠근 승자가 보입니다. 승자가 없으면 A안이 보입니다. 이때 새 집계는 중지됩니다. 변경한 설정은 글을 저장한 뒤 적용됩니다.</p></details>
 <details><summary>전환은 언제 집계되나요?</summary>

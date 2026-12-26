@@ -1932,3 +1932,83 @@ msgstr "deney"
 msgctxt "block keyword"
 msgid "split test"
 msgstr "bölünmüş test"
+
+# Quick button setup
+#: build/blocks/experiment/index.js:12
+msgid "Quick button test"
+msgstr "Hızlı düğme testi"
+
+#: build/blocks/experiment/index.js:12
+msgid "Replace sample links"
+msgstr "Örnek bağlantıları değiştir"
+
+#: build/blocks/experiment/index.js:12
+msgid "Use example text"
+msgstr "Örnek metinleri kullan"
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s is the variant letter, for example A.
+msgid "Button text %s"
+msgstr "%s düğmesinin metni"
+
+#: build/blocks/experiment/index.js:13
+msgid "Shared link"
+msgstr "Ortak bağlantı"
+
+#: build/blocks/experiment/index.js:13
+msgid "Create buttons"
+msgstr "Düğmeleri oluştur"
+
+#: build/blocks/experiment/index.js:13
+msgid "Apply link"
+msgstr "Bağlantıyı uygula"
+
+#: build/blocks/experiment/index.js:12
+msgid "Give each button different text."
+msgstr "Her düğme için farklı bir metin girin."
+
+#: build/blocks/experiment/index.js:12
+msgid "Use a web address, /path or #section. Replace sample links."
+msgstr "Örnek bağlantılar yerine bir web adresi, /yol veya #bölüm girin."
+
+#: build/blocks/experiment/index.js:12
+msgid "Each variant gets a button with the same destination. Edit the buttons like any other block."
+msgstr "Her seçenekte aynı hedefe giden bir düğme oluşturulur. Düğmeleri diğer bloklar gibi düzenleyebilirsiniz."
+
+#: build/blocks/experiment/index.js:12
+msgid "Only sample button links will change."
+msgstr "Yalnızca örnek düğmelerin bağlantıları değişir."
+
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:65
+msgid "How to run this test"
+msgstr "Test nasıl yapılır?"
+
+#: build/blocks/experiment/index.js:13
+msgid "Compare the variants and check their links. Change one thing at a time."
+msgstr "Seçenekleri karşılaştırıp bağlantıları kontrol edin. Her seferinde tek bir öğeyi değiştirin."
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s is the conversion goal key.
+msgid "Add the goal “%s” to your confirmation page to count conversions."
+msgstr "Dönüşümleri saymak için onay sayfanıza “%s” hedefini ekleyin."
+
+#: build/blocks/experiment/index.js:14
+msgid "Save or publish, then open the post and click a button. Variant previews do not count."
+msgstr "Kaydedin veya yayımlayın, yazıyı sitede açın ve bir düğmeye tıklayın. Ön izlemeler sayılmaz."
+
+#: build/blocks/experiment/index.js:14
+msgid "Return to the editor and choose View results. Refresh the results to see new clicks."
+msgstr "Düzenleyiciye dönüp “Sonuçları gör” seçeneğini seçin. Yeni tıklamaları görmek için sonuçları yenileyin."
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit buttons together"
+msgstr "Düğmeleri birlikte düzenle"
+
+#: build/blocks/experiment/index.js:13
+msgid "Update buttons"
+msgstr "Düğmeleri güncelle"
+
+#: build/blocks/experiment/index.js:12
+msgid "Editing buttons keeps the current results. Start a new experiment to measure new copy separately."
+msgstr "Düğmeleri düzenlediğinizde mevcut sonuçlar korunur. Yeni metnin etkisini ayrı ölçmek için yeni bir deney başlatın."

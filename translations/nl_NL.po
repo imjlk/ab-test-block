@@ -1953,3 +1953,83 @@ msgstr "experiment"
 msgctxt "block keyword"
 msgid "split test"
 msgstr "splittest"
+
+# Quick button setup
+#: build/blocks/experiment/index.js:12
+msgid "Quick button test"
+msgstr "Snelle knoppentest"
+
+#: build/blocks/experiment/index.js:12
+msgid "Replace sample links"
+msgstr "Voorbeeldlinks vervangen"
+
+#: build/blocks/experiment/index.js:12
+msgid "Use example text"
+msgstr "Voorbeeldteksten gebruiken"
+
+#: build/blocks/experiment/index.js:13
+#. translators: %s is the variant letter, for example A.
+msgid "Button text %s"
+msgstr "Knoptekst %s"
+
+#: build/blocks/experiment/index.js:13
+msgid "Shared link"
+msgstr "Gedeelde link"
+
+#: build/blocks/experiment/index.js:13
+msgid "Create buttons"
+msgstr "Knoppen maken"
+
+#: build/blocks/experiment/index.js:13
+msgid "Apply link"
+msgstr "Link toepassen"
+
+#: build/blocks/experiment/index.js:12
+msgid "Give each button different text."
+msgstr "Geef elke knop een andere tekst."
+
+#: build/blocks/experiment/index.js:12
+msgid "Use a web address, /path or #section. Replace sample links."
+msgstr "Vervang de voorbeeldlinks door een webadres, /pad of #sectie."
+
+#: build/blocks/experiment/index.js:12
+msgid "Each variant gets a button with the same destination. Edit the buttons like any other block."
+msgstr "Elke variant krijgt een knop met dezelfde bestemming. Bewerk de knoppen zoals andere blokken."
+
+#: build/blocks/experiment/index.js:12
+msgid "Only sample button links will change."
+msgstr "Alleen de links van de voorbeeldknoppen veranderen."
+
+#: build/blocks/experiment/index.js:54
+#: build/blocks/experiment/index.js:65
+msgid "How to run this test"
+msgstr "Zo voer je deze test uit"
+
+#: build/blocks/experiment/index.js:13
+msgid "Compare the variants and check their links. Change one thing at a time."
+msgstr "Vergelijk de varianten en controleer de links. Wijzig één ding tegelijk."
+
+#: build/blocks/experiment/index.js:14
+#. translators: %s is the conversion goal key.
+msgid "Add the goal “%s” to your confirmation page to count conversions."
+msgstr "Voeg het doel ‘%s’ toe aan je bevestigingspagina om conversies te tellen."
+
+#: build/blocks/experiment/index.js:14
+msgid "Save or publish, then open the post and click a button. Variant previews do not count."
+msgstr "Sla het bericht op of publiceer het. Open het op de site en klik op een knop. Voorbeelden tellen niet mee."
+
+#: build/blocks/experiment/index.js:14
+msgid "Return to the editor and choose View results. Refresh the results to see new clicks."
+msgstr "Ga terug naar de editor en kies ‘Resultaten bekijken’. Vernieuw de resultaten om nieuwe klikken te zien."
+
+#: build/blocks/experiment/index.js:12
+msgid "Edit buttons together"
+msgstr "Knoppen samen bewerken"
+
+#: build/blocks/experiment/index.js:13
+msgid "Update buttons"
+msgstr "Knoppen bijwerken"
+
+#: build/blocks/experiment/index.js:12
+msgid "Editing buttons keeps the current results. Start a new experiment to measure new copy separately."
+msgstr "Bij het bewerken van de knoppen blijven de huidige resultaten behouden. Start een nieuw experiment om het effect van de nieuwe tekst apart te meten."

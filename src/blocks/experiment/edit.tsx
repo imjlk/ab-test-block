@@ -25,7 +25,7 @@ import {
 	ToolbarGroup,
 	ToggleControl,
 } from '@wordpress/components';
-import { useDispatch, useSelect } from '@wordpress/data';
+import { useDispatch, useRegistry, useSelect } from '@wordpress/data';
 import { useEffect, useMemo, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { fetchStats, reevaluateExperiment } from '../../api';
@@ -75,8 +75,17 @@ import type {
 import {
 	getStarterTemplateOptions,
 	createStarterTemplateBlocks,
-	isStarterTemplateSeedState,
+	createPrimaryCtaButtonsBlock,
 } from './templates';
+import { DEFAULT_EXPERIMENT_LABEL } from '../../lib/defaults';
+import {
+	buttonText,
+	isStarterTemplateSeedState,
+	readButtonTest,
+	templateButtonIds,
+	type ButtonLabels,
+} from './quick-start';
+import { QuickStartPanel, SetupGuide } from './quick-start-panel';
 import {
 	getLatestStatsUpdatedAt,
 	getWinnerPreviewState,
@@ -165,6 +174,7 @@ export default function Edit( {
 	clientId: string;
 	setAttributes: ( attrs: Partial< AbTestExperimentAttributes > ) => void;
 } ) {
+	const registry = useRegistry();
 	const [ previewMode, setPreviewMode ] =
 		useState< EditorPreviewMode >( 'traffic' );
 	const [ lastTrafficVariantKey, setLastTrafficVariantKey ] =
@@ -313,8 +323,9 @@ export default function Edit( {
 			) => void;
 			selectBlock: ( clientId: string ) => void;
 			updateBlockAttributes: (
-				targetClientId: string,
-				attributes: Record< string, unknown >
+				targetClientId: string | string[],
+				attributes: Record< string, unknown >,
+				options?: { uniqueByBlock: boolean }
 			) => void;
 		};
 	const { clearUi, setUi } = useDispatch( editorUiStore as never ) as {
@@ -332,6 +343,7 @@ export default function Edit( {
 		() => getVariantKeys( normalizedAttributes.variantCount ),
 		[ normalizedAttributes.variantCount ]
 	);
+	const [ showSetupGuide, setShowSetupGuide ] = useState( false );
 	const [ showResults, setShowResults ] = useState( false );
 	const [ confirmRemoval, setConfirmRemoval ] = useState( false );
 	const effectiveWinnerEvaluation =
@@ -478,6 +490,14 @@ export default function Edit( {
 					)
 			),
 		[ innerBlockByVariant, variantKeys ]
+	);
+	const sampleIds = useMemo(
+		() => templateButtonIds( innerBlocks ),
+		[ innerBlocks ]
+	);
+	const buttonTest = useMemo(
+		() => readButtonTest( variantKeys, innerBlockByVariant ),
+		[ variantKeys, innerBlockByVariant ]
 	);
 	const compareVariantSummaryByKey = useMemo(
 		() =>
@@ -1032,33 +1052,99 @@ export default function Edit( {
 		setPreviewMode( 'winner' );
 	}
 
+	function finishSetup() {
+		setPreviewMode( 'traffic' );
+		setLastTrafficVariantKey( 'a' );
+		selectBlock( clientId );
+		setShowSetupGuide( true );
+	}
+
+	function buttonTestLabel( labels: ButtonLabels ) {
+		return normalizeExperimentLabel(
+			variantKeys.map( ( key ) => labels[ key ].trim() ).join( ' / ' )
+		);
+	}
+
+	function applyButtonTest( labels: ButtonLabels, url: string ) {
+		if ( sampleIds.length ) {
+			updateBlockAttributes( sampleIds, { url } );
+			finishSetup();
+			return;
+		}
+		if (
+			( ! canApplyStarterTemplates && ! buttonTest ) ||
+			innerBlocks.length !== variantKeys.length
+		) {
+			return;
+		}
+		// Keep the generated buttons and automatic experiment label in the same undo step.
+		registry.batch( () => {
+			if ( buttonTest ) {
+				// Preserve the original blocks, styles, link settings and markers.
+				const changes = Object.fromEntries(
+					variantKeys.map( ( key, index ) => [
+						buttonTest.ids[ index ],
+						{ text: buttonText( labels[ key ] ), url },
+					] )
+				);
+				updateBlockAttributes( buttonTest.ids, changes, {
+					uniqueByBlock: true,
+				} );
+			} else {
+				replaceInnerBlocks(
+					clientId,
+					variantKeys.map( ( key ) => ( {
+						...innerBlockByVariant.get( key ),
+						innerBlocks: [
+							createPrimaryCtaButtonsBlock(
+								buttonText( labels[ key ] ),
+								url
+							),
+						],
+					} ) ),
+					false
+				);
+			}
+			if (
+				normalizedAttributes.experimentLabel ===
+					DEFAULT_EXPERIMENT_LABEL ||
+				( buttonTest &&
+					normalizedAttributes.experimentLabel ===
+						buttonTestLabel( buttonTest.labels ) )
+			) {
+				setAttributes( {
+					experimentLabel: buttonTestLabel( labels ),
+				} );
+			}
+		} );
+		finishSetup();
+	}
+
 	function applyStarterTemplate( templateId: StarterTemplateId ) {
-		if ( ! canApplyStarterTemplates ) {
+		if (
+			! canApplyStarterTemplates ||
+			innerBlocks.length !== variantKeys.length
+		) {
 			return;
 		}
 
-		if (
-			! normalizedAttributes.goalKey &&
-			( templateId === 'demo' || templateId === 'download' )
-		) {
-			setAttributes( {
-				goalKey: templateId === 'demo' ? 'book_demo' : 'guide_download',
-				automaticMetric: 'conversion',
-			} );
-		}
-		variantKeys.forEach( ( variantKey ) => {
-			const targetVariantBlock = innerBlockByVariant.get( variantKey );
-
-			if ( ! targetVariantBlock ) {
-				return;
+		registry.batch( () => {
+			if (
+				! normalizedAttributes.goalKey &&
+				( templateId === 'demo' || templateId === 'download' )
+			) {
+				setAttributes( {
+					goalKey:
+						templateId === 'demo' ? 'book_demo' : 'guide_download',
+					automaticMetric: 'conversion',
+				} );
 			}
-
 			replaceInnerBlocks(
-				targetVariantBlock.clientId,
-				createStarterTemplateBlocks(
-					templateId,
-					variantKey
-				) as unknown[],
+				clientId,
+				variantKeys.map( ( key ) => ( {
+					...innerBlockByVariant.get( key ),
+					innerBlocks: createStarterTemplateBlocks( templateId, key ),
+				} ) ),
 				false
 			);
 		} );
@@ -1921,6 +2007,15 @@ export default function Edit( {
 					}
 					initialOpen={ false }
 				>
+					<details className="abtb-help">
+						<summary>
+							{ __(
+								'How to run this test',
+								'wptypia-ab-test-block'
+							) }
+						</summary>
+						<SetupGuide goalKey={ normalizedAttributes.goalKey } />
+					</details>
 					{ issues.length ? (
 						<ul className="abtb-checks">
 							{ issues.map( ( issue ) => (
@@ -3276,11 +3371,12 @@ export default function Edit( {
 						weights={ normalizedAttributes.weights }
 						onSelect={ activateVariantEditor }
 					/>
-					{ previewMode === 'traffic' && (
-						<p className="wp-block-abtest-block-test__cta-badge">
-							{ trackingCanvasBadgeText }
-						</p>
-					) }
+					{ ! canApplyStarterTemplates &&
+						previewMode === 'traffic' && (
+							<p className="wp-block-abtest-block-test__cta-badge">
+								{ trackingCanvasBadgeText }
+							</p>
+						) }
 					<button
 						className="wp-block-abtest-block-test__report"
 						type="button"
@@ -3377,14 +3473,48 @@ export default function Edit( {
 					) }
 				</div>
 				<div className="wp-block-abtest-block-test__stage">
+					{ ( canApplyStarterTemplates ||
+						sampleIds.length > 0 ||
+						( buttonTest && previewMode === 'traffic' ) ) && (
+						<QuickStartPanel
+							key={
+								buttonTest
+									? JSON.stringify( buttonTest )
+									: 'setup'
+							}
+							keys={ variantKeys }
+							linksOnly={ sampleIds.length > 0 }
+							test={ buttonTest }
+							onApply={ applyButtonTest }
+						/>
+					) }
+					{ ! canApplyStarterTemplates &&
+						! sampleIds.length &&
+						showSetupGuide && (
+							<Notice
+								className="abtb-next"
+								status="success"
+								onRemove={ () => setShowSetupGuide( false ) }
+							>
+								<strong>
+									{ __(
+										'How to run this test',
+										'wptypia-ab-test-block'
+									) }
+								</strong>
+								<SetupGuide
+									goalKey={ normalizedAttributes.goalKey }
+								/>
+							</Notice>
+						) }
 					{ canApplyStarterTemplates && (
-						<div className="wp-block-abtest-block-test__starter-picker">
-							<p className="wp-block-abtest-block-test__starter-picker-title">
+						<details className="wp-block-abtest-block-test__starter-picker">
+							<summary className="wp-block-abtest-block-test__starter-picker-title">
 								{ __(
 									'Quick-start templates',
 									'wptypia-ab-test-block'
 								) }
-							</p>
+							</summary>
 							<p className="wp-block-abtest-block-test__starter-picker-note">
 								{ __(
 									'Choose a layout for all variants or add blocks below. Change one thing at a time, then replace the sample button links.',
@@ -3404,7 +3534,7 @@ export default function Edit( {
 									</Button>
 								) ) }
 							</div>
-						</div>
+						</details>
 					) }
 					<InnerBlocks
 						allowedBlocks={ ALLOWED_BLOCKS }
