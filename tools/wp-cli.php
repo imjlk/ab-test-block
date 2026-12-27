@@ -479,14 +479,16 @@ if ( class_exists( 'WP_CLI_Command' ) ) {
 				WP_CLI::error( 'Could not resolve the requested experiment context.' );
 			}
 
-			$snapshot = ab_test_block_get_stats_snapshot(
-				(int) ( $post_id ?: ( $context['postId'] ?? 0 ) ),
-				(string) ( $block_instance ?: ( $context['blockInstanceId'] ?? '' ) ),
-				(string) $context['experimentId'],
-				(int) $context['variantCount'],
-				(int) $context['evaluationWindowDays']
-			);
-			$target   = 'experiment' === $scope ? $snapshot['experiment'] : $snapshot['instance'];
+			// This local-only maintenance command runs without a logged-in editor.
+			if ( 'experiment' === $scope ) {
+				$target = ab_test_block_get_experiment_scope(
+					$context['experimentId'], $context['variantCount'], $context['evaluationWindowDays'], '__return_true'
+				);
+			} else {
+				$target = ab_test_block_get_instance_scope(
+					$post_id, $block_instance, $context['experimentId'], $context['variantCount'], $context['evaluationWindowDays']
+				);
+			}
 
 			if ( 'json' === $format ) {
 				ab_test_block_cli_print_json( $target );

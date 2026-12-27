@@ -37,7 +37,7 @@ Already have a button? Select it and choose **Create A/B Test**. For a single pl
 1. **Build** two or three versions. For a complete section, expand **Quick-start templates** and pick a layout. Enter the destination in **Shared link** and choose **Apply link** for the sample buttons.
 2. **Choose a goal.** Select the button in each version and use **Primary CTA** to count that action. The starter buttons are already marked.
 3. **Check your work.** Open **Experiment checks** for missing actions, sample links and traffic gaps. After publishing, open **Preview** in the block settings to check each version without adding to its totals.
-4. **Compare** viewable impressions, clicks and click-through rate (CTR) with **View results**. Open **Diagnostics** for shared experiment totals.
+4. **Compare** viewable impressions, clicks and click-through rate (CTR) with **View results**. In **Diagnostics**, shared totals include only posts you can edit.
 5. **Keep the winner.** In **Winning Rules**, choose Manual, select a version and save. Automatic mode recommends a version when its interval clears all the others and every minimum is met. Only a locked or manual choice takes over delivery.
 6. **Finish** with **Experiment lifecycle → Apply winner**. Confirm which version to keep, then save. Your post keeps ordinary blocks, and the saved test moves into History.
 7. **Review the site** with **A/B experiments** in the block settings or the editor’s Options menu. Search the posts you can edit, filter by status and export all matching variants to CSV.
@@ -154,11 +154,11 @@ Without JavaScript, visitors can still read the selected content. New assignment
 
 = Can I use my analytics tools? =
 
-Local browser events are available. Optional integrations can push events to existing `window.dataLayer`, `window.kexpLayer` or a Clarity hook. **Share aggregate stats with visitors** is off by default. Turning it on exposes block and shared totals in public event responses and enables stats events for configured layers. The plugin loads no third-party analytics scripts.
+Local browser events are available. Optional integrations can push events to existing `window.dataLayer`, `window.kexpLayer` or a Clarity hook. **Share aggregate stats with visitors** is off by default. Turning it on shares totals for this block alone in public event responses and configured analytics layers. Other blocks and posts stay separate, even when they use the same experiment ID. The plugin loads no third-party analytics scripts.
 
 = How do I change languages? =
 
-Choose your language in your WordPress profile. The editor uses your profile language and the public page uses the site language. Official language packs take priority. The bundled translations are AI-assisted and have not all had native-speaker review. New starter text follows the editor language. Changing languages leaves your existing post content intact.
+Choose your language in your WordPress profile. The editor uses your profile language and the public page uses the site language. WordPress downloads available language packs from WordPress.org. Strings without an installed translation use English. New starter text follows the editor language. Changing languages leaves your existing post content intact.
 
 = What happens to existing experiments? =
 
@@ -198,6 +198,7 @@ Editable TypeScript, styles, metadata and build configuration are included in th
 
 = 1.0.0 =
 
+* Limit shared editor reports to posts the reader can edit. Public analytics include only the block that opted in. Use WordPress.org language packs.
 * Create a button test with one destination and different labels. Replace untouched template links together and follow the setup guide in the editor.
 * Reuse an existing button's design and link, edit two or three buttons together and undo a template with its goal in one step.
 * Recover an experiment after applying the winner. Preview audience filters without generating events.

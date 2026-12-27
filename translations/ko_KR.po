@@ -1482,10 +1482,8 @@ msgid "Share aggregate stats with visitors"
 msgstr "방문자에게 집계 통계 공개"
 
 #: build/blocks/experiment/index.js:53
-msgid ""
-"Include block and experiment totals in public event responses and enabled "
-"analytics layers."
-msgstr "공개 이벤트 응답과 활성화된 분석 도구에 블록 및 실험 합계를 포함합니다."
+msgid "Only totals for this block are shared with visitors and enabled analytics tools."
+msgstr "이 블록의 합계만 방문자와 활성화된 분석 도구에 공유합니다."
 
 #: build/blocks/experiment/index.js:53
 msgid "Dispatch browser events"

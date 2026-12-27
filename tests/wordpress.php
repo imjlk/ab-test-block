@@ -30,6 +30,119 @@ function abtb_request( $endpoint, array $params ) {
 	return $response;
 }
 
+/** Exercise the registered routes with the same experiment on three posts. */
+function abtb_verify_report_access( $config, $rules, $event ) {
+	global $wpdb;
+	require_once ABSPATH . 'wp-admin/includes/user.php';
+	$admin = get_current_user_id();
+	$user  = wp_insert_user( array(
+		'user_login' => 'abtb-' . wp_generate_uuid4(),
+		'user_pass'  => wp_generate_password(),
+		'role'       => 'author',
+	) );
+	abtb_assert( ! is_wp_error( $user ), 'Could not create the test author' );
+	$posts = array();
+	$table = ab_test_block_get_stats_table_name();
+	$exp   = 'scope_' . wp_generate_uuid4();
+	$block = $config['blockInstanceId'];
+	$other = 'otherblock02';
+	$make_block = static function ( $id, $share ) use ( $config, $exp ) {
+		$attrs = array_merge( $config, array( 'experimentId' => $exp, 'blockInstanceId' => $id, 'shareStats' => $share ) );
+		return '<!-- wp:abtest-block/test ' . wp_json_encode( $attrs ) . ' /-->';
+	};
+	try {
+		foreach ( array( $user, $user, $admin ) as $i => $author ) {
+			$markup = $make_block( $block, 0 === $i );
+			if ( 0 === $i ) {
+				$markup .= $make_block( $other, false );
+			}
+			$id = wp_insert_post( array(
+				'post_author'  => $author,
+				'post_title'   => 'Report scope ' . $i,
+				'post_content' => wp_slash( $markup ),
+				'post_status'  => 'publish',
+			) );
+			abtb_assert( $id > 0, 'Failed to create report fixture' );
+			$posts[] = $id;
+		}
+		$time = time();
+		foreach ( array( array( 0, $other, 2 ), array( 1, $block, 4 ), array( 2, $block, 8 ) ) as $fixture ) {
+			list( $i, $instance, $views ) = $fixture;
+			$stamp = gmdate( 'Y-m-d H:i:s', $time + $i * 3600 );
+			foreach ( array( 'impression' => $views, 'click' => $views / 2 ) as $type => $number ) {
+				abtb_assert( 1 === $wpdb->insert( $table, array(
+					'post_id' => $posts[ $i ], 'block_instance_id' => $instance, 'experiment_id' => $exp,
+					'variant_key' => 'a', 'event_type' => $type, 'event_count' => $number,
+					'event_date' => gmdate( 'Y-m-d', $time ), 'created_at' => $stamp, 'updated_at' => $stamp,
+				) ), 'Could not seed report counts' );
+			}
+		}
+		$query = array(
+			'postId' => $posts[0], 'experimentId' => $exp, 'blockInstanceId' => $block,
+			'variantCount' => 2, 'evaluationWindowDays' => 7,
+		);
+		$write = $query + array( 'publicWriteToken' => ab_test_block_create_public_write_token( $posts[0], $block, $exp, 'a' ) ) + $event;
+		wp_set_current_user( 0 );
+		$public = abtb_request( 'event', $write )->get_data();
+		abtb_assert( ! empty( $public['counted'] ) && isset( $public['stats'] ), 'Public opt-in should share this block' );
+		$scope = $public['stats']['experiment'];
+		abtb_assert( 1 === $scope['postCount'] && 1 === $scope['blockInstanceCount'] &&
+			1 === $scope['variants'][0]['impressions'] && 0 === $scope['variants'][0]['clicks'] &&
+			$scope['variants'] === $public['stats']['instance']['variants'] && $scope['updatedAt'] === $public['stats']['instance']['updatedAt'] &&
+			! isset( $public['stats']['report'] ), 'Opt-in must not reveal another placement or its last activity' );
+		$hidden = array(
+			'blockInstanceId' => $other,
+			'publicWriteToken' => ab_test_block_create_public_write_token( $posts[0], $other, $exp, 'a' ),
+		) + $write;
+		$reply = abtb_request( 'event', $hidden )->get_data();
+		abtb_assert( ! empty( $reply['counted'] ) && ! isset( $reply['stats'] ), 'A sibling must opt in independently' );
+
+		wp_set_current_user( $user );
+		$denied = array( 'postId' => $posts[2] ) + $query;
+		abtb_assert( 403 === abtb_request( 'stats', $denied )->get_status() &&
+			403 === abtb_request( 'reevaluate', $denied + $rules )->get_status(), 'Deny access to another author’s report' );
+		$head = new WP_REST_Request( 'HEAD', '/abtest-block/v1/stats' );
+		$head->set_query_params( $denied );
+		$head->set_header( 'Content-Type', 'application/json' );
+		$head->set_body( wp_json_encode( $query ) );
+		abtb_assert( 403 === rest_do_request( $head )->get_status(), 'HEAD must authorize the same post as GET' );
+		foreach ( array( $user, $admin ) as $reader ) {
+			wp_set_current_user( $reader );
+			$all = $admin === $reader;
+			foreach ( array( 'stats', 'reevaluate' ) as $route ) {
+				$reply = abtb_request( $route, 'stats' === $route ? $query : $query + $rules );
+				abtb_assert( 200 === $reply->get_status(), 'Allow access to owned reports' );
+				abtb_assert( 'private, no-store' === $reply->get_headers()['Cache-Control'], 'Do not cache private reports' );
+				$data = $reply->get_data();
+				$data = 'stats' === $route ? $data : $data['stats'];
+				$scope = $data['experiment'];
+				abtb_assert( 1 === $data['instance']['variants'][0]['impressions'] && 1 === count( $data['report']['daily'] ), 'Daily and instance counts must remain local' );
+				abtb_assert( ( $all ? 3 : 2 ) === $scope['postCount'] && ( $all ? 4 : 3 ) === $scope['blockInstanceCount'] &&
+					( $all ? 16 : 8 ) === $scope['variants'][0]['impressions'] && ( $all ? 7 : 3 ) === $scope['variants'][0]['clicks'] &&
+					$time + ( $all ? 7200 : 3600 ) === $scope['updatedAt'], $route . ' must filter every counter and timestamp by source post' );
+			}
+		}
+		$admin_event = abtb_request( 'event', $write )->get_data();
+		abtb_assert( 2 === $admin_event['stats']['experiment']['variants'][0]['impressions'], 'Public responses must stay local for administrators too' );
+
+		// A token from before password protection must no longer return counters.
+		abtb_assert( $posts[0] === wp_update_post( array(
+			'ID'            => $posts[0],
+			'post_password' => wp_generate_password( 12, false ),
+		) ), 'Failed to protect the original post' );
+		wp_set_current_user( 0 );
+		$protected = abtb_request( 'event', $write );
+		abtb_assert( 200 === $protected->get_status() && ! isset( $protected->get_data()['stats'] ), 'Password-protected posts must keep counters private' );
+	} finally {
+		wp_set_current_user( $admin );
+		foreach ( $posts as $id ) {
+			wp_delete_post( $id, true );
+			$wpdb->delete( $table, array( 'post_id' => $id ) );
+		}
+		wp_delete_user( $user );
+	}
+}
+
 global $abtb_responses;
 $abtb_responses = array();
 $abtb_original_user = get_current_user_id();
@@ -161,6 +274,7 @@ try {
 	abtb_assert( ! isset( $abtb_public->get_data()['meta'][ AB_TEST_BLOCK_WINNER_META_KEY ] ), 'Public post meta must not expose the private report' );
 
 	wp_set_current_user( get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) )[0] );
+	abtb_verify_report_access( $abtb_config, $abtb_rules, $abtb_event );
 	$abtb_stats = abtb_request( 'stats', $abtb_base );
 	abtb_assert( 203 === $abtb_stats->get_data()['instance']['variants'][0]['impressions'] && abs( 71 / 203 - $abtb_stats->get_data()['instance']['variants'][1]['ctr'] ) < 0.000001, 'Stats should use the server date and correct CTR' );
 	$abtb_report = $abtb_stats->get_data()['report'];

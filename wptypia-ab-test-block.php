@@ -9,7 +9,6 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       wptypia-ab-test-block
- * Domain Path:       /languages
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -92,23 +91,6 @@ function ab_test_block_register_blocks() {
 		$child->example = $parent->example['innerBlocks'][0];
 	}
 }
-
-/**
- * Core tries the WordPress.org language pack first. Only supply the bundled
- * editor catalog on its final lookup, when no language pack was found.
- */
-function ab_test_block_editor_translation_file( $file, $handle, $domain ) {
-	if ( false !== $file || 'wptypia-ab-test-block' !== $domain || 'abtest-block-test-editor-script' !== $handle ) {
-		return $file;
-	}
-	$locale = determine_locale();
-	if ( ! preg_match( '/^[a-zA-Z0-9_]+$/D', $locale ) ) {
-		return $file;
-	}
-	$catalog = __DIR__ . '/languages/js/wptypia-ab-test-block-' . $locale . '-' . $handle . '.json';
-	return is_readable( $catalog ) ? $catalog : $file;
-}
-add_filter( 'load_script_translation_file', 'ab_test_block_editor_translation_file', 10, 3 );
 
 register_activation_hook( __FILE__, 'ab_test_block_maybe_install_storage' );
 add_action( 'init', 'ab_test_block_ensure_storage_installed' );

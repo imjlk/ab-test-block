@@ -111,7 +111,7 @@ function ab_test_block_can_write_publicly( WP_REST_Request $request ) {
 
 function ab_test_block_can_edit_experiment( WP_REST_Request $request ) {
 	// Use the same source as the handler, even when a query and body overlap.
-	$params = 'GET' === $request->get_method() ? $request->get_query_params() : $request->get_json_params();
+	$params = in_array( $request->get_method(), array( 'GET', 'HEAD' ), true ) ? $request->get_query_params() : $request->get_json_params();
 	$id     = $params['postId'] ?? 0;
 
 	return is_numeric( $id ) && $id > 0 && current_user_can( 'edit_post', (int) $id );
@@ -183,15 +183,28 @@ function ab_test_block_handle_record_event( WP_REST_Request $request ) {
 		}
 	}
 
-	// Reports stay private unless the author explicitly enables aggregate events.
-	if ( $config['shareStats'] ) {
-		$response['stats'] = ab_test_block_get_stats_snapshot(
+	// Public events never read the cross-post report, even for a logged-in editor.
+	if ( $config['shareStats'] && '' === $post->post_password ) {
+		$instance = ab_test_block_get_instance_scope(
 			$post_id, $config['blockInstanceId'], $config['experimentId'],
 			$config['variantCount'], $config['evaluationWindowDays'], $aggregates
 		);
+		// Keep existing analytics clients compatible. Both scopes cover this block only.
+		$experiment = $instance;
+		unset( $experiment['postId'], $experiment['blockInstanceId'] );
+		$experiment['postCount']          = 1;
+		$experiment['blockInstanceCount'] = 1;
+		$response['stats'] = array( 'instance' => $instance, 'experiment' => $experiment );
 	}
 
 	return rest_ensure_response( $response );
+}
+
+/** Reports depend on the current user's edit permissions on each source post. */
+function ab_test_block_private_report_response( $data ) {
+	$response = rest_ensure_response( $data );
+	$response->header( 'Cache-Control', 'private, no-store' );
+	return $response;
 }
 
 function ab_test_block_handle_reevaluate( WP_REST_Request $request ) {
@@ -217,7 +230,7 @@ function ab_test_block_handle_reevaluate( WP_REST_Request $request ) {
 	list( $state, $aggregates ) = ab_test_block_refresh_winner( $config );
 	$stats = ab_test_block_editor_report( $config, $aggregates );
 
-	return rest_ensure_response( ab_test_block_build_reevaluate_response( $state, $aggregates, $stats ) );
+	return ab_test_block_private_report_response( ab_test_block_build_reevaluate_response( $state, $aggregates, $stats ) );
 }
 
 function ab_test_block_build_reevaluate_response( $state, $aggregates, $stats ) {
@@ -260,14 +273,14 @@ function ab_test_block_handle_stats( WP_REST_Request $request ) {
 		// A new or duplicated block has no saved run. Never query another run's counters.
 		$empty = ab_test_block_format_aggregates( array(), $payload['variantCount'] );
 		$scope = ab_test_block_build_stats_scope_snapshot( $payload['experimentId'], $payload['variantCount'], $empty, array() );
-		return rest_ensure_response( array( 'instance' => $scope, 'experiment' => $scope ) );
+		return ab_test_block_private_report_response( array( 'instance' => $scope, 'experiment' => $scope ) );
 	}
 
 	$config['postId']               = (int) $payload['postId'];
 	$config['variantCount']         = (int) $payload['variantCount'];
 	$config['evaluationWindowDays'] = (int) $payload['evaluationWindowDays'];
 	$config['minimumActiveDays']    = min( $config['minimumActiveDays'], $config['evaluationWindowDays'] );
-	return rest_ensure_response( ab_test_block_editor_report( $config ) );
+	return ab_test_block_private_report_response( ab_test_block_editor_report( $config ) );
 }
 
 function ab_test_block_register_routes() {

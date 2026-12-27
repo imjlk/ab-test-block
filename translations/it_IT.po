@@ -1520,12 +1520,8 @@ msgid "Share aggregate stats with visitors"
 msgstr "Condividi i totali con i visitatori"
 
 #: build/blocks/experiment/index.js:53
-msgid ""
-"Include block and experiment totals in public event responses and enabled "
-"analytics layers."
-msgstr ""
-"Includi i totali del blocco e del test nelle risposte pubbliche agli eventi "
-"e nei livelli di analisi attivi."
+msgid "Only totals for this block are shared with visitors and enabled analytics tools."
+msgstr "Solo i totali di questo blocco vengono condivisi con i visitatori e con gli strumenti di analisi attivi."
 
 #: build/blocks/experiment/index.js:53
 msgid "Dispatch browser events"

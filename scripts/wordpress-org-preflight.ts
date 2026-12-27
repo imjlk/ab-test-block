@@ -1,7 +1,7 @@
 /* eslint-disable no-console */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import { locales, catalogPath } from './locales';
+import { locales } from './locales';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -111,6 +111,14 @@ function main() {
 		}
 	}
 	const zipEntries = listZipEntries();
+	assert(
+		! zipEntries.some( ( file ) =>
+			/\/(?:languages|translations)\/|\.(?:mo|po|pot|l10n\.php)$/i.test(
+				file
+			)
+		),
+		'Keep translation catalogs outside the WordPress.org install ZIP.'
+	);
 	assert(
 		zipEntries.every(
 			( file ) =>
@@ -272,25 +280,11 @@ function main() {
 
 	try {
 		const staged = stageWordPressOrgLayout( stageRoot );
-		for ( const { code, suffix } of locales ) {
-			if ( ! suffix ) {
-				continue;
-			}
-			for ( const file of [
-				catalogPath( code ),
-				'languages/wptypia-ab-test-block-' + code + '.mo',
-			] ) {
-				assert(
-					fs
-						.readFileSync( file )
-						.equals(
-							fs.readFileSync(
-								path.join( staged.trunkDir, file )
-							)
-						),
-					'Stale translation ' + file
-				);
-			}
+		for ( const dir of [ staged.trunkDir, staged.tagDir ] ) {
+			assert(
+				! fs.existsSync( path.join( dir, 'languages' ) ),
+				'Use WordPress.org language packs in SVN.'
+			);
 		}
 		const requiredStagedPaths = [
 			path.join( staged.trunkDir, 'wptypia-ab-test-block.php' ),

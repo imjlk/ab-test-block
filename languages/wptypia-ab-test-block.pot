@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T14:23:39+00:00\n"
+"POT-Creation-Date: 2026-12-27T08:54:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: wptypia-ab-test-block\n"
@@ -84,11 +84,11 @@ msgstr ""
 msgid "Missing REST schema."
 msgstr ""
 
-#: includes/rest.php:205
+#: includes/rest.php:218
 msgid "Save the experiment before evaluating it."
 msgstr ""
 
-#: includes/rest.php:212
+#: includes/rest.php:225
 #: build/blocks/experiment/index.js:54
 msgid "Save your updated rules before evaluating them."
 msgstr ""
@@ -97,26 +97,26 @@ msgstr ""
 msgid "Failed to record the event."
 msgstr ""
 
-#: wptypia-ab-test-block.php:83
+#: wptypia-ab-test-block.php:82
 msgid "Newsletter button copy"
 msgstr ""
 
-#: wptypia-ab-test-block.php:85
+#: wptypia-ab-test-block.php:84
 #: build/blocks/experiment/index.js:12
 msgid "What’s for dinner this week?"
 msgstr ""
 
-#: wptypia-ab-test-block.php:86
+#: wptypia-ab-test-block.php:85
 #: build/blocks/experiment/index.js:12
 msgid "Every Sunday, get one seasonal recipe and a short shopping list in your inbox."
 msgstr ""
 
-#: wptypia-ab-test-block.php:88
+#: wptypia-ab-test-block.php:87
 #: build/blocks/experiment/index.js:12
 msgid "Subscribe free"
 msgstr ""
 
-#: wptypia-ab-test-block.php:89
+#: wptypia-ab-test-block.php:88
 #: build/blocks/experiment/index.js:12
 msgid "Send me the recipes"
 msgstr ""
@@ -1523,7 +1523,7 @@ msgid "Share aggregate stats with visitors"
 msgstr ""
 
 #: build/blocks/experiment/index.js:55
-msgid "Include block and experiment totals in public event responses and enabled analytics layers."
+msgid "Only totals for this block are shared with visitors and enabled analytics tools."
 msgstr ""
 
 #: build/blocks/experiment/index.js:55

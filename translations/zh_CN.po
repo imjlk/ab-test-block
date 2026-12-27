@@ -1482,10 +1482,8 @@ msgid "Share aggregate stats with visitors"
 msgstr "向访客公开汇总统计数据"
 
 #: build/blocks/experiment/index.js:53
-msgid ""
-"Include block and experiment totals in public event responses and enabled "
-"analytics layers."
-msgstr "在公开事件响应及已启用的分析数据层中包含区块和实验的汇总数据。"
+msgid "Only totals for this block are shared with visitors and enabled analytics tools."
+msgstr "仅与访客和已启用的分析工具共享此区块的汇总数据。"
 
 #: build/blocks/experiment/index.js:53
 msgid "Dispatch browser events"

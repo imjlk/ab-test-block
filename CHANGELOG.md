@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Scope private experiment totals to editable posts and public analytics to the consenting block. Load available translations through WordPress.org language packs.
+
 - Build a two- or three-button test with a shared link, edit the resulting WordPress buttons and undo the setup in one step.
 - Prefill a test from a single existing button, edit labels and the shared link together, and undo a starter layout and its goal in a single step.
 - Replace template links together without overwriting previously edited destinations. Reopen the setup guide from Experiment checks.

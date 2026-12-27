@@ -235,58 +235,64 @@ function ab_test_block_get_instance_stats_summary( $post_id, $block_instance_id,
 	);
 }
 
-function ab_test_block_get_experiment_variant_aggregates( $experiment_id, $variant_count, $window_days ) {
+/**
+ * Group by placement before combining counts. A matching experiment ID
+ * identifies a report, not the posts the current reader is allowed to see.
+ */
+function ab_test_block_get_experiment_scope( $experiment_id, $variant_count, $window_days, callable $can_read_post ) {
 	global $wpdb;
 
-	$cutoff     = gmdate( 'Y-m-d', time() - DAY_IN_SECONDS * max( 0, ( (int) $window_days ) - 1 ) );
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Cross-post aggregates must read current DB truth.
-	$rows       = $wpdb->get_results(
+	$cutoff = gmdate( 'Y-m-d', time() - DAY_IN_SECONDS * max( 0, ( (int) $window_days ) - 1 ) );
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live, permission-filtered report.
+	$rows = $wpdb->get_results(
 		$wpdb->prepare(
-			'SELECT
-				variant_key,
-				SUM( CASE WHEN event_type = \'impression\' THEN event_count ELSE 0 END ) AS impressions,
-				SUM( CASE WHEN event_type = \'click\' THEN event_count ELSE 0 END ) AS clicks
-			FROM %i
-			WHERE experiment_id = %s
-				AND event_date >= %s
-			GROUP BY variant_key',
-			ab_test_block_get_stats_table_name(),
-			(string) $experiment_id,
-			$cutoff
-		),
-		ARRAY_A
-	);
-	return ab_test_block_format_aggregates( $rows, $variant_count );
-}
-
-function ab_test_block_get_experiment_stats_summary( $experiment_id, $window_days ) {
-	global $wpdb;
-
-	$cutoff     = gmdate( 'Y-m-d', time() - DAY_IN_SECONDS * max( 0, ( (int) $window_days ) - 1 ) );
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Cross-post summaries must read current DB truth.
-	$row        = $wpdb->get_row(
-		$wpdb->prepare(
-			'SELECT
-				COUNT(DISTINCT post_id) AS post_count,
-				COUNT(DISTINCT CONCAT(post_id, \':\', block_instance_id)) AS block_instance_count,
+			'SELECT post_id, block_instance_id, variant_key,
+				SUM(CASE WHEN event_type = %s THEN event_count ELSE 0 END) AS impressions,
+				SUM(CASE WHEN event_type = %s THEN event_count ELSE 0 END) AS clicks,
 				MAX(updated_at) AS updated_at
-			FROM %i
-			WHERE experiment_id = %s
-				AND event_date >= %s',
-			ab_test_block_get_stats_table_name(),
-			(string) $experiment_id,
-			$cutoff
+			FROM %i WHERE experiment_id = %s AND event_date >= %s
+			GROUP BY post_id, block_instance_id, variant_key',
+			'impression', 'click', ab_test_block_get_stats_table_name(), $experiment_id, $cutoff
 		),
 		ARRAY_A
 	);
 
-	$summary = array(
-		'blockInstanceCount' => max( 0, (int) ( $row['block_instance_count'] ?? 0 ) ),
-		'postCount'          => max( 0, (int) ( $row['post_count'] ?? 0 ) ),
-		'updatedAt'          => ab_test_block_normalize_stats_updated_at( $row['updated_at'] ?? null ),
-	);
+	$access    = array();
+	$posts     = array();
+	$instances = array();
+	$totals    = array();
+	$latest    = '';
+	foreach ( $rows as $row ) {
+		$id = (int) $row['post_id'];
+		if ( ! isset( $access[ $id ] ) ) {
+			$access[ $id ] = (bool) $can_read_post( $id );
+		}
+		if ( ! $access[ $id ] ) {
+			continue;
+		}
 
-	return $summary;
+		// Counts and the last activity date must follow the same permission check.
+		$posts[ $id ] = true;
+		$instances[ $id . ':' . $row['block_instance_id'] ] = true;
+		$latest = max( $latest, $row['updated_at'] );
+		$key    = $row['variant_key'];
+		if ( ! isset( $totals[ $key ] ) ) {
+			$totals[ $key ] = array( 'variant_key' => $key, 'impressions' => 0, 'clicks' => 0 );
+		}
+		$totals[ $key ]['impressions'] += (int) $row['impressions'];
+		$totals[ $key ]['clicks']      += (int) $row['clicks'];
+	}
+
+	return ab_test_block_build_stats_scope_snapshot(
+		$experiment_id,
+		$variant_count,
+		ab_test_block_format_aggregates( $totals, $variant_count ),
+		array(
+			'postCount'          => count( $posts ),
+			'blockInstanceCount' => count( $instances ),
+			'updatedAt'          => ab_test_block_normalize_stats_updated_at( $latest ),
+		)
+	);
 }
 
 function ab_test_block_build_stats_scope_snapshot( $experiment_id, $variant_count, $aggregates, $summary, $extra = array() ) {
@@ -332,47 +338,17 @@ function ab_test_block_build_stats_scope_snapshot( $experiment_id, $variant_coun
 	return $snapshot;
 }
 
-function ab_test_block_get_stats_snapshot( $post_id, $block_instance_id, $experiment_id, $variant_count, $window_days, $instance_aggregates = null ) {
-	$instance_aggregates = is_array( $instance_aggregates )
-		? $instance_aggregates
-		: ab_test_block_get_instance_variant_aggregates(
-			(int) $post_id,
-			(string) $block_instance_id,
-			(int) $variant_count,
-			(int) $window_days
-		);
-	$instance_summary   = ab_test_block_get_instance_stats_summary(
-		(int) $post_id,
-		(string) $block_instance_id,
-		(int) $window_days
-	);
-	$experiment_aggregates = ab_test_block_get_experiment_variant_aggregates(
-		(string) $experiment_id,
-		(int) $variant_count,
-		(int) $window_days
-	);
-	$experiment_summary = ab_test_block_get_experiment_stats_summary(
-		(string) $experiment_id,
-		(int) $window_days
-	);
-
-	return array(
-		'experiment' => ab_test_block_build_stats_scope_snapshot(
-			(string) $experiment_id,
-			(int) $variant_count,
-			$experiment_aggregates,
-			$experiment_summary
-		),
-		'instance'   => ab_test_block_build_stats_scope_snapshot(
-			(string) $experiment_id,
-			(int) $variant_count,
-			$instance_aggregates,
-			$instance_summary,
-			array(
-				'blockInstanceId' => (string) $block_instance_id,
-				'postId'          => (int) $post_id,
-			)
-		),
+/** Read only the requested block, including for an opt-in public event. */
+function ab_test_block_get_instance_scope( $post_id, $block_instance_id, $experiment_id, $variant_count, $window_days, $aggregates = null ) {
+	return ab_test_block_build_stats_scope_snapshot(
+		$experiment_id,
+		$variant_count,
+		$aggregates ?? ab_test_block_get_instance_variant_aggregates( $post_id, $block_instance_id, $variant_count, $window_days ),
+		ab_test_block_get_instance_stats_summary( $post_id, $block_instance_id, $window_days ),
+		array(
+			'blockInstanceId' => $block_instance_id,
+			'postId'          => $post_id,
+		)
 	);
 }
 
@@ -432,7 +408,17 @@ function ab_test_block_editor_report( $config, $aggregates = null ) {
 	}
 
 	$aggregates = $aggregates ?? ab_test_block_format_aggregates( $totals, $count );
-	$stats      = ab_test_block_get_stats_snapshot( $post_id, $instance, $config['experimentId'], $count, $days, $aggregates );
+	$stats      = array(
+		'instance'   => ab_test_block_get_instance_scope( $post_id, $instance, $config['experimentId'], $count, $days, $aggregates ),
+		'experiment' => ab_test_block_get_experiment_scope(
+			$config['experimentId'],
+			$count,
+			$days,
+			static function ( $source_post_id ) {
+				return current_user_can( 'edit_post', $source_post_id );
+			}
+		),
+	);
 	$decision   = ab_test_block_evaluate_winner( $aggregates, $config );
 	$field      = ab_test_block_success_field( $config );
 	$report     = array(

@@ -2404,7 +2404,7 @@ export default function Edit( {
 							updateAttribute( 'shareStats', value )
 						}
 						help={ __(
-							'Include block and experiment totals in public event responses and enabled analytics layers.',
+							'Only totals for this block are shared with visitors and enabled analytics tools.',
 							'wptypia-ab-test-block'
 						) }
 					/>
